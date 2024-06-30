@@ -49,7 +49,7 @@ class _AcnooDropdownSuffixState<T> extends State<AcnooDropdownSuffix<T>> {
                     child: widget.items.firstWhereOrNull(
                           (element) => element.value == widget.value,
                         ) ??
-                        Text('Select One'),
+                        Text(LangKeys.selectOne.tr),
                   ),
                 ),
                 Icon(UniconsLine.angle_down),

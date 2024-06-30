@@ -1,4 +1,6 @@
+import 'package:electronics_pos/services/language/lang_keys.dart';
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 
 import '../../../../../data/business/business_settings/business_settings_repo.dart';
 import '../../../../../widgets/common_widgets.dart';
@@ -38,7 +40,7 @@ class ProductSettingsDrawer extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.end,
                 children: [
                   Text(
-                    'Item Settings ',
+                    LangKeys.itemSetting.tr,
                     style: AcnooTextStyle.kSubtitleText
                         .copyWith(fontSize: 16, fontWeight: FontWeight.w500),
                   ),
@@ -70,7 +72,7 @@ class ProductSettingsDrawer extends StatelessWidget {
                                   horizontal: 4,
                                 ),
                                 child: Text(
-                                  'Add Product/Item',
+                                  LangKeys.addProductOrItem.tr,
                                   style: AcnooTextStyle.kSubtitleText.copyWith(
                                     fontWeight: FontWeight.w500,
                                   ),
@@ -186,7 +188,7 @@ class ProductSettingsDrawer extends StatelessWidget {
                                   horizontal: 4,
                                 ),
                                 child: Text(
-                                  'Product Items Stock',
+                                  LangKeys.productItemStock.tr,
                                   style: AcnooTextStyle.kSubtitleText.copyWith(
                                     fontWeight: FontWeight.w500,
                                   ),
@@ -232,7 +234,7 @@ class ProductSettingsDrawer extends StatelessWidget {
                                   horizontal: 4,
                                 ),
                                 child: Text(
-                                  'Product Items Variation',
+                                  LangKeys.productItemsVariation.tr,
                                   style: AcnooTextStyle.kSubtitleText.copyWith(
                                     fontWeight: FontWeight.w500,
                                   ),
@@ -278,7 +280,7 @@ class ProductSettingsDrawer extends StatelessWidget {
                                   horizontal: 4,
                                 ),
                                 child: Text(
-                                  'Product Items Price',
+                                  LangKeys.productItemPrice.tr,
                                   style: AcnooTextStyle.kSubtitleText.copyWith(
                                     fontWeight: FontWeight.w500,
                                   ),
@@ -329,7 +331,7 @@ class ProductSettingsDrawer extends StatelessWidget {
                                   horizontal: 4,
                                 ),
                                 child: Text(
-                                  'Vat, Taxes & Discount',
+                                  LangKeys.vatTaxAndDiscount.tr,
                                   style: AcnooTextStyle.kSubtitleText.copyWith(
                                     fontWeight: FontWeight.w500,
                                   ),
