@@ -104,8 +104,8 @@ class InvoiceItemPDFModel {
 class DueCollectionReceiptPDFModel {
   final CompanyInfoPDFModel? companyInfoPDFModel;
   final InvoiceHeaderPDFModel? invoiceHeaderPDFModel;
-  final num? collectionAmount;
-  final String? description;
+  final List<num>? collectionAmount;
+  final List<String>? description;
   final String? note;
 
   DueCollectionReceiptPDFModel({

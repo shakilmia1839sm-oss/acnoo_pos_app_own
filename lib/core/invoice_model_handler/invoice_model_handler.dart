@@ -371,35 +371,41 @@ StockTransferHeaderPDFModel? convertTransferInvoiceModel(
 
 DueCollectionReceiptPDFModel? convertToReceiptModel(
   UserInfo userInfo, {
-  DueInvoice? dueInvoice,
+  List<DueInvoice?>? dueInvoice,
 }) {
   assert(
     dueInvoice != null,
     'Due receipt data cannot be null or empty',
   );
 
-  String _getCollectedFrom() {
-    if (dueInvoice == null) return "N/A";
-    if (dueInvoice.sale == null &&
-        dueInvoice.purchase == null &&
-        dueInvoice.invoiceID == null) {
-      return "Party Due Balance";
-    } else if (dueInvoice.sale?.prefix != null &&
-        dueInvoice.sale?.invoice != null) {
-      return "#${dueInvoice.sale?.prefix}${dueInvoice.sale?.invoice}";
-    } else if (dueInvoice.purchase?.prefix != null &&
-        dueInvoice.purchase?.invoice != null) {
-      return "#${dueInvoice.purchase?.prefix}${dueInvoice.purchase?.invoice}";
-    }
+  List<String> _getCollectedFrom() {
+    if (dueInvoice == null || dueInvoice.isEmpty) return ['N/A'];
+    List<String> _invoices = [];
+    dueInvoice.forEach((element) {
+      if (element?.sale == null &&
+          element?.purchase == null &&
+          element?.invoiceID == null) {
+        _invoices.add("Party Due Balance");
+      } else if (element?.sale?.prefix != null &&
+          element?.sale?.invoice != null) {
+        _invoices.add("#${element?.sale?.prefix}${element?.sale?.invoice}");
+      } else if (element?.purchase?.prefix != null &&
+          element?.purchase?.invoice != null) {
+        _invoices.add(
+          "#${element?.purchase?.prefix}${element?.purchase?.invoice}",
+        );
+      }
+    });
 
-    return "N/A";
+    return _invoices;
   }
 
   String _getReceiptInvoice() {
     if (dueInvoice == null) return "N/A";
 
-    if (dueInvoice.prefix != null && dueInvoice.invoice != null) {
-      return "${dueInvoice.prefix}${dueInvoice.invoice}";
+    if (dueInvoice.firstOrNull?.prefix != null &&
+        dueInvoice.firstOrNull?.invoice != null) {
+      return "${dueInvoice.firstOrNull?.prefix}${dueInvoice.firstOrNull?.invoice}";
     }
     return "N/A";
   }
@@ -415,17 +421,21 @@ DueCollectionReceiptPDFModel? convertToReceiptModel(
           : null,
     ),
     invoiceHeaderPDFModel: InvoiceHeaderPDFModel(
-      customerName: dueInvoice?.party?.name ?? dueInvoice?.party?.name,
-      customerMobile: dueInvoice?.party?.phone ?? dueInvoice?.party?.phone,
-      customerAddress: dueInvoice?.party?.address ?? dueInvoice?.party?.address,
+      customerName: dueInvoice?.firstOrNull?.party?.name ??
+          dueInvoice?.firstOrNull?.party?.name,
+      customerMobile: dueInvoice?.firstOrNull?.party?.phone ??
+          dueInvoice?.firstOrNull?.party?.phone,
+      customerAddress: dueInvoice?.firstOrNull?.party?.address ??
+          dueInvoice?.firstOrNull?.party?.address,
       invoiceNo: _getReceiptInvoice(),
-      date: dueInvoice?.collectDate,
-      billType:
-          dueInvoice?.paymentTypeId == null ? null : dueInvoice!.paymentTypeId!,
-      receivedBy: dueInvoice?.user?.name,
+      date: dueInvoice?.firstOrNull?.collectDate,
+      billType: dueInvoice?.firstOrNull?.paymentTypeId == null
+          ? null
+          : dueInvoice!.firstOrNull?.paymentTypeId!,
+      receivedBy: dueInvoice?.firstOrNull?.user?.name,
     ),
-    collectionAmount: dueInvoice?.amount ?? 0,
-    description: 'Collected From: ${_getCollectedFrom()}',
-    note: dueInvoice?.note,
+    collectionAmount: dueInvoice?.map((e) => e?.amount ?? 0).toList() ?? [],
+    description: _getCollectedFrom(),
+    // note: dueInvoice?.note,
   );
 }

@@ -297,11 +297,10 @@ class DueCollectionController extends GetxController {
             dInv.DueInvoiceModel _invoiceModel = dInv.DueInvoiceModel.fromJson(
               _invoiceData as Map<String, dynamic>,
             );
-            Get.back(closeOverlays: true);
-            // Get.offNamed(
-            //   '/invoice-print-setting',
-            //   arguments: {'invoiceData': _invoiceModel.data},
-            // );
+            Get.offNamed(
+              '/invoice-print-setting',
+              arguments: {'invoiceData': _invoiceModel.data},
+            );
           }
         }
       },

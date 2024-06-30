@@ -28,6 +28,9 @@ class DueReceiptPage {
     final _companyLogo = await _getNetworkImage(
       receiptPDFModel.companyInfoPDFModel?.companyLogoUrl,
     );
+
+    final _totalAmount =
+        receiptPDFModel.collectionAmount?.fold<num>(0, (p, eV) => p + eV);
     return pw.MultiPage(
       pageTheme: pageTheme,
       build: (context) => <pw.Widget>[
@@ -91,33 +94,40 @@ class DueReceiptPage {
               ),
             ),
             pw.SizedBox(height: _pageSize().height * 0.0125),
-            pw.Row(
-              mainAxisAlignment: pw.MainAxisAlignment.spaceBetween,
-              children: [
-                pw.Text(
-                  receiptPDFModel.description ?? 'N/A',
-                  style: pw.Theme.of(context).header3.copyWith(),
-                ),
-                pw.Text(
-                  "${settingsModel.companyInfo.currency}${nfu.addCommaSeparator(receiptPDFModel.collectionAmount)}",
-                  style: pw.Theme.of(context).header3.copyWith(),
-                )
-              ],
-            ),
+            if (receiptPDFModel.description?.length ==
+                receiptPDFModel.collectionAmount?.length)
+              ...List.generate(receiptPDFModel.collectionAmount?.length ?? 0,
+                  (index) {
+                final _description = receiptPDFModel.description?[index];
+                final _amount = receiptPDFModel.collectionAmount?[index];
+                return pw.Row(
+                  mainAxisAlignment: pw.MainAxisAlignment.spaceBetween,
+                  children: [
+                    pw.Text(
+                      _description ?? 'N/A',
+                      style: pw.Theme.of(context).header3.copyWith(),
+                    ),
+                    pw.Text(
+                      "${settingsModel.companyInfo.currency}${nfu.addCommaSeparator(_amount)}",
+                      style: pw.Theme.of(context).header3.copyWith(),
+                    )
+                  ],
+                );
+              }),
             pw.SizedBox(height: _pageSize().height * 0.024),
             pw.Row(
               mainAxisAlignment: pw.MainAxisAlignment.spaceBetween,
               children: [
                 pw.Expanded(
                   child: pw.Text(
-                    "${settingsModel.companyInfo.currency}${nfu.numberToWords(receiptPDFModel.collectionAmount ?? 0)}",
+                    "${settingsModel.companyInfo.currency}${nfu.numberToWords(_totalAmount ?? 0)}",
                     textAlign: pw.TextAlign.start,
                     style: pw.Theme.of(context).header3.copyWith(),
                   ),
                 ),
                 pw.Expanded(
                   child: pw.Text(
-                    "${settingsModel.companyInfo.currency}${nfu.addCommaSeparator(receiptPDFModel.collectionAmount)}",
+                    "${settingsModel.companyInfo.currency}${nfu.addCommaSeparator(_totalAmount)}",
                     textAlign: pw.TextAlign.end,
                     style: pw.Theme.of(context).header3.copyWith(),
                   ),

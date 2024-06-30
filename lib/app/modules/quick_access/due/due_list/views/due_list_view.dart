@@ -1,10 +1,11 @@
-import 'package:electronics_pos/core/helpers/extensions.dart';
 import 'package:flutter/material.dart';
+
 import 'package:gap/gap.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 import 'package:share_plus/share_plus.dart';
 
+import '../../../../../../core/helpers/extensions.dart';
 import '../../../../../data/business/due_list/due_list_model.dart';
 import '../../../../../widgets/common_widgets.dart';
 import '../../../../../widgets/constants.dart';
@@ -171,15 +172,15 @@ class DueListView extends StatelessWidget {
                                       totalPaid: _data.invoicePaidAmount ?? 0,
                                       dueData: _data.history,
                                       onDateTap: (index) {
+                                        final _invData = controller.getInvData(
+                                          index,
+                                          _data,
+                                        );
                                         Navigator.pop(popupContext);
                                         Get.toNamed(
                                           '/invoice-print-setting',
                                           arguments: {
-                                            'invoiceData':
-                                                controller.getInvData(
-                                              index,
-                                              _data,
-                                            ),
+                                            'invoiceData': [_invData],
                                           },
                                         );
                                       },
