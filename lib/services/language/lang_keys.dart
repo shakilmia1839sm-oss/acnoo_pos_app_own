@@ -336,7 +336,8 @@ abstract class LangKeys {
   static const enterFullName = "Enter Full Name";
   static const referenceNameIsRequired = "Reference name is required";
   static const mobileNumbers = "Mobile Number*";
-  static const referenceMobileNumberIsRequired = "Reference mobile number required";
+  static const referenceMobileNumberIsRequired =
+      "Reference mobile number required";
   static const enterAddress = "Enter Address";
   static const updateReference = "Update Reference";
   static const partySetting = "Party Settings";
@@ -352,9 +353,11 @@ abstract class LangKeys {
   static const editProduct = "Edit Product";
   static const addNewProduct = "Add New Product";
   static const verificationListCannotBeEmpty = "Variation List cannot be empty";
-  static const purchaseAndSalePriceCannotBeEmptyIfProductHasQuantity = "Purchase & Sale price cannot be empty if product has quantity";
+  static const purchaseAndSalePriceCannotBeEmptyIfProductHasQuantity =
+      "Purchase & Sale price cannot be empty if product has quantity";
   static const saveAndPublished = "Save & Publish";
-  static const areYouSureYouWantSToDeleteThisPhoto = "Are you sure you want to delete this photo?";
+  static const areYouSureYouWantSToDeleteThisPhoto =
+      "Are you sure you want to delete this photo?";
   static const productNames = "Product name*";
   static const enterProductName = "Enter Product Name";
   static const pleaseEnterProductName = "Please enter product name";
@@ -374,7 +377,8 @@ abstract class LangKeys {
   static const selectWarranty = "Select Warranty";
   static const pricing = "Pricing";
   static const quantities = "Quantity*";
-  static const cannotUpdateWarehouseProductStock = "Cannot updated warehouse product stock";
+  static const cannotUpdateWarehouseProductStock =
+      "Cannot updated warehouse product stock";
   static const totalFreeQuantity = "Total Free Quantity";
   static const freeQuantity = "Free Quantity";
   static const lowStockQuantity = "Low Stock Quantity";
@@ -414,12 +418,14 @@ abstract class LangKeys {
   static const brandList = "Brand List";
   static const searchHere = "Search here...";
   static const noBrandAddedYet = "No Brand Added Yet";
-  static const areYouSureYouWantToDeleteThisBrand = "Are you sure you want to remove this brand?";
+  static const areYouSureYouWantToDeleteThisBrand =
+      "Are you sure you want to remove this brand?";
   static const choose = "Choose";
   static const gallery = "Gallery";
   static const camera = "Camera";
   static const endYourFreePlan = "End your Free plan";
-  static const yourPackageIsAlmostDoneBuyYourPlan = "Your Free Package is almost done, buy your next plan Thanks.";
+  static const yourPackageIsAlmostDoneBuyYourPlan =
+      "Your Free Package is almost done, buy your next plan Thanks.";
   static const updateYourPackage = "Update Your Package";
   static const editBrand = "Edit Brand";
   static const addNewBrand = "Add New Brand";
@@ -429,4 +435,11 @@ abstract class LangKeys {
   static const categoryList = "Category List";
   static const noCategoryAdded = "No Category Added";
   static const addNewCategory = "Add New Category";
+  static const brandModelList = "Brand Model List";
+  static const noBrandModelAddedYet = "No Brand Model Added Yet";
+  static const editModel = "Edit Model";
+  static const addNewModel = "Add New Model";
+  static const modelName = "Model Name";
+  static const enterModelName = "Enter Model Name";
+  static const pleaseEnterModelName = "Please enter model name";
 }

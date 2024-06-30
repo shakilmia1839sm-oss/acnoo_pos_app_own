@@ -1,4 +1,5 @@
 import 'package:electronics_pos/app/widgets/common_widgets.dart';
+import 'package:electronics_pos/services/language/lang_keys.dart';
 import 'package:feather_icons/feather_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -15,7 +16,7 @@ class ProductBrandModelListView extends StatelessWidget {
   Widget build(BuildContext context) {
     return GetBuilder<ProductBrandModelListController>(
       builder: (controller) => Scaffold(
-        appBar: AppBar(title: Text('Brand Model List')),
+        appBar: AppBar(title: Text(LangKeys.brandModelList.tr)),
         body: AcnooScaffoldContainer(
           topBar: Padding(
             padding: REdgeInsets.all(20),
@@ -26,7 +27,7 @@ class ProductBrandModelListView extends StatelessWidget {
                     controller: controller.searchController,
                     decoration: InputDecoration(
                       prefixIcon: Icon(FeatherIcons.search),
-                      hintText: 'Search here...',
+                      hintText: LangKeys.searchHere.tr,
                     ),
                     onChanged: (value) => controller.update(),
                   ),
@@ -62,7 +63,7 @@ class ProductBrandModelListView extends StatelessWidget {
               ? Center(child: CircularProgressIndicator())
               : controller.brandModelRepo.productBrandModels.isEmpty
                   ? AcnooEmptyScreen(
-                      yourMsg: 'No Brand Model Added Yet',
+                      yourMsg: LangKeys.noBrandModelAddedYet.tr,
                     )
                   : ListView.builder(
                       keyboardDismissBehavior:
@@ -146,7 +147,7 @@ class ProductBrandModelListView extends StatelessWidget {
                                         onTap: () => Get.dialog(
                                           ShowRemoveAlert(
                                             msg:
-                                                'Are you sure you want to remove this brand?',
+                                                LangKeys.areYouSureYouWantToDeleteThisBrand.tr,
                                             onCancel: () => Get.close(1),
                                             onYes: () {
                                               controller.deleteBrandModel(

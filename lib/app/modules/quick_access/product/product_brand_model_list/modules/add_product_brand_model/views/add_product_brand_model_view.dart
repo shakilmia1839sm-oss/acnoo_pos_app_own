@@ -7,6 +7,7 @@ import 'package:gap/gap.dart';
 import 'package:get/get.dart';
 import 'package:unicons/unicons.dart';
 
+import '../../../../../../../../services/language/lang_keys.dart';
 import '../../../../../../../widgets/common_widgets.dart';
 import '../../../../../../../widgets/constants.dart';
 import '../controllers/add_product_brand_model_controller.dart';
@@ -18,7 +19,7 @@ class AddProductBrandModelView extends StatelessWidget {
     return GetBuilder<AddProductBrandModelController>(
       builder: (controller) => Scaffold(
         appBar: AppBar(
-          title: Text(controller.isEditMode ? 'Edit Model' : 'Add New Model'),
+          title: Text(controller.isEditMode ? LangKeys.editModel.tr : LangKeys.addNewModel.tr),
         ),
         body: AcnooScaffoldContainer(
           child: SingleChildScrollView(
@@ -29,8 +30,8 @@ class AddProductBrandModelView extends StatelessWidget {
                 children: [
                   //Brand List Dropdown
                   DropdownButtonFormField2(
-                    hint: Text('Select brand'),
-                    decoration: InputDecoration(labelText: 'Brand'),
+                    hint: Text(LangKeys.selectBrand.tr),
+                    decoration: InputDecoration(labelText: LangKeys.brand.tr),
                     style: AcnooTextStyle.kSubtitleText.copyWith(
                       fontSize: 16.sp,
                       color: AcnooAppColors.k02,
@@ -61,7 +62,7 @@ class AddProductBrandModelView extends StatelessWidget {
                             ),
                             Text.rich(
                               TextSpan(
-                                text: '+ Add New',
+                                text: '+ ${LangKeys.addNew.tr}',
                                 style: AcnooTextStyle.kSubtitleText.copyWith(
                                   fontSize: 14.spMax,
                                   color: AcnooAppColors.kPrimary,
@@ -117,12 +118,12 @@ class AddProductBrandModelView extends StatelessWidget {
                   TextFormField(
                     controller: controller.modelNameController,
                     decoration: InputDecoration(
-                      labelText: 'Model Name',
-                      hintText: 'Enter Model Name',
+                      labelText: LangKeys.modelName.tr,
+                      hintText: LangKeys.enterModelName.tr,
                     ),
                     validator: (value) {
                       if (value == null || value.isEmpty) {
-                        return "Please enter model name";
+                        return LangKeys.pleaseEnterModelName.tr;
                       }
                       return null;
                     },
@@ -142,7 +143,7 @@ class AddProductBrandModelView extends StatelessWidget {
                       }
                     },
                     style: AcnooButtonStyle.kPrimaryTextButton,
-                    child: Text(controller.isEditMode ? 'Update' : 'Save'),
+                    child: Text(controller.isEditMode ? LangKeys.update.tr : LangKeys.save.tr),
                   ),
                 ],
               ),
