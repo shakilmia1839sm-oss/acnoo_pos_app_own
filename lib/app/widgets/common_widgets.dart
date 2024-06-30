@@ -84,7 +84,7 @@ class AcnooImagePickerPopup extends GetView<AcnooImagePickerController> {
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                Text('Choose',
+                Text(LangKeys.choose.tr,
                     style: AcnooTextStyle.kHeadingText
                         .copyWith(fontSize: 18, color: AcnooAppColors.k02)),
                 IconButton(
@@ -107,7 +107,7 @@ class AcnooImagePickerPopup extends GetView<AcnooImagePickerController> {
                     Image.asset('assets/images/acnoo_assets/gallery_icon.png',
                         color: AcnooAppColors.kPrimary, width: 40),
                     RSizedBox(height: 6),
-                    Text('Gallery',
+                    Text(LangKeys.gallery.tr,
                         style: AcnooTextStyle.kSubtitleText.copyWith(
                             fontSize: 18.sp, color: AcnooAppColors.kPrimary))
                   ]),
@@ -122,7 +122,7 @@ class AcnooImagePickerPopup extends GetView<AcnooImagePickerController> {
                       color: AcnooAppColors.k03,
                     ),
                     RSizedBox(height: 6),
-                    Text('Camera',
+                    Text(LangKeys.camera.tr,
                         style: AcnooTextStyle.kSubtitleText.copyWith(
                             fontSize: 18.sp, color: AcnooAppColors.k03))
                   ]),
@@ -764,8 +764,8 @@ class CustomerTile extends StatelessWidget {
                 fontSize: 12.spMax,
                 color: _getBalanceColor(
                   (party.closingBalance?.isNegative == true)
-                      ? "Advance"
-                      : "Due",
+                      ? LangKeys.advance.tr
+                      : LangKeys.due.tr,
                 ),
               ),
             ),
@@ -984,13 +984,13 @@ class AcnooSubsPopup extends StatelessWidget {
             ),
             SizedBox(height: 9.h),
             Text(
-              'End your Free plan',
+              LangKeys.endYourFreePlan.tr,
               style: AcnooTextStyle.kHeadingText
                   .copyWith(fontSize: 24.sp, color: AcnooAppColors.k02),
             ),
             SizedBox(height: 12.h),
             Text(
-              'Your Free Package is almost done, buy your next plan Thanks.',
+              LangKeys.yourPackageIsAlmostDoneBuyYourPlan.tr,
               textAlign: TextAlign.center,
               style: AcnooTextStyle.kSubtitleText
                   .copyWith(fontSize: 16.sp, color: AcnooAppColors.k03),
@@ -1000,7 +1000,7 @@ class AcnooSubsPopup extends StatelessWidget {
               child: TextButton(
                 onPressed: () => Get.toNamed('/subscription', arguments: false),
                 style: AcnooButtonStyle.kPrimaryTextButton,
-                child: Text("Update Your Package"),
+                child: Text(LangKeys.updateYourPackage.tr),
               ),
             )
           ],
@@ -1118,7 +1118,7 @@ class _CustomBalanceWidgetState extends State<CustomBalanceWidget> {
                   child: Visibility(
                     visible: !showBalance,
                     child: Text(
-                      'Balance',
+                      LangKeys.balance.tr,
                       style: AcnooTextStyle.kSubtitleText.copyWith(
                         fontSize: 13.spMax,
                         fontWeight: FontWeight.w500,
