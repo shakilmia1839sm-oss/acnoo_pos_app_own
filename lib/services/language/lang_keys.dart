@@ -426,4 +426,7 @@ abstract class LangKeys {
   static const brandName = "Brand Name";
   static const enterBrandName = "Enter Brand Name";
   static const noInterNetConnection = "No internet connection";
+  static const categoryList = "Category List";
+  static const noCategoryAdded = "No Category Added";
+  static const addNewCategory = "Add New Category";
 }

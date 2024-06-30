@@ -407,4 +407,7 @@ Map<String, String> _en_US = {
   LangKeys.brandName: "Brand Name",
   LangKeys.enterBrandName: "Enter Brand Name",
   LangKeys.noInterNetConnection: "No internet connection",
+  LangKeys.categoryList: "Category List",
+  LangKeys.noCategoryAdded: "No Category Added",
+  LangKeys.addNewCategory: "Add New Category",
 };

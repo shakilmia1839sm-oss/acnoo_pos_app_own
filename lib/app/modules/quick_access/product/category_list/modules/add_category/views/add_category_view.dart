@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 
+import '../../../../../../../../services/language/lang_keys.dart';
 import '../../../../../../../widgets/common_widgets.dart';
 import '../../../../../../../widgets/constants.dart';
 import '../../../../../../../widgets/helper_widgets/loading_widget.dart';
@@ -19,7 +20,7 @@ class AddCategoryView extends StatelessWidget {
         child: Scaffold(
           appBar: AppBar(
             title: Text(
-                controller.isEditMode ? 'Edit Category' : 'Add New Category'),
+                controller.isEditMode ? LangKeys.editCategory.tr : LangKeys.addNewCategory.tr),
           ),
           body: AcnooScaffoldContainer(
             child: Form(
@@ -31,8 +32,8 @@ class AddCategoryView extends StatelessWidget {
                     TextFormField(
                       controller: controller.categoryNameController,
                       decoration: InputDecoration(
-                        labelText: 'Category Name',
-                        hintText: 'Enter Category Name',
+                        labelText: LangKeys.categoryName.tr,
+                        hintText: LangKeys.enterCategoryName.tr,
                       ),
                       validator: (value) => controller.handleValidation(value),
                     ),
@@ -85,7 +86,7 @@ class AddCategoryView extends StatelessWidget {
                         }
                       },
                       style: AcnooButtonStyle.kPrimaryTextButton,
-                      child: Text('Save'),
+                      child: Text(LangKeys.save.tr),
                     )
                   ],
                 ),

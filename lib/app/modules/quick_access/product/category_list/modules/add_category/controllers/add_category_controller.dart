@@ -1,6 +1,7 @@
 import 'package:flutter/widgets.dart';
 import 'package:get/get.dart';
 
+import '../../../../../../../../services/language/lang_keys.dart';
 import '../../../../../../../data/products/category/categories_model.dart';
 import '../../../../../../../data/products/category/categories_repo.dart';
 import '../../../../../../../widgets/common_widgets.dart';
@@ -26,7 +27,7 @@ class AddCategoryController extends GetxController {
           } else {
             showScaffoldToast(
               context: Get.context!,
-              message: 'Something went wrong.',
+              message: LangKeys.someThingWentWrong.tr,
             );
           }
         },
@@ -51,7 +52,7 @@ class AddCategoryController extends GetxController {
         } else {
           showScaffoldToast(
             context: Get.context!,
-            message: 'Something went wrong.',
+            message: LangKeys.someThingWentWrong.tr,
           );
         }
       },

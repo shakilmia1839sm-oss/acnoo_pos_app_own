@@ -4,6 +4,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:iconly/iconly.dart';
 
+import '../../../../../../services/language/lang_keys.dart';
 import '../../../../../widgets/common_widgets.dart';
 import '../../../../../widgets/constants.dart';
 import '../../../../../widgets/empty_view.dart';
@@ -18,7 +19,7 @@ class CategoryListView extends StatelessWidget {
       builder: (controller) => GestureDetector(
         onTap: () => FocusManager.instance.primaryFocus?.unfocus(),
         child: Scaffold(
-          appBar: AppBar(title: Text('Category List')),
+          appBar: AppBar(title: Text(LangKeys.categoryList.tr)),
           body: AcnooScaffoldContainer(
             topBar: Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -29,7 +30,7 @@ class CategoryListView extends StatelessWidget {
                     controller: controller.searchController,
                     decoration: InputDecoration(
                       prefixIcon: Icon(FeatherIcons.search),
-                      hintText: 'Search here...',
+                      hintText: LangKeys.searchHere.tr,
                     ),
                     onChanged: (value) => controller.update(),
                   ).marginOnly(right: 16.w),
@@ -63,7 +64,7 @@ class CategoryListView extends StatelessWidget {
                 ? Center(child: CircularProgressIndicator())
                 : controller.categoryRepo.categories.isEmpty
                     ? AcnooEmptyScreen(
-                        yourMsg: 'No Category Added',
+                        yourMsg: LangKeys.noCategoryAdded.tr,
                       )
                     : ListView.builder(
                         keyboardDismissBehavior:
@@ -147,7 +148,7 @@ class CategoryListView extends StatelessWidget {
                                             onTap: () => Get.dialog(
                                               ShowRemoveAlert(
                                                 msg:
-                                                    'Are you sure you want to remove this brand?',
+                                                    LangKeys.areYouSureYouWantToDeleteThisCategory.tr,
                                                 onCancel: () => Get.close(1),
                                                 onYes: () async {
                                                   await controller
