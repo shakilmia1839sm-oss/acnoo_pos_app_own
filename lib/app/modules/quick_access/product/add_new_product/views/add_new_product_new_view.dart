@@ -1,4 +1,5 @@
 import 'package:dropdown_button2/dropdown_button2.dart';
+import 'package:electronics_pos/services/language/lang_keys.dart';
 import 'package:expansion_widget/expansion_widget.dart';
 import 'package:feather_icons/feather_icons.dart';
 import 'package:flutter/material.dart';
@@ -51,7 +52,9 @@ class AddNewProductNewView extends StatelessWidget {
             key: controller.scaffoldKey,
             appBar: AppBar(
               title: Text(
-                controller.isEditMode ? 'Edit Product' : 'Add New Product',
+                controller.isEditMode
+                    ? LangKeys.editProduct.tr
+                    : LangKeys.addNewProduct.tr,
               ),
               actions: [
                 // Add Product Image Button
@@ -122,7 +125,7 @@ class AddNewProductNewView extends StatelessWidget {
                     if (isVariation && controller.variationList.isEmpty) {
                       return showScaffoldToast(
                         context: context,
-                        message: 'Variation List cannot be empty',
+                        message: LangKeys.verificationListCannotBeEmpty.tr,
                       );
                     } else if (!isVariation && qty > 0) {
                       final hasPurchasePrice =
@@ -132,8 +135,9 @@ class AddNewProductNewView extends StatelessWidget {
                       if (!hasSalePrice || !hasPurchasePrice) {
                         return showScaffoldToast(
                           context: context,
-                          message:
-                              'Purchase & Sale price cannot be empty if product has quantity',
+                          message: LangKeys
+                              .purchaseAndSalePriceCannotBeEmptyIfProductHasQuantity
+                              .tr,
                         );
                       }
                     }
@@ -144,7 +148,7 @@ class AddNewProductNewView extends StatelessWidget {
                   }
                 },
                 style: AcnooButtonStyle.kPrimaryTextButton,
-                child: Text('Save & Publish'),
+                child: Text(LangKeys.saveAndPublished.tr),
               ),
             ),
 
@@ -239,8 +243,9 @@ class AddNewProductNewView extends StatelessWidget {
                                                 child: InkWell(
                                                   onTap: () => Get.dialog(
                                                     ShowRemoveAlert(
-                                                      msg:
-                                                          'Are you sure you want to delete this photo?',
+                                                      msg: LangKeys
+                                                          .areYouSureYouWantSToDeleteThisPhoto
+                                                          .tr,
                                                       onCancel: () =>
                                                           Get.close(1),
                                                       onYes: () {
@@ -322,12 +327,13 @@ class AddNewProductNewView extends StatelessWidget {
                                         controller.productNameController,
                                     keyboardType: TextInputType.name,
                                     decoration: InputDecoration(
-                                      labelText: 'Product name*',
-                                      hintText: 'Enter Product Name',
+                                      labelText: LangKeys.productNames.tr,
+                                      hintText: LangKeys.enterProductName.tr,
                                     ),
                                     validator: (value) {
                                       if (value == null || value.isEmpty) {
-                                        return "Please enter product name";
+                                        return LangKeys
+                                            .pleaseEnterProductName.tr;
                                       }
                                       return null;
                                     },
@@ -352,10 +358,10 @@ class AddNewProductNewView extends StatelessWidget {
                                           AcnooDropdownStyle.menuItemStyle,
                                       isExpanded: true,
                                       decoration: InputDecoration(
-                                        labelText: 'Product category*',
+                                        labelText: LangKeys.productCategory.tr,
                                       ),
                                       hint: Text(
-                                        'Select Product Category',
+                                        LangKeys.selectProductCategory.tr,
                                         style: Theme.of(context)
                                             .inputDecorationTheme
                                             .hintStyle,
@@ -364,8 +370,9 @@ class AddNewProductNewView extends StatelessWidget {
                                       items: [
                                         // First Item
                                         AcnooDropdownStyle.firstItem(
-                                          title: 'Select Category',
-                                          actionTitle: '+ Add New',
+                                          title: LangKeys.selectCategory.tr,
+                                          actionTitle:
+                                              '+ ${LangKeys.addNew.tr}',
                                           value: null,
                                           onTap: () async {
                                             selectedCategory.value = null;
@@ -400,7 +407,8 @@ class AddNewProductNewView extends StatelessWidget {
                                           selectedCategory(value),
                                       validator: (value) {
                                         if (value == null) {
-                                          return 'Please select product category';
+                                          return LangKeys
+                                              .pleaseSelectProductCategory.tr;
                                         }
                                         return null;
                                       },
@@ -427,8 +435,10 @@ class AddNewProductNewView extends StatelessWidget {
                                               controller: controller
                                                   .articleCodeController,
                                               decoration: InputDecoration(
-                                                labelText: 'Article Code',
-                                                hintText: 'Enter article code',
+                                                labelText:
+                                                    LangKeys.articleCode.tr,
+                                                hintText: LangKeys
+                                                    .enterArticleCode.tr,
                                               ),
                                             ),
                                           ),
@@ -496,7 +506,7 @@ class AddNewProductNewView extends StatelessWidget {
                                             AcnooDropdownStyle.menuItemStyle,
                                         style: AcnooDropdownStyle.textStyle,
                                         decoration: InputDecoration(
-                                          labelText: 'Product type',
+                                          labelText: LangKeys.productType.tr,
                                         ),
                                         isExpanded: true,
                                         value: selectedProductType.value,
@@ -567,7 +577,9 @@ class AddNewProductNewView extends StatelessWidget {
                                                   ),
                                                   const Gap(6),
                                                   Text(
-                                                    'Product Variation Wise Stock',
+                                                    LangKeys
+                                                        .productVariationWiseCode
+                                                        .tr,
                                                     style: AcnooTextStyle
                                                         .kSubtitleText
                                                         .copyWith(
@@ -608,7 +620,9 @@ class AddNewProductNewView extends StatelessWidget {
                                               ),
                                               const Gap(8),
                                               Text(
-                                                'Add variation tab plus icon',
+                                                LangKeys
+                                                    .productVariationTabPlusIcon
+                                                    .tr,
                                                 style: Theme.of(context)
                                                     .textTheme
                                                     .bodyMedium
@@ -779,10 +793,10 @@ class AddNewProductNewView extends StatelessWidget {
                                                     AcnooDropdownStyle
                                                         .menuItemStyle,
                                                 decoration: InputDecoration(
-                                                  labelText: 'Brand',
+                                                  labelText: LangKeys.brand.tr,
                                                 ),
                                                 hint: Text(
-                                                  'Select Brand',
+                                                  LangKeys.selectBrand.tr,
                                                   style: Theme.of(context)
                                                       .inputDecorationTheme
                                                       .hintStyle,
@@ -792,12 +806,15 @@ class AddNewProductNewView extends StatelessWidget {
                                                 items: [
                                                   // First Item
                                                   AcnooDropdownStyle.firstItem(
-                                                    title: controller
-                                                                .drawerSettings[
-                                                            "item_info"]!["model"]!
-                                                        ? '#'
-                                                        : 'Select Brand',
-                                                    actionTitle: '+Add New',
+                                                    title:
+                                                        controller.drawerSettings[
+                                                                    "item_info"]![
+                                                                "model"]!
+                                                            ? '#'
+                                                            : LangKeys
+                                                                .selectBrand.tr,
+                                                    actionTitle:
+                                                        '+${LangKeys.addNew.tr}',
                                                     onTap: () async {
                                                       controller.selectedBrand
                                                           .value = null;
@@ -876,11 +893,11 @@ class AddNewProductNewView extends StatelessWidget {
                                                     AcnooDropdownStyle
                                                         .menuItemStyle,
                                                 decoration: InputDecoration(
-                                                  labelText: 'Model',
+                                                  labelText: LangKeys.model.tr,
                                                 ),
                                                 isExpanded: true,
                                                 hint: Text(
-                                                  'Select Model',
+                                                  LangKeys.selectModel.tr,
                                                   style: Theme.of(context)
                                                       .inputDecorationTheme
                                                       .hintStyle,
@@ -889,12 +906,15 @@ class AddNewProductNewView extends StatelessWidget {
                                                 items: [
                                                   // First Item
                                                   AcnooDropdownStyle.firstItem(
-                                                    title: controller
-                                                                .drawerSettings[
-                                                            'item_info']!['brand']!
-                                                        ? '#'
-                                                        : 'Select Model',
-                                                    actionTitle: '+Add New',
+                                                    title:
+                                                        controller.drawerSettings[
+                                                                    'item_info']![
+                                                                'brand']!
+                                                            ? '#'
+                                                            : LangKeys
+                                                                .selectModel.tr,
+                                                    actionTitle:
+                                                        '+${LangKeys.addNew.tr}',
                                                     onTap: () async {
                                                       controller
                                                           .selectedBrandModel
@@ -996,10 +1016,11 @@ class AddNewProductNewView extends StatelessWidget {
                                                     AcnooDropdownStyle
                                                         .menuItemStyle,
                                                 decoration: InputDecoration(
-                                                  labelText: 'Product Warranty',
+                                                  labelText: LangKeys
+                                                      .productWarranty.tr,
                                                 ),
                                                 hint: Text(
-                                                  'Select Warranty',
+                                                  LangKeys.selectWarranty.tr,
                                                   style: Theme.of(context)
                                                       .inputDecorationTheme
                                                       .hintStyle,
@@ -1008,8 +1029,10 @@ class AddNewProductNewView extends StatelessWidget {
                                                 items: [
                                                   // First Item
                                                   AcnooDropdownStyle.firstItem(
-                                                    title: 'Select Warranty',
-                                                    actionTitle: '+Add New',
+                                                    title: LangKeys
+                                                        .selectWarranty.tr,
+                                                    actionTitle:
+                                                        '+${LangKeys.addNew.tr}',
                                                     onTap: () async {
                                                       selectedWarranty.value =
                                                           null;
@@ -1084,11 +1107,11 @@ class AddNewProductNewView extends StatelessWidget {
                                       controller.update();
                                     },
                                     tabs: [
-                                      'Stock',
+                                      LangKeys.stock.tr,
                                       if (controller
                                               .selectedProductType.value ==
                                           productModel.ProductType.Standard)
-                                        'Pricing'
+                                        LangKeys.pricing.tr
                                     ].map((e) => Tab(text: e)).toList(),
                                   ),
                                 ),

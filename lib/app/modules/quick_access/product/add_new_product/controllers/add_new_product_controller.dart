@@ -29,6 +29,7 @@ import '../../../../../widgets/common_widgets.dart';
 import '../../../../../widgets/helper_widgets/loading_widget.dart';
 import '../../../stock/stock_list/controllers/stock_list_controller.dart';
 import '../../product_list/controllers/product_list_controller.dart';
+import '../../../../../../services/language/lang_keys.dart';
 
 class AddNewProductController extends GetxController {
   //----------API Data Providers---------//
@@ -399,7 +400,7 @@ class AddNewProductController extends GetxController {
         return showScaffoldToast(
           context: Get.context!,
           message: _result['message']?['message']?.toString() ??
-              'Something went wrong, please try again',
+              LangKeys.someThingWentWrongPleaseTryAgain.tr,
         );
       } else {
         await productRepo.updateProductList().then(
@@ -460,7 +461,7 @@ class AddNewProductController extends GetxController {
         return showScaffoldToast(
           context: Get.context!,
           message: result['message']?['message']?.toString() ??
-              'Something went wrong, please try again',
+              LangKeys.someThingWentWrongPleaseTryAgain.tr,
         );
       } else {
         await productRepo.updateProductList().then(
