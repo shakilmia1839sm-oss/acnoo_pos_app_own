@@ -1,3 +1,4 @@
+import 'package:electronics_pos/services/language/lang_keys.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
@@ -13,15 +14,15 @@ class AddProductVariationView extends GetView<AddProductVariationController> {
     return GetBuilder<AddProductVariationController>(
       init: AddProductVariationController(),
       builder: (controller) => Scaffold(
-        appBar: AppBar(title: Text('Add Product')),
+        appBar: AppBar(title: Text(LangKeys.addProduct.tr)),
         body: AcnooScaffoldContainer(
           topBar: Padding(
             padding: REdgeInsets.fromLTRB(24, 24, 24, 0),
             child: TextFormField(
               controller: controller.productNameController,
               decoration: InputDecoration(
-                labelText: 'Product name',
-                hintText: 'Enter Product name',
+                labelText: LangKeys.productName.tr,
+                hintText: LangKeys.enterProductName.tr,
               ),
             ),
           ),
@@ -68,7 +69,7 @@ class AddProductVariationView extends GetView<AddProductVariationController> {
                     print(controller.productList.length);
                   },
                   style: AcnooButtonStyle.kPrimaryTextButton,
-                  child: Text('Save'),
+                  child: Text(LangKeys.save.tr),
                 )
               ],
             ),
