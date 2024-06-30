@@ -348,4 +348,5 @@ abstract class LangKeys {
   static const details = "Details";
   static const name = "Name";
   static const closingBalance = "Closing Balance";
+  static const noEmailAddressAdded = "No email address added!";
 }

@@ -211,7 +211,6 @@ class PartyDetailsView extends StatelessWidget {
                               ),
                             ),
                             const Gap(10),
-
                             Expanded(
                               child: //Email
                                   InkWell(

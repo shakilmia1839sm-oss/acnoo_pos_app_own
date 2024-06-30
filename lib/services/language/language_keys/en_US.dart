@@ -334,5 +334,6 @@ Map<String, String> _en_US = {
   LangKeys.details: "Details",
   LangKeys.name: "Name",
   LangKeys.phoneNumber : "Phone Number",
-  LangKeys.closingBalance : "Closing Balance"
+  LangKeys.closingBalance : "Closing Balance",
+  LangKeys.noEmailAddressAdded : "No email address added!",
 };

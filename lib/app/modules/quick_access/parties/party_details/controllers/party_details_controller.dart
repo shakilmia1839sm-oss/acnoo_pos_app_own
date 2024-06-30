@@ -5,6 +5,7 @@ import 'package:url_launcher/url_launcher.dart';
 import '../../../../../data/business/parties/parties_model.dart' as pm;
 import '../../../../../data/business/parties/parties_repo.dart';
 import '../../../../../widgets/common_widgets.dart';
+import '../../../../../../services/language/lang_keys.dart';
 
 class PartyDetailsController extends GetxController {
   final partiesRepo = PartiesRepoSingleton.instance;
@@ -12,13 +13,13 @@ class PartyDetailsController extends GetxController {
   String getPartyType() {
     switch (party?.partyType) {
       case "1":
-        return "Supplier";
+        return LangKeys.supplier.tr;
       case "2":
-        return "Dealer";
+        return LangKeys.dealer.tr;
       case "3":
-        return "Retailer";
+        return LangKeys.retailer.tr;
       case "4":
-        return "Wholesaler";
+        return LangKeys.wholeSeller.tr;
       default:
         return "";
     }
@@ -45,7 +46,7 @@ class PartyDetailsController extends GetxController {
     } else {
       showScaffoldToast(
         context: Get.context!,
-        message: 'No email address added!',
+        message: LangKeys.noEmailAddressAdded.tr,
       );
     }
   }
@@ -59,7 +60,7 @@ class PartyDetailsController extends GetxController {
     } else {
       showScaffoldToast(
         context: Get.context!,
-        message: 'No email address added!',
+        message: LangKeys.noEmailAddressAdded.tr,
       );
     }
   }
@@ -72,13 +73,13 @@ class PartyDetailsController extends GetxController {
       } else {
         return showScaffoldToast(
           context: Get.context!,
-          message: 'No email app found to open this address.',
+          message: LangKeys.noEmailAddressAdded.tr,
         );
       }
     } else {
       return showScaffoldToast(
         context: Get.context!,
-        message: 'No email address added!',
+        message: LangKeys.noEmailAddressAdded.tr,
       );
     }
   }
