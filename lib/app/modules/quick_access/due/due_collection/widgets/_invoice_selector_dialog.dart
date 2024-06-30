@@ -18,25 +18,63 @@ class __InvoiceSelectorDialog extends StatefulWidget {
 
 class __InvoiceSelectorDialogState extends State<__InvoiceSelectorDialog> {
   late final _scrollController = ScrollController();
-  bool _foundInvoice = false;
   late final _searchController = TextEditingController();
 
-  List<dd.DueData?> _selectedInvoice = [];
+  List<dd.DueData?> _searchableInvoice = [];
+  void _handleSearch(String query) {
+    final _mainList = widget.dueList;
+    final _strippedQuery = query.trim().toLowerCase();
+    _searchableInvoice.clear();
 
+    if (query.isEmpty) {
+      _searchableInvoice.addAll(_mainList);
+      return setState(() => _searchableInvoice);
+    }
+
+    final _foundList = _mainList.where((dueData) {
+      final _foundByInvoiceNumber =
+          dueData?.invoiceNumber?.toLowerCase().contains(
+                _strippedQuery,
+              );
+
+      return _foundByInvoiceNumber ?? false;
+    }).toList();
+
+    setState(() => _searchableInvoice.addAll(_foundList));
+  }
+
+  bool _allChecked = false;
+  void _handleCheckAll(bool value) {
+    if (value) {
+      _selectedInvoice.clear();
+      _selectedInvoice.addAll(widget.dueList);
+    } else {
+      _selectedInvoice.clear();
+    }
+
+    setState(() => _allChecked = value);
+  }
+
+  List<dd.DueData?> _selectedInvoice = [];
   void _selectInvoice(dd.DueData? invoice) {
     _selectedInvoice.contains(invoice)
         ? _selectedInvoice.remove(invoice)
         : _selectedInvoice.add(invoice);
-    setState(() => _selectedInvoice);
+    setState(() {
+      _allChecked = (_selectedInvoice.length == widget.dueList.length);
+    });
   }
 
   @override
   void initState() {
     if (mounted) {
-      setState(
-        () => _selectedInvoice.addAll(widget.selectedList),
-      );
+      setState(() {
+        _searchableInvoice.addAll(widget.dueList);
+        _selectedInvoice.addAll(widget.selectedList);
+        _allChecked = widget.dueList.length == _selectedInvoice.length;
+      });
     }
+
     super.initState();
   }
 
@@ -92,7 +130,7 @@ class __InvoiceSelectorDialogState extends State<__InvoiceSelectorDialog> {
             ],
           ),
         ),
-        contentPadding: REdgeInsets.fromLTRB(20, 0, 20, 24),
+        contentPadding: REdgeInsets.fromLTRB(16, 0, 16, 20),
         content: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
@@ -103,9 +141,21 @@ class __InvoiceSelectorDialogState extends State<__InvoiceSelectorDialog> {
                 hintText: 'Search here...',
                 suffixIcon: Icon(FeatherIcons.search, size: 24.sp),
               ),
-              onChanged: (value) => setState(() => _foundInvoice),
+              onChanged: _handleSearch,
             ),
             const RSizedBox(height: 8),
+
+            // Select All Button
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Text('Select All'),
+                Checkbox(
+                  value: _allChecked,
+                  onChanged: (value) => _handleCheckAll(value!),
+                )
+              ],
+            ).marginOnly(right: 14.w),
 
             Flexible(
               child: Container(
@@ -127,22 +177,15 @@ class __InvoiceSelectorDialogState extends State<__InvoiceSelectorDialog> {
                         trackVisibility: true,
                         trackColor: AcnooAppColors.kLine,
                         thumbColor: AcnooAppColors.kWhite,
-                        crossAxisMargin: 2,
+                        crossAxisMargin: 0,
                         child: SingleChildScrollView(
                           controller: _scrollController,
                           child: Column(
                             mainAxisAlignment: MainAxisAlignment.center,
                             children: List.generate(
-                              widget.dueList.length,
+                              _searchableInvoice.length,
                               (index) {
-                                final _invoice = widget.dueList[index];
-                                final _foundSerial = widget.dueList.any(
-                                  (element) =>
-                                      element?.invoiceNumber
-                                          ?.contains(_searchController.text) ??
-                                      false,
-                                );
-                                if (!_foundSerial) return SizedBox.shrink();
+                                final _invoice = _searchableInvoice[index];
 
                                 return _buildSerialNoWidget(
                                   invoiceNumber:
@@ -152,7 +195,7 @@ class __InvoiceSelectorDialogState extends State<__InvoiceSelectorDialog> {
                                     _invoice,
                                   ),
                                   onCheck: (value) => _selectInvoice(_invoice),
-                                );
+                                ).marginOnly(right: 16.w);
                               },
                             ),
                           ),
@@ -204,6 +247,7 @@ class __InvoiceSelectorDialogState extends State<__InvoiceSelectorDialog> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Expanded(
+              flex: 10,
               child: Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -217,10 +261,17 @@ class __InvoiceSelectorDialogState extends State<__InvoiceSelectorDialog> {
                 ],
               ),
             ),
-            Checkbox(
-              value: isChecked,
-              onChanged: onCheck,
-              visualDensity: const VisualDensity(horizontal: -4, vertical: -4),
+            const RSizedBox(width: 8),
+            Flexible(
+              flex: 1,
+              child: Checkbox(
+                value: isChecked,
+                onChanged: onCheck,
+                visualDensity: const VisualDensity(
+                  horizontal: -4,
+                  vertical: -4,
+                ),
+              ),
             )
           ],
         ),
