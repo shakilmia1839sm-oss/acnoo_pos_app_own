@@ -33,8 +33,8 @@ class StockTab extends StatelessWidget {
                   decoration: InputDecoration(
                     labelText: controller.selectedProductType.value ==
                             productModel.ProductType.Variation
-                        ? 'Total Qty'
-                        : 'Quantity*',
+                        ? LangKeys.totalQuantity.tr
+                        : LangKeys.quantities.tr,
                     hintText: 'EX: 10',
 
                     // Add Serial No.
@@ -95,8 +95,8 @@ class StockTab extends StatelessWidget {
                     decoration: InputDecoration(
                       labelText: controller.selectedProductType.value ==
                               productModel.ProductType.Variation
-                          ? 'Total Free Qty'
-                          : 'Free Quantity',
+                          ? LangKeys.totalFreeQuantity.tr
+                          : LangKeys.freeQuantity.tr,
                       hintText: 'EX: 5',
 
                       // Add Serial No.
@@ -170,7 +170,7 @@ class StockTab extends StatelessWidget {
                       controller: controller.lowStockController,
                       keyboardType: TextInputType.number,
                       decoration: InputDecoration(
-                        labelText: 'Low Stock Qty',
+                        labelText: LangKeys.lowStockQuantity.tr,
                         hintText: 'EX: 3',
                       ),
                       inputFormatters: [
@@ -201,10 +201,10 @@ class StockTab extends StatelessWidget {
                         style: AcnooDropdownStyle.textStyle,
                         menuItemStyleData: AcnooDropdownStyle.menuItemStyle,
                         decoration: InputDecoration(
-                          labelText: 'Product Units',
+                          labelText: LangKeys.productUnit.tr,
                         ),
                         hint: Text(
-                          'Select Unit',
+                          LangKeys.selectUnit.tr,
                           style:
                               Theme.of(context).inputDecorationTheme.hintStyle,
                         ),
@@ -217,8 +217,8 @@ class StockTab extends StatelessWidget {
                                         ?["low_quantity"] ??
                                     false)
                                 ? '#'
-                                : 'Select Unit',
-                            actionTitle: '+Add New',
+                                : LangKeys.selectUnit.tr,
+                            actionTitle: '+${LangKeys.addNew.tr}',
                             onTap: () async {
                               controller.selectedUnit.value = null;
 
@@ -270,10 +270,10 @@ class StockTab extends StatelessWidget {
                 menuItemStyleData: AcnooDropdownStyle.menuItemStyle,
                 style: AcnooDropdownStyle.textStyle,
                 decoration: InputDecoration(
-                  labelText: 'Warehouse',
+                  labelText: LangKeys.wareHouse.tr,
                 ),
                 hint: Text(
-                  'Select Warehouse',
+                  LangKeys.selectWareHouse.tr,
                   style: Theme.of(context).inputDecorationTheme.hintStyle,
                 ),
                 isExpanded: true,
@@ -281,8 +281,8 @@ class StockTab extends StatelessWidget {
                 items: [
                   // First Item
                   AcnooDropdownStyle.firstItem<int?>(
-                    title: 'Select Warehouse',
-                    actionTitle: '+Add New',
+                    title: LangKeys.selectWareHouse.tr,
+                    actionTitle: '+${LangKeys.addNew.tr}',
                     value: -1,
                     onTap: () async {
                       controller.selectedWarehouse.value = null;
@@ -302,7 +302,7 @@ class StockTab extends StatelessWidget {
 
                   // In-house
                   DropdownMenuItem<int?>(
-                    child: Text('In-house'),
+                    child: Text(LangKeys.inHouse.tr),
                     value: null,
                   ),
 
@@ -342,8 +342,8 @@ class StockTab extends StatelessWidget {
                       readOnly: true,
                       controller: controller.manufacturingDateController,
                       decoration: InputDecoration(
-                        labelText: 'Manufacturing Date',
-                        hintText: 'Select Date',
+                        labelText: LangKeys.manufacturingDate.tr,
+                        hintText: LangKeys.selectDate.tr,
                         suffixIcon: Icon(IconlyLight.calendar),
                         suffixIconConstraints: BoxConstraints.tightFor(
                           height: 56 / 2,
@@ -381,8 +381,8 @@ class StockTab extends StatelessWidget {
                       readOnly: true,
                       controller: controller.expireDateController,
                       decoration: InputDecoration(
-                        labelText: 'Expire Date',
-                        hintText: 'Select Date',
+                        labelText: LangKeys.expireDate.tr,
+                        hintText: LangKeys.selectDate.tr,
                         suffixIcon: Icon(IconlyLight.calendar),
                         suffixIconConstraints: BoxConstraints.tightFor(
                           height: 56 / 2,
@@ -416,8 +416,8 @@ class StockTab extends StatelessWidget {
               controller: controller.manufactureController,
               keyboardType: TextInputType.name,
               decoration: InputDecoration(
-                labelText: 'Manufacturer',
-                hintText: 'Enter manufacture',
+                labelText: LangKeys.manufacturer.tr,
+                hintText: LangKeys.enterManufacturer.tr,
               ),
             ).marginOnly(bottom: 20),
           ),
@@ -429,8 +429,8 @@ class StockTab extends StatelessWidget {
               controller: controller.descriptionController,
               maxLines: 3,
               decoration: InputDecoration(
-                labelText: 'Description',
-                hintText: 'Enter description',
+                labelText: LangKeys.description.tr,
+                hintText: LangKeys.enterDescription.tr,
               ),
             ),
           )
@@ -490,7 +490,7 @@ class StockTab extends StatelessWidget {
   void _showInhouseError(BuildContext context) {
     return showScaffoldToast(
       context: context,
-      message: 'Cannot updated warehouse product stock',
+      message: LangKeys.cannotUpdateWarehouseProductStock.tr,
     );
   }
 }

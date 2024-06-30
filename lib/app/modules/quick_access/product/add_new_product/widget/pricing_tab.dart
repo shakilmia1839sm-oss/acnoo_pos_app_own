@@ -25,8 +25,8 @@ class PricingTab extends StatelessWidget {
             controller: controller.purchasePriceController,
             keyboardType: TextInputType.number,
             decoration: InputDecoration(
-              labelText: 'Purchase Price*',
-              hintText: 'Enter Purchase Price',
+              labelText: LangKeys.purchasePrice.tr,
+              hintText: LangKeys.enterPurchasePrice.tr,
               suffixIcon: Visibility(
                 visible: controller
                     .drawerSettings['taxes_discount']!['purchase_price_tax']!,
@@ -35,9 +35,9 @@ class PricingTab extends StatelessWidget {
                     value: selected.value,
                     items: [
                       DropdownMenuItem(
-                          child: Text('With Tax'), value: 'With Tax'),
+                          child: Text(LangKeys.withTax.tr), value: 'With Tax'),
                       DropdownMenuItem(
-                        child: Text('Without Tax'),
+                        child: Text(LangKeys.withOutTax.tr),
                         value: 'Without Tax',
                       ),
                     ],
@@ -64,8 +64,8 @@ class PricingTab extends StatelessWidget {
             controller: controller.salesPriceController,
             keyboardType: TextInputType.number,
             decoration: InputDecoration(
-              labelText: 'Sales Price*',
-              hintText: 'Enter Sales Price',
+              labelText: LangKeys.salePrices.tr,
+              hintText: LangKeys.enterSalePrice.tr,
               suffixIcon: Visibility(
                 visible: controller
                     .drawerSettings["taxes_discount"]!["sale_price_tax"]!,
@@ -74,9 +74,9 @@ class PricingTab extends StatelessWidget {
                     value: selected.value,
                     items: [
                       DropdownMenuItem(
-                          child: Text('With Tax'), value: 'With Tax'),
+                          child: Text(LangKeys.withTax.tr), value: 'With Tax'),
                       DropdownMenuItem(
-                        child: Text('Without Tax'),
+                        child: Text(LangKeys.withOutTax.tr),
                         value: 'Without Tax',
                       ),
                     ],
@@ -105,16 +105,16 @@ class PricingTab extends StatelessWidget {
                 controller: controller.discountController,
                 keyboardType: TextInputType.numberWithOptions(decimal: true),
                 decoration: InputDecoration(
-                  labelText: 'Discount',
-                  hintText: 'Enter Discount',
+                  labelText: LangKeys.discount.tr,
+                  hintText: LangKeys.enterDiscount.tr,
                   suffixIcon: ObxValue(
                     (selected) => AcnooDropdownSuffix<String?>(
                       value: selected.value,
                       items: [
                         DropdownMenuItem(
-                            child: Text('Percentage'), value: 'Percentage'),
+                            child: Text(LangKeys.percentage.tr), value: 'Percentage'),
                         DropdownMenuItem(
-                          child: Text('Fixed'),
+                          child: Text(LangKeys.fixed.tr),
                           value: 'Fixed',
                         ),
                       ],
@@ -167,8 +167,8 @@ class PricingTab extends StatelessWidget {
               controller: controller.dealerPriceController,
               keyboardType: TextInputType.number,
               decoration: InputDecoration(
-                labelText: 'Dealer Price',
-                hintText: 'Enter Sales Price',
+                labelText: LangKeys.dealerPrice.tr,
+                hintText: LangKeys.enterDealerPrice.tr,
                 suffixIcon: Visibility(
                   visible: controller
                       .drawerSettings['taxes_discount']!['sale_price_tax']!,
@@ -177,9 +177,9 @@ class PricingTab extends StatelessWidget {
                       value: selected.value,
                       items: [
                         DropdownMenuItem(
-                            child: Text('With Tax'), value: 'With Tax'),
+                            child: Text(LangKeys.withTax.tr), value: 'With Tax'),
                         DropdownMenuItem(
-                          child: Text('Without Tax'),
+                          child: Text(LangKeys.withOutTax.tr),
                           value: 'Without Tax',
                         ),
                       ],
@@ -217,7 +217,7 @@ class PricingTab extends StatelessWidget {
                 ),
                 SizedBox(width: 8),
                 Text(
-                  'Add Wholesale Price',
+                  LangKeys.addWholeSalePrice.tr,
                   style: AcnooTextStyle.kSubtitleText.copyWith(
                     fontWeight: FontWeight.w500,
                     color: AcnooAppColors.kPrimary,
@@ -250,8 +250,8 @@ class PricingTab extends StatelessWidget {
               controller: controller.wholeSalePriceController,
               keyboardType: TextInputType.number,
               decoration: InputDecoration(
-                labelText: 'Wholesale Price',
-                hintText: 'Enter Wholesale Price',
+                labelText: LangKeys.wholesalePrice.tr,
+                hintText: LangKeys.enterWholesalePrice.tr,
                 suffixIcon: Visibility(
                   visible: controller
                       .drawerSettings['taxes_discount']!["sale_price_tax"]!,
@@ -260,9 +260,9 @@ class PricingTab extends StatelessWidget {
                       value: selected.value,
                       items: [
                         DropdownMenuItem(
-                            child: Text('With Tax'), value: 'With Tax'),
+                            child: Text(LangKeys.withTax.tr), value: 'With Tax'),
                         DropdownMenuItem(
-                          child: Text('Without Tax'),
+                          child: Text(LangKeys.withOutTax.tr),
                           value: 'Without Tax',
                         ),
                       ],
