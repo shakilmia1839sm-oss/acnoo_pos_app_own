@@ -1,6 +1,7 @@
+import 'package:flutter/material.dart';
+
 import 'package:dropdown_button2/dropdown_button2.dart';
 import 'package:feather_icons/feather_icons.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:gap/gap.dart';
 import 'package:get/get.dart';
@@ -11,6 +12,7 @@ import 'package:unicons/unicons.dart';
 
 import '../../../../../../core/helpers/extensions.dart';
 import '../../../../../../core/helpers/number_formatter.dart';
+import '../../../../../../services/language/lang_keys.dart';
 import '../../../../../data/business/due_list/due_list_model.dart' as dlm;
 import '../../../../../widgets/common_widgets.dart';
 import '../../../../../widgets/constants.dart';
@@ -19,7 +21,6 @@ import '../../../../../widgets/helper_widgets/loading_widget.dart';
 import '../../../../../widgets/success_dialog.dart';
 import '../../model/due_model.dart' as dd;
 import '../controllers/due_collection_controller.dart';
-import '../../../../../../services/language/lang_keys.dart';
 
 part '../widgets/_invoice_selector_dialog.dart';
 
@@ -511,12 +512,14 @@ class DueCollectionView extends StatelessWidget {
                                             MainAxisAlignment.spaceBetween,
                                         children: [
                                           Text(
-                                            // (controller.dueInvoice.value ==
-                                            //             null &&
-                                            //         controller.selectedParty
-                                            //                 .value !=
-                                            //             null)
-                                            1 == 1
+                                            (controller.selectedParty.value !=
+                                                        null &&
+                                                    (controller.dueInvoice
+                                                                .length ==
+                                                            1 &&
+                                                        controller.dueInvoice
+                                                                .first ==
+                                                            null))
                                                 ? LangKeys.partyDue.tr
                                                 : LangKeys.invoiceDue.tr,
                                             style: AcnooTextStyle.kSubtitleText
@@ -527,16 +530,19 @@ class DueCollectionView extends StatelessWidget {
                                             ),
                                           ),
                                           Obx(
-                                            () => Text(
-                                              '${AcnooUtils.businessCurrency}${controller.invoiceDueAmount.value.addCommaSeparator}',
-                                              style: AcnooTextStyle
-                                                  .kSubtitleText
-                                                  .copyWith(
-                                                fontSize: 16.spMax,
-                                                color: AcnooAppColors.k09,
-                                                fontWeight: FontWeight.w500,
-                                              ),
-                                            ),
+                                            () {
+                                              print(controller.dueInvoice);
+                                              return Text(
+                                                '${AcnooUtils.businessCurrency}${controller.invoiceDueAmount.value.addCommaSeparator}',
+                                                style: AcnooTextStyle
+                                                    .kSubtitleText
+                                                    .copyWith(
+                                                  fontSize: 16.spMax,
+                                                  color: AcnooAppColors.k09,
+                                                  fontWeight: FontWeight.w500,
+                                                ),
+                                              );
+                                            },
                                           ),
                                         ],
                                       ),
@@ -569,16 +575,18 @@ class DueCollectionView extends StatelessWidget {
                                                           ? true
                                                           : isReceived.value,
                                                       onChanged: (value) {
-                                                        isReceived(value);
-                                                        controller
-                                                            .paidAmountController
-                                                            .text = (isReceived
-                                                                    .value
-                                                                ? controller
-                                                                    .remainingDue
-                                                                    .value
-                                                                : 0)
-                                                            .addCommaSeparator;
+                                                        if (!_isMultiDue) {
+                                                          isReceived(value);
+                                                          controller
+                                                              .paidAmountController
+                                                              .text = (isReceived
+                                                                      .value
+                                                                  ? controller
+                                                                      .invoiceDueAmount
+                                                                      .value
+                                                                  : 0)
+                                                              .addCommaSeparator;
+                                                        }
                                                       },
                                                       visualDensity:
                                                           const VisualDensity(
@@ -1030,14 +1038,18 @@ class DueCollectionView extends StatelessWidget {
     final _result = await showDialog(
       context: context,
       builder: (popupContext) => __InvoiceSelectorDialog(
-        dueList: [
-          if (controller.selectedParty.value?.balance?.isNegative ?? false)
-            null,
-          ...controller.partyDueData,
-        ],
+        dueList: controller.partyDueData,
         selectedList: controller.dueInvoice,
         onSave: (selectedList) {
+          controller.paidAmountController.clear();
           controller.dueInvoice(selectedList);
+          if (selectedList.length > 1) {
+            controller.paidAmountController.text =
+                controller.invoiceDueAmount.value.addCommaSeparator;
+          }
+          controller.handleDueCalculation(
+            controller.paidAmountController.text.removeComma,
+          );
         },
       ),
     );

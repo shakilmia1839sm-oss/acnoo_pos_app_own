@@ -1,7 +1,7 @@
 class DueInvoiceModel {
   bool? success;
   Message? message;
-  DueInvoice? data;
+  List<DueInvoice>? data;
 
   DueInvoiceModel({this.success, this.message, this.data});
 
@@ -10,13 +10,25 @@ class DueInvoiceModel {
         success: json["success"],
         message:
             json["message"] == null ? null : Message.fromJson(json["message"]),
-        data: json["data"] == null ? null : DueInvoice.fromJson(json["data"]),
+        data: json["data"] == null
+            ? []
+            : List<DueInvoice>.from(
+                json["data"]!.map(
+                  (x) => DueInvoice.fromJson(x),
+                ),
+              ),
       );
 
   Map<String, dynamic> toJson() => {
         "success": success,
         "message": message?.toJson(),
-        "data": data?.toJson(),
+        "data": data == null
+            ? []
+            : List<dynamic>.from(
+                data!.map(
+                  (x) => x.toJson(),
+                ),
+              ),
       };
 }
 
@@ -29,6 +41,7 @@ class DueInvoice {
   int? partyId;
   int? businessId;
   String? receivedStatus;
+  int? collectStatus;
   DateTime? collectDate;
   int? status;
   num? remainingDueAmount;
@@ -52,6 +65,7 @@ class DueInvoice {
     this.partyId,
     this.businessId,
     this.receivedStatus,
+    this.collectStatus,
     this.collectDate,
     this.status,
     this.remainingDueAmount,
@@ -78,6 +92,7 @@ class DueInvoice {
         partyId: int.tryParse(json["party_id"].toString()),
         businessId: int.tryParse(json["business_id"].toString()),
         receivedStatus: json["received_status"],
+        collectStatus: json["collect_status"],
         collectDate: json["collect_date"] == null
             ? null
             : DateTime.parse(json["collect_date"]),

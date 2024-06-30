@@ -1,10 +1,12 @@
 import 'dart:io';
 
 import 'package:flutter/material.dart';
+
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 
 import '../../../../../../core/helpers/extensions.dart';
+import '../../../../../../services/language/lang_keys.dart';
 import '../../../../../data/business/due_list/due_invoice_model.dart' as dInv;
 import '../../../../../data/business/due_list/due_list_model.dart' as dlm;
 import '../../../../../data/business/due_list/due_list_repo.dart';
@@ -20,7 +22,6 @@ import '../../../purchase/purchase_list/controllers/purchase_list_controller.dar
 import '../../../sales/sales_list/controllers/sales_list_controller.dart';
 import '../../due_list/controllers/due_list_controller.dart';
 import '../../model/due_model.dart' as dd;
-import '../../../../../../services/language/lang_keys.dart';
 
 class DueCollectionController extends GetxController {
   final formKey = GlobalKey<FormState>();
@@ -170,6 +171,10 @@ class DueCollectionController extends GetxController {
     if (party == null) return;
 
     if (party.partyType == "1") {
+      if (party.balance?.isNegative == true) {
+        partyDueData.add(_addOpeningDue(party));
+      }
+
       for (var dueInv in party.purchase ?? <dlm.Purchase>[]) {
         final _invoice = (dueInv.invoice != null && dueInv.prefix != null)
             ? "${dueInv.prefix}${dueInv.invoice}"
@@ -183,6 +188,9 @@ class DueCollectionController extends GetxController {
         ));
       }
     } else {
+      if (party.balance?.isNegative == true) {
+        partyDueData.add(_addOpeningDue(party));
+      }
       for (var dueInv in party.sales ?? <dlm.Purchase>[]) {
         final _invoice = (dueInv.invoice != null && dueInv.prefix != null)
             ? "${dueInv.prefix}${dueInv.invoice}"
@@ -196,6 +204,16 @@ class DueCollectionController extends GetxController {
         ));
       }
     }
+  }
+
+  dd.DueData _addOpeningDue(dlm.DueParty dueParty) {
+    return dd.DueData(
+      dueType: dd.DueType.OPENING_DUE,
+      party: dueParty,
+      invoiceID: null,
+      invoiceNumber: 'Opening Due',
+      currentDueAmount: dueParty.balance?.abs(),
+    );
   }
   //-------Party Due Data--------//
 
@@ -279,10 +297,11 @@ class DueCollectionController extends GetxController {
             dInv.DueInvoiceModel _invoiceModel = dInv.DueInvoiceModel.fromJson(
               _invoiceData as Map<String, dynamic>,
             );
-            Get.offNamed(
-              '/invoice-print-setting',
-              arguments: {'invoiceData': _invoiceModel.data},
-            );
+            Get.back(closeOverlays: true);
+            // Get.offNamed(
+            //   '/invoice-print-setting',
+            //   arguments: {'invoiceData': _invoiceModel.data},
+            // );
           }
         }
       },
@@ -333,10 +352,22 @@ class DueCollectionController extends GetxController {
   }
   //-------Update Dependency--------//
 
+  void _handleUpdatingDueCalculation() {
+    // Calculate Invoice Due Amount
+    ever(dueInvoice, (callback) {
+      final _totalDue = callback.fold<num>(0, (p, eV) {
+        if (eV == null) return ((selectedParty.value?.balance ?? 0).abs()) + p;
+        return p + (eV.currentDueAmount ?? 0);
+      });
+      invoiceDueAmount(_totalDue);
+    });
+  }
+
   @override
   void onInit() async {
     dateController.text = DateFormat('dd/MM/yyyy').format(DateTime.now());
     timeController.text = DateFormat('hh:mm a').format(DateTime.now());
+    _handleUpdatingDueCalculation();
 
     //------------------Search Debouncer-------------------//
     _debounceWorker = debounce(
@@ -352,14 +383,6 @@ class DueCollectionController extends GetxController {
 
       await handleSingleCollect();
       update();
-    });
-
-    ever(dueInvoice, (callback) {
-      final _totalDue = callback.fold<num>(0, (p, eV) {
-        if (eV == null) return ((selectedParty.value?.balance ?? 0).abs()) + p;
-        return p + (eV.currentDueAmount ?? 0);
-      });
-      invoiceDueAmount(_totalDue);
     });
 
     super.onInit();

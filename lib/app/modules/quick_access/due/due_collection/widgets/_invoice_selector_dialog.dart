@@ -75,7 +75,7 @@ class __InvoiceSelectorDialogState extends State<__InvoiceSelectorDialog> {
                     ),
                   ),
                   Text(
-                    "widget.productName",
+                    "Total ${widget.dueList.length}/${_selectedInvoice.length} Selected",
                     style: AcnooTextStyle.kSubtitleText.copyWith(
                       fontSize: 14,
                       fontWeight: FontWeight.w500,
@@ -146,7 +146,7 @@ class __InvoiceSelectorDialogState extends State<__InvoiceSelectorDialog> {
 
                                 return _buildSerialNoWidget(
                                   invoiceNumber:
-                                      _invoice?.invoiceNumber ?? 'Opening Due',
+                                      _invoice?.invoiceNumber ?? 'N/A',
                                   invoiceDue: _invoice?.currentDueAmount ?? 0,
                                   isChecked: _selectedInvoice.contains(
                                     _invoice,
