@@ -1,5 +1,6 @@
 import 'package:electronics_pos/app/data/products/brands/brands_model.dart';
 import 'package:electronics_pos/app/widgets/common_widgets.dart';
+import 'package:electronics_pos/services/language/lang_keys.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:internet_connection_checker/internet_connection_checker.dart';
@@ -31,7 +32,7 @@ class AddBrandController extends GetxController {
           } else {
             showScaffoldToast(
               context: Get.context!,
-              message: 'Something went wrong.',
+              message: LangKeys.someThingWentWrong.tr,
             );
           }
         },
@@ -40,7 +41,7 @@ class AddBrandController extends GetxController {
     } else {
       showScaffoldToast(
         context: Get.context!,
-        message: 'No internet connection',
+        message: LangKeys.noInterNetConnection.tr,
       );
     }
   }
@@ -64,7 +65,7 @@ class AddBrandController extends GetxController {
           } else {
             showScaffoldToast(
               context: Get.context!,
-              message: 'Something went wrong.',
+              message: LangKeys.someThingWentWrong.tr,
             );
           }
         },
@@ -73,7 +74,7 @@ class AddBrandController extends GetxController {
     } else {
       showScaffoldToast(
         context: Get.context!,
-        message: 'No internet connection',
+        message: LangKeys.noInterNetConnection.tr,
       );
     }
   }

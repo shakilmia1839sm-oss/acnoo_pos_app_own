@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 
+import '../../../../../../../../services/language/lang_keys.dart';
 import '../../../../../../../widgets/common_widgets.dart';
 import '../../../../../../../widgets/constants.dart';
 import '../../../../../../../widgets/helper_widgets/loading_widget.dart';
@@ -16,7 +17,7 @@ class AddBrandView extends StatelessWidget {
         onTap: () => FocusManager.instance.primaryFocus?.unfocus(),
         child: Scaffold(
           appBar: AppBar(
-            title: Text(controller.isEditMode ? 'Edit Brand' : 'Add New Brand'),
+            title: Text(controller.isEditMode ? LangKeys.editBrand.tr : LangKeys.addNewBrand.tr),
           ),
           body: AcnooScaffoldContainer(
             child: SingleChildScrollView(
@@ -28,8 +29,8 @@ class AddBrandView extends StatelessWidget {
                     TextFormField(
                       controller: controller.brandNameController,
                       decoration: InputDecoration(
-                        labelText: 'Brand Name',
-                        hintText: 'Enter Brand Name',
+                        labelText: LangKeys.brandName.tr,
+                        hintText: LangKeys.enterBrandName.tr,
                       ),
                       validator: (value) => controller.handleValidation(value),
                     ),
@@ -57,7 +58,7 @@ class AddBrandView extends StatelessWidget {
                       },
 
                       style: AcnooButtonStyle.kPrimaryTextButton,
-                      child: Text(controller.isEditMode ? 'Update' : 'Save'),
+                      child: Text(controller.isEditMode ? LangKeys.update.tr : LangKeys.save.tr),
                     ),
                   ],
                 ),

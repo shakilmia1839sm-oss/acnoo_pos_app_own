@@ -421,4 +421,9 @@ abstract class LangKeys {
   static const endYourFreePlan = "End your Free plan";
   static const yourPackageIsAlmostDoneBuyYourPlan = "Your Free Package is almost done, buy your next plan Thanks.";
   static const updateYourPackage = "Update Your Package";
+  static const editBrand = "Edit Brand";
+  static const addNewBrand = "Add New Brand";
+  static const brandName = "Brand Name";
+  static const enterBrandName = "Enter Brand Name";
+  static const noInterNetConnection = "No internet connection";
 }

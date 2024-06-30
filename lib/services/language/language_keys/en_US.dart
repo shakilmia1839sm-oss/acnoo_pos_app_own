@@ -402,5 +402,9 @@ Map<String, String> _en_US = {
   LangKeys.camera: "Camera",
   LangKeys.endYourFreePlan: "End your Free plan",
   LangKeys.yourPackageIsAlmostDoneBuyYourPlan: "Your Free Package is almost done, buy your next plan Thanks.",
-  LangKeys.updateYourPackage: "Update Your Package",
+  LangKeys.editBrand: "Edit Brand",
+  LangKeys.addNewBrand: "Add New Brand",
+  LangKeys.brandName: "Brand Name",
+  LangKeys.enterBrandName: "Enter Brand Name",
+  LangKeys.noInterNetConnection: "No internet connection",
 };
