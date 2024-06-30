@@ -5,7 +5,6 @@ import 'package:feather_icons/feather_icons.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:gap/gap.dart';
 import 'package:get/get.dart';
-import 'package:get_storage/get_storage.dart';
 import 'package:iconly/iconly.dart';
 import 'package:intl/intl.dart';
 import 'package:searchfield/searchfield.dart';
@@ -118,11 +117,21 @@ class DueCollectionView extends StatelessWidget {
                                               ),
                                             )
                                           : InkWell(
-                                              onTap: () =>
-                                                  _handleSelectingInvoice(
-                                                context,
-                                                controller,
-                                              ),
+                                              onTap: () {
+                                                if (controller
+                                                        .selectedParty.value ==
+                                                    null) {
+                                                  return showScaffoldToast(
+                                                    context: context,
+                                                    message:
+                                                        'Please select a party first',
+                                                  );
+                                                }
+                                                _handleSelectingInvoice(
+                                                  context,
+                                                  controller,
+                                                );
+                                              },
                                               child:
                                                   FormField<List<dd.DueData?>>(
                                                 key: controller.invoiceState,
@@ -532,7 +541,6 @@ class DueCollectionView extends StatelessWidget {
                                           ),
                                           Obx(
                                             () {
-                                              print(controller.dueInvoice);
                                               return Text(
                                                 '${AcnooUtils.businessCurrency}${controller.invoiceDueAmount.value.addCommaSeparator}',
                                                 style: AcnooTextStyle
