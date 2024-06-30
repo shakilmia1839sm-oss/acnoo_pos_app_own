@@ -3,13 +3,15 @@ import 'dart:developer';
 import 'dart:io';
 
 import 'package:dio/dio.dart' as dio;
-import 'package:electronics_pos/app/modules/quick_access/due/model/due_model.dart';
 import 'package:get_storage/get_storage.dart';
 import 'package:http/http.dart' as http;
 import 'package:pretty_dio_logger/pretty_dio_logger.dart';
 
+import 'package:electronics_pos/app/modules/quick_access/due/model/due_model.dart';
+
 import '../../../../services/api_services/api_const.dart';
 import '../../../../services/storage_service/local_storage_service.dart';
+
 import 'due_collection_list_model.dart';
 import 'due_list_model.dart';
 
@@ -146,7 +148,7 @@ class _DueListRepository {
         _dueData.fields.add(
           MapEntry(
             _keyName,
-            _invoice == null ? '' : _invoice.invoiceID.toString(),
+            _invoice?.invoiceID == null ? '' : _invoice!.invoiceID.toString(),
           ),
         );
       }
@@ -158,29 +160,29 @@ class _DueListRepository {
     }
     log(jsonEncode(reqRes));
 
-    // try {
-    //   dio.Response response = await _dioClient.post(
-    //     _apiConf.baseUrl +
-    //         (isSaleDue ? _apiConf.dueCollect : _apiConf.duePayment),
-    //     options: dio.Options(
-    //       headers: {
-    //         "Authorization": "Bearer $_token",
-    //         "Accept": "application/json",
-    //       },
-    //     ),
-    //     data: _dueData,
-    //   );
-    //   print('Due status${response.statusCode}');
-    //   return {
-    //     "statusCode": response.statusCode,
-    //     "message": response.data,
-    //   };
-    // } on dio.DioException catch (e) {
-    //   return {
-    //     "statusCode": -1,
-    //     "message": e.response?.data,
-    //   };
-    // }
+    try {
+      dio.Response response = await _dioClient.post(
+        _apiConf.baseUrl +
+            (isSaleDue ? _apiConf.dueCollect : _apiConf.duePayment),
+        options: dio.Options(
+          headers: {
+            "Authorization": "Bearer $_token",
+            "Accept": "application/json",
+          },
+        ),
+        data: _dueData,
+      );
+      print('Due status${response.statusCode}');
+      return {
+        "statusCode": response.statusCode,
+        "message": response.data,
+      };
+    } on dio.DioException catch (e) {
+      return {
+        "statusCode": -1,
+        "message": e.response?.data,
+      };
+    }
   }
 
   Future<bool> getDueCollectionList() async {

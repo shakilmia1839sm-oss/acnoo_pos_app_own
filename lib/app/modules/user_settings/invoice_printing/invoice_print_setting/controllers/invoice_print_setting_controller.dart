@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:flutter/material.dart';
+
 import 'package:get/get.dart';
 import 'package:invoice_generator/invoice_generator.dart';
 import 'package:pdf/pdf.dart';
@@ -76,6 +77,7 @@ class InvoicePrintSettingController extends GetxController {
   PurchaseData? purchaseInvoice;
   prlm.PurchaseReturn? purchaseReturnInvoice;
   DueInvoice? dueInvoice;
+  List<DueInvoice?>? multiDueInvoice;
   AcnooInvoiceType invoiceType = AcnooInvoiceType.SALE;
 
   String? pdfPath;
@@ -96,14 +98,15 @@ class InvoicePrintSettingController extends GetxController {
       } else if (_data is DueInvoice) {
         dueInvoice = _data;
         invoiceType = AcnooInvoiceType.DUE;
+      } else if (_data is List) {
+        multiDueInvoice = _data as List<DueInvoice?>;
+        invoiceType = AcnooInvoiceType.DUE;
       } else if (_data is rsm.SaleReturnData) {
         saleReturnInvoice = _data;
         invoiceType = AcnooInvoiceType.SALERETURN;
       } else if (_data is prlm.PurchaseReturn) {
         purchaseReturnInvoice = _data;
         invoiceType = AcnooInvoiceType.PURCHASERETURN;
-      } else {
-        return;
       }
     }
   }
@@ -115,7 +118,8 @@ class InvoicePrintSettingController extends GetxController {
         saleReturnInvoice == null &&
         purchaseInvoice == null &&
         dueInvoice == null &&
-        purchaseReturnInvoice == null) {
+        purchaseReturnInvoice == null &&
+        multiDueInvoice == null) {
       return null;
     }
 
@@ -136,7 +140,7 @@ class InvoicePrintSettingController extends GetxController {
             ? await InvoicePDFGenerator.generateReceiptPDF(
                 receiptPDFModel: imh.convertToReceiptModel(
                   userInfo!,
-                  dueInvoice: dueInvoice,
+                  dueInvoice: multiDueInvoice,
                 ),
                 settingsModel: businessSettings.invoicePrintSettingsModel(),
               )
@@ -167,7 +171,6 @@ class InvoicePrintSettingController extends GetxController {
       },
       loadingWidget: AcnooLoadingWidget(),
     );
-
     return _path;
   }
 
@@ -202,17 +205,20 @@ class InvoicePrintSettingController extends GetxController {
     qrString = _generateQRString(userInfo);
     super.onInit();
   }
+
   void printPdf() async {
-    if(pdfPath != null) {
+    if (pdfPath != null) {
       final file = File(pdfPath!);
       final bytes = await file.readAsBytes();
       await Printing.layoutPdf(
         onLayout: (PdfPageFormat format) async => bytes,
       );
-    }else{
-      showScaffoldToast(context: Get.context!, message: "No PDF found to print");
+    } else {
+      showScaffoldToast(
+          context: Get.context!, message: "No PDF found to print");
     }
   }
+
   getInvoiceData() {
     switch (invoiceType) {
       case AcnooInvoiceType.SALE:
@@ -242,7 +248,7 @@ class InvoicePrintSettingController extends GetxController {
       case AcnooInvoiceType.DUE:
         return imh.convertToReceiptModel(
           userInfo!,
-          dueInvoice: dueInvoice,
+          dueInvoice: multiDueInvoice,
         );
     }
   }
