@@ -463,5 +463,22 @@ abstract class LangKeys {
   static const pleaseEnterColorName="Please Enter Color Name";
   static const hexCode="Hex Code";
   static const enterHexCode="Enter Hex Code";
+
+  ///--------------Product Details------------
+  static const productDetails="Product Details";
+  static const areYouSureYouWantToDeleteThisProduct="Are you sure you want to delete this product?";
+  static const itemCode="Item Code";
+  static const showLess="Show Less";
+  static const readMore="Read More";
+  static const productStock="Product Stock";
+  static const wholeSale="Wholesale";
+  static const weight="Weight";
+  static const capacity="Capacity";
+  static const type="Type";
+  static const quantity="QTY";
+  static const lowQuantity="Low Qty";
+  static const freeQty="Free Qty";
+  static const totalValue="Total Value";
+  static const totalQty="Total Qty";
 }
 

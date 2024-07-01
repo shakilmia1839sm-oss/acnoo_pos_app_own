@@ -4,9 +4,9 @@ import 'package:get/get.dart';
 import 'package:iconly/iconly.dart';
 import 'package:readmore/readmore.dart';
 
+import '../../../../../../services/language/lang_keys.dart';
 import '../../../../../../core/helpers/extensions.dart';
-import '../../../../../data/products/products/products_model.dart'
-    as productModel;
+import '../../../../../data/products/products/products_model.dart' as productModel;
 import '../../../../../widgets/common_widgets.dart';
 import '../../../../../widgets/constants.dart';
 import '../controllers/product_details_controller.dart';
@@ -23,7 +23,7 @@ class ProductDetailsView extends StatelessWidget {
           final _size = constraints.biggest;
           return Scaffold(
             appBar: AppBar(
-              title: const Text('Product Details'),
+              title:  Text(LangKeys.productDetails.tr),
               actions: [
                 IconButton(
                   onPressed: () async =>
@@ -44,7 +44,7 @@ class ProductDetailsView extends StatelessWidget {
                 IconButton(
                   onPressed: () => Get.dialog(
                     ShowRemoveAlert(
-                      msg: 'Are you sure you want to delete this product?',
+                      msg: LangKeys.areYouSureYouWantToDeleteThisProduct.tr,
                       onCancel: () => Get.close(1),
                       onYes: () {
                         Get.close(1);
@@ -97,7 +97,7 @@ class ProductDetailsView extends StatelessWidget {
                                   children: [
                                     Flexible(
                                       child: Text(
-                                        'Category: ',
+                                        '${LangKeys.category.tr}: ',
                                         style: Theme.of(context)
                                             .textTheme
                                             .bodyMedium
@@ -127,7 +127,7 @@ class ProductDetailsView extends StatelessWidget {
                                 flex: 7,
                                 child: Text.rich(
                                   TextSpan(
-                                    text: 'Item Code: ',
+                                    text: '${LangKeys.itemCode.tr}: ',
                                     children: [
                                       TextSpan(
                                         text: controller.product.skuCode,
@@ -174,7 +174,7 @@ class ProductDetailsView extends StatelessWidget {
 
                     // Product Description
                     Text(
-                      'Description',
+                      LangKeys.description.tr,
                       style: Theme.of(context).textTheme.titleMedium?.copyWith(
                             fontWeight: FontWeight.w500,
                           ),
@@ -183,8 +183,8 @@ class ProductDetailsView extends StatelessWidget {
                       controller.product.description ?? '',
                       trimLines: 3,
                       trimMode: TrimMode.Line,
-                      trimExpandedText: ' Show Less',
-                      trimCollapsedText: 'Read More',
+                      trimExpandedText: ' ${LangKeys.showLess.tr}',
+                      trimCollapsedText: LangKeys.readMore.tr,
                       moreStyle:
                           Theme.of(context).textTheme.bodyMedium?.copyWith(
                                 color: AcnooAppColors.kPrimary,
@@ -202,7 +202,7 @@ class ProductDetailsView extends StatelessWidget {
 
                     // Product Stocks
                     Text(
-                      'Product Stock (${(controller.product.productStocks?.length ?? 0).addCommaSeparator})',
+                      '${LangKeys.productStock.tr} (${(controller.product.productStocks?.length ?? 0).addCommaSeparator})',
                       style: Theme.of(context).textTheme.titleMedium?.copyWith(
                             fontWeight: FontWeight.w500,
                           ),
@@ -246,26 +246,26 @@ class ProductDetailsView extends StatelessWidget {
   }) {
     if (variation == null) return SizedBox.shrink();
     Map<String, String?> _variationData = {
-      if (hasColor) "Color": variation.color?.name,
-      if (hasSize) "Size": variation.size?.name,
-      if (hasWeight) "Weight": variation.weight?.name,
-      if (hasCapacity) "Capacity": variation.capacity?.name,
-      if (hasType) "Type": variation.type?.name,
-      "QTY": variation.quantity?.addCommaSeparator,
-      if (hasFreeQty) "Free Qty": variation.freeQuantity?.addCommaSeparator,
-      if (hasLowQty) "Low Qty": variation.lowQuantity?.addCommaSeparator,
-      if (variation.warehouseId != null) "Warehouse": variation.warehouse?.name,
+      if (hasColor) LangKeys.color.tr: variation.color?.name,
+      if (hasSize) LangKeys.size.tr: variation.size?.name,
+      if (hasWeight) LangKeys.weight: variation.weight?.name,
+      if (hasCapacity) LangKeys.capacity: variation.capacity?.name,
+      if (hasType) LangKeys.type.tr: variation.type?.name,
+      LangKeys.quantity.tr: variation.quantity?.addCommaSeparator,
+      if (hasFreeQty) LangKeys.freeQty.tr: variation.freeQuantity?.addCommaSeparator,
+      if (hasLowQty) LangKeys.lowQuantity.tr: variation.lowQuantity?.addCommaSeparator,
+      if (variation.warehouseId != null) LangKeys.wareHouse.tr: variation.warehouse?.name,
     };
     Map<String, String?> _priceData = {
-      "Purchase":
+      LangKeys.purchase.tr:
           "${AcnooUtils.businessCurrency}${(variation.purchasePrice ?? 0).addCommaSeparator}",
-      "Sales":
+      LangKeys.sales.tr:
           "${AcnooUtils.businessCurrency}${(variation.unitPrice ?? 0).addCommaSeparator}",
-      "Wholesale":
+      LangKeys.wholeSale.tr:
           "${AcnooUtils.businessCurrency}${(variation.wholesalePrice ?? 0).addCommaSeparator}",
-      "Dealer":
+      LangKeys.dealer.tr:
           "${AcnooUtils.businessCurrency}${(variation.dealerPrice ?? 0).addCommaSeparator}",
-      "Discount": variation.discountType?.trim().toLowerCase() == 'fixed'
+      LangKeys.discount.tr: variation.discountType?.trim().toLowerCase() == 'fixed'
           ? "${AcnooUtils.businessCurrency}${(variation.discount ?? 0).addCommaSeparator}"
           : "${(variation.discountInPercent ?? 0).addCommaSeparator}%",
     };

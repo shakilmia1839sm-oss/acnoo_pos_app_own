@@ -4,6 +4,7 @@ import 'package:intl/intl.dart';
 import '../../../../../../core/helpers/extensions.dart';
 import '../../../../../data/products/products/products_model.dart'
     as productsModel;
+import '../../../../../../services/language/lang_keys.dart';
 import '../../../../../data/products/products/products_repo.dart';
 import '../../../../../widgets/common_widgets.dart';
 import '../../../../../widgets/constants.dart';
@@ -34,15 +35,15 @@ class ProductDetailsController extends GetxController {
     }
 
     final _newData = {
-      "Product Type": product.productType?.name,
-      "Brand": product.brand?.name,
-      "Model": product.pModel?.name,
-      "Product Units": product.unit?.name,
+      LangKeys.productType.tr: product.productType?.name,
+      LangKeys.brand.tr: product.brand?.name,
+      LangKeys.model.tr: product.pModel?.name,
+      LangKeys.productUnit.tr: product.unit?.name,
       if (product.expireDate != null)
-        "Expire Date": DateFormat('dd/MM/yyyy').format(product.expireDate!),
-      "Total Qty": _totalQty.addCommaSeparator,
-      "Free Qty": _freeQty.addCommaSeparator,
-      "Total Value":
+        LangKeys.expireDate.tr: DateFormat('dd/MM/yyyy').format(product.expireDate!),
+      LangKeys.totalQty.tr: _totalQty.addCommaSeparator,
+      LangKeys.freeQty.tr: _freeQty.addCommaSeparator,
+      LangKeys.totalValue.tr:
           "${AcnooUtils.businessCurrency}${_totalStockValue.addCommaSeparator}",
     };
 

@@ -444,5 +444,22 @@ Map<String, String> _en_US = {
   LangKeys.pleaseEnterColorName: "Please Enter Color Name",
   LangKeys.hexCode: "Hex Code",
   LangKeys.enterHexCode: "Enter Hex Code",
+
+  ///------------------product details-------------------
+  LangKeys.productDetails: "Product Details",
+  LangKeys.itemCode: "Item Code",
+  LangKeys.areYouSureYouWantToDeleteThisProduct: "Are you sure you want to delete this product?",
+  LangKeys.showLess: "Show Less",
+  LangKeys.readMore: "Read More",
+  LangKeys.productStock: "Product Stock",
+  LangKeys.wholeSale: "Wholesale",
+  LangKeys.weight: "Weight",
+  LangKeys.capacity: "Capacity",
+  LangKeys.type: "Type",
+  LangKeys.quantity: "QTY",
+  LangKeys.lowQuantity: "Low Qty",
+  LangKeys.freeQty: "Free Qty",
+  LangKeys.totalValue: "Total Value",
+  LangKeys.totalQty: "Total Qty",
 };
 
