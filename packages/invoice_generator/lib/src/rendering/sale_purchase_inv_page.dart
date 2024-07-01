@@ -305,7 +305,8 @@ class __InvoiceHeader extends pw.StatelessWidget {
 
     final Map<String, String?> _invoiceInfo = {
       (receivedBy != null ? "Receipt No" : "Invoice No"): invoiceNo,
-      "Date": date == null ? null : DateFormat('dd/MM/yyyy').format(date!),
+      "Date":
+          date == null ? null : DateFormat('dd/MM/yyyy hh:mm a').format(date!),
       // "Bill Type": billType,
       if (soldBy != null) "Sold By": soldBy,
       if (saleBy != null) "Sale By": saleBy,
@@ -898,6 +899,19 @@ class __InvoiceFooter extends pw.StatelessWidget {
               )
             ],
           ),
+          pw.SizedBox(height: pageSize.height * 0.005),
+
+          pw.Align(
+            alignment: pw.Alignment.centerRight,
+            child: pw.Text(
+              "Printing Date & Time: ${DateFormat('dd/MM/yyyy hh:mm a').format(DateTime.now())}",
+              style: pw.Theme.of(context).paragraphStyle.copyWith(
+                    fontWeight: pw.FontWeight.normal,
+                    color: AcnooPDFColors.kParagraphColor,
+                    fontSize: 8,
+                  ),
+            ),
+          )
         ],
       ),
     );
