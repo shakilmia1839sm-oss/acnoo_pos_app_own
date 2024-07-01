@@ -478,7 +478,7 @@ Map<String, String> _en_US = {
   LangKeys.noProductFound: "No Product Found",
   LangKeys.free: "Free",
 
-  ///-------------size list----------------
+  ///-------------product size list----------------
   LangKeys.noSizeAddedYet: "No Size Added Yet",
   LangKeys.areYouSureYouWantToRemoveThisSize: "Are you sure you want to remove this size?",
   LangKeys.editSize: "Edit Size",
@@ -487,7 +487,7 @@ Map<String, String> _en_US = {
   LangKeys.enterSizeName: "Enter Size Name",
   LangKeys.pleaseEnterSizeName: "Please enter size name",
 
-  ///---------------Type List----------------------
+  ///---------------product Type List----------------------
   LangKeys.noProductTypeAddedYet: "No Product Type Added Yet",
   LangKeys.areYouSureYouWantToRemoveThisProductType: "Are you sure you want to remove this product type?",
   LangKeys.enterTypeName: "Enter Type Name",
@@ -495,7 +495,7 @@ Map<String, String> _en_US = {
   LangKeys.addType: "Add Type",
   LangKeys.editType: "Edit Type",
 
-  ///-------------------warranty list-----------------
+  ///-------------------product warranty list-----------------
   LangKeys.noWarrantyAddedYet: "No Warranty Added Yet",
   LangKeys.areYouSureYouWantToRemoveThisWarranty: "Are you sure you want to remove this warranty?",
   LangKeys.editWarranty: "Edit Warranty",
@@ -503,7 +503,7 @@ Map<String, String> _en_US = {
   LangKeys.warrantyName: "Warranty Name",
   LangKeys.enterWarrantyName: "Enter Warranty Name",
 
-  ///---------weight list-----------------------
+  ///---------product weight list-----------------------
   LangKeys.noWeightAddedYet : "No Weight Added Yet",
   LangKeys.areYouSureYouWantToRemoveThisWeight : "Are you sure you want to remove this weight?",
   LangKeys.editWeight : "Edit Weight",
@@ -511,13 +511,31 @@ Map<String, String> _en_US = {
   LangKeys.weightName : "Weight Name",
   LangKeys.enterWeightName : "Enter Weight Name",
 
-  ///------------------------unit list---------------------
+  ///------------------------product unit list---------------------
   LangKeys.noUnitAddedYet : "No Unit Added Yet",
   LangKeys.areYouSureYouWantToDeleteThisUnit : "Are you sure you want to remove this brand?",
   LangKeys.addNewUnit : "Add New Unit",
   LangKeys.editUnit : "Edit Unit",
   LangKeys.unitName : "Unit Name",
   LangKeys.enterUnitName : "Enter Unit Name",
+
+  ///----------------product warehouse---------------
+  LangKeys.stockTransfer : "Stock Transfer",
+  LangKeys.addItemTransfer : "Add items Transfer",
+  LangKeys.noWarehouseAdded : "No Warehouse Added",
+  LangKeys.areYouSureYouWantToDeleteThisWarehouse : "Are you sure you want to remove this warehouse?",
+  LangKeys.viewDetails : "View Details",
+  LangKeys.state : "State",
+  LangKeys.zipCode : "Zip Code",
+  LangKeys.status : "Status",
+  LangKeys.active : "Active",
+  LangKeys.inActive : "Active",
+  LangKeys.invoiceId : "Invoice  ID",
+  LangKeys.unableToGenerateInvoicePleaseTryAgain : "Unable to generate invoice! please try again",
+  LangKeys.from : "From",
+  LangKeys.itemsTransfer : "Items Transfer",
+  LangKeys.unKnowError : "Unknown error.",
+  LangKeys.wareHouseReports : "Warehouse Report",
 
 };
 

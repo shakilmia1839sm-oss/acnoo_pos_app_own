@@ -6,6 +6,7 @@ import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
 import 'package:material_design_icons_flutter/material_design_icons_flutter.dart';
 import 'package:share_plus/share_plus.dart';
 
+import '../../../../../../services/language/lang_keys.dart';
 import '../../../../../../core/helpers/extensions.dart';
 import '../../../../../data/products/warehouse/stock_transfer_list_model.dart'
     as stlm;
@@ -32,7 +33,7 @@ class WarehouseListView extends StatelessWidget {
             onTap: () => FocusManager.instance.primaryFocus?.unfocus(),
             child: Scaffold(
               appBar: AppBar(
-                title: const Text('Warehouse'),
+                title:  Text(LangKeys.wareHouse.tr),
                 actions: [
                   Padding(
                     padding:
@@ -64,7 +65,7 @@ class WarehouseListView extends StatelessWidget {
                   child: TabBar(
                     controller: controller.tabController,
                     tabs: [
-                      ...['Warehouse List', 'Stock Transfer'].map(
+                      ...[LangKeys.wareHouseList.tr, LangKeys.stockTransfer.tr].map(
                         (label) => Tab(text: label),
                       )
                     ],
@@ -84,7 +85,7 @@ class WarehouseListView extends StatelessWidget {
               floatingActionButton: controller.tabController.index == 0
                   ? null
                   : FloatingActionButton.extended(
-                      label: Text('+ Add items Transfer'),
+                      label: Text('+ ${LangKeys.addItemTransfer.tr}'),
                       onPressed: () async =>
                           await Get.toNamed('/stock-transfer')?.then(
                         (_) => controller.update(),
@@ -118,7 +119,7 @@ class __WarehouseList extends StatelessWidget {
                 controller: controller.warehouseSearchController,
                 decoration: InputDecoration(
                   prefixIcon: Icon(FeatherIcons.search),
-                  hintText: 'Search here...',
+                  hintText: LangKeys.searchHere.tr,
                 ),
                 onChanged: (value) => controller.update(),
               ).marginOnly(right: 16.w),
@@ -154,7 +155,7 @@ class __WarehouseList extends StatelessWidget {
         controller.isLoading.value
             ? Center(child: CircularProgressIndicator())
             : controller.warehouseRepo.warehouseList.isEmpty
-                ? AcnooEmptyScreen(yourMsg: 'No Warehouse Added')
+                ? AcnooEmptyScreen(yourMsg: LangKeys.noWarehouseAdded.tr)
                 : Expanded(
                     child: ListView.builder(
                       padding: REdgeInsets.symmetric(horizontal: 20),
@@ -176,11 +177,11 @@ class __WarehouseList extends StatelessWidget {
                             context,
                             _warehouse,
                             actions: {
-                              "transfer": "Items Transfer",
-                              "reports": "Reports",
-                              "details": "View Details",
-                              "edit": "Edit",
-                              "delete": "Delete",
+                              "transfer": LangKeys.itemsTransfer.tr,
+                              "reports": LangKeys.reports.tr,
+                              "details": LangKeys.viewDetails.tr,
+                              "edit": LangKeys.edit.tr,
+                              "delete": LangKeys.delete.tr,
                             },
                             onSelected: (value) async => switch (value) {
                               "transfer" => await Get.toNamed(
@@ -248,7 +249,7 @@ class __WarehouseList extends StatelessWidget {
                   ),
             ),
             Text(
-              'Stock Value',
+              LangKeys.stockValue.tr,
               style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                     color: AcnooAppColors.kParagraphColor,
                   ),
@@ -260,7 +261,7 @@ class __WarehouseList extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
-              'Product: ${(warehouse.totalProduct ?? 0).addCommaSeparator}',
+              '${LangKeys.product.tr}: ${(warehouse.totalProduct ?? 0).addCommaSeparator}',
               style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                     color: AcnooAppColors.kParagraphColor,
                   ),
@@ -345,7 +346,7 @@ class __WarehouseList extends StatelessWidget {
       showDialog(
         context: context,
         builder: (popupContext) => ShowRemoveAlert(
-          msg: 'Are you sure you want to remove this brand?',
+          msg: LangKeys.areYouSureYouWantToDeleteThisWarehouse.tr,
           onCancel: () => Navigator.pop(popupContext),
           onYes: () async {
             await controller.deleteWarehouse(warehouseId, close: close).then(
@@ -376,7 +377,7 @@ class __WarehouseList extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 Text(
-                  'View Details',
+                  LangKeys.viewDetails.tr,
                   style: Theme.of(context).textTheme.bodyLarge?.copyWith(
                         fontWeight: FontWeight.w600,
                       ),
@@ -392,17 +393,17 @@ class __WarehouseList extends StatelessWidget {
           Column(
             mainAxisSize: MainAxisSize.min,
             children: {
-              "Name": warehouse.name,
-              "Phone Number": warehouse.phone,
-              "Email": warehouse.email,
-              "Address": warehouse.address,
-              "State": warehouse.city,
-              "Zip Code": warehouse.zipCode,
-              "Product": (warehouse.totalProduct ?? 0).addCommaSeparator,
-              "Stock value":
+              LangKeys.name.tr: warehouse.name,
+              LangKeys.phoneNumber.tr: warehouse.phone,
+              LangKeys.email.tr: warehouse.email,
+              LangKeys.address.tr: warehouse.address,
+              LangKeys.state.tr: warehouse.city,
+              LangKeys.zipCode.tr: warehouse.zipCode,
+              LangKeys.product.tr: (warehouse.totalProduct ?? 0).addCommaSeparator,
+              LangKeys.stockValue.tr:
                   "${AcnooUtils.businessCurrency}${(warehouse.purchaseProductValue ?? 0).addCommaSeparator}",
-              "Status": warehouse.status == 1 ? 'Active' : 'Inactive',
-              "Note": null,
+              LangKeys.status.tr: warehouse.status == 1 ? LangKeys.active.tr : LangKeys.inActive.tr,
+              LangKeys.note.tr: null,
             }
                 .entries
                 .map(
@@ -444,7 +445,7 @@ class __WarehouseList extends StatelessWidget {
               Expanded(
                 child: TextButton(
                   onPressed: onDelete,
-                  child: Text('Delete'),
+                  child: Text(LangKeys.delete.tr),
                   style: AcnooButtonStyle.kTertiaryButton,
                 ),
               ),
@@ -452,7 +453,7 @@ class __WarehouseList extends StatelessWidget {
               Expanded(
                 child: TextButton(
                   onPressed: onEdit,
-                  child: Text('Edit'),
+                  child: Text(LangKeys.edit.tr),
                   style: AcnooButtonStyle.kPrimaryTextButton,
                 ),
               )
@@ -527,7 +528,7 @@ class __StockTransferList extends StatelessWidget {
                 flex: 6,
                 child: Text.rich(
                   TextSpan(
-                    text: 'Invoice  ID: ',
+                    text: '${LangKeys.invoiceId.tr}: ',
                     children: [
                       if (item.invoice != null && item.prefix != null)
                         TextSpan(
@@ -551,16 +552,16 @@ class __StockTransferList extends StatelessWidget {
               Flexible(
                 flex: 2,
                 child: DefaultTransactionAction(
-                  dotActions: ["Edit", "Delete"]
+                  dotActions: [LangKeys.edit.tr, LangKeys.delete.tr]
                       .map((e) => PopupMenuItem<String>(
                           child: Text(e), value: e.toLowerCase()))
                       .toList(),
                   onSelected: (value) async => switch (value) {
-                    "edit" => await Get.toNamed('/stock-transfer', arguments: {
+                    LangKeys.edit => await Get.toNamed('/stock-transfer', arguments: {
                         "isEditMode": true,
                         "editValue": item,
                       })?.then((_) => controller.update()),
-                    "delete" => _showDeletePopup(context, controller, item.id!),
+                    LangKeys.delete => _showDeletePopup(context, controller, item.id!),
                     _ => null,
                   },
                   onPrint: () async {
@@ -570,7 +571,7 @@ class __StockTransferList extends StatelessWidget {
                     if (_path == null) {
                       return showScaffoldToast(
                         context: context,
-                        message: 'Unable to generate invoice! please try again',
+                        message: LangKeys.unableToGenerateInvoicePleaseTryAgain.tr,
                       );
                     }
 
@@ -586,7 +587,7 @@ class __StockTransferList extends StatelessWidget {
                     if (_path == null) {
                       return showScaffoldToast(
                         context: context,
-                        message: 'Unable to generate invoice! please try again',
+                        message: LangKeys.unableToGenerateInvoicePleaseTryAgain.tr,
                       );
                     }
 
@@ -604,10 +605,10 @@ class __StockTransferList extends StatelessWidget {
             children: [
               Text.rich(
                 TextSpan(
-                  text: 'From\n',
+                  text: '${LangKeys.from.tr}\n',
                   children: [
                     TextSpan(
-                      text: item.fromWarehouse?.name ?? 'In-House',
+                      text: item.fromWarehouse?.name ?? LangKeys.inHouse.tr,
                       style: const TextStyle(
                         color: AcnooAppColors.k02,
                         fontWeight: FontWeight.w500,
@@ -622,10 +623,10 @@ class __StockTransferList extends StatelessWidget {
               ),
               Text.rich(
                 TextSpan(
-                  text: 'To\n',
+                  text: '${LangKeys.to.tr}\n',
                   children: [
                     TextSpan(
-                      text: item.toWarehouse?.name ?? 'In-House',
+                      text: item.toWarehouse?.name ?? LangKeys.inHouse.tr,
                       style: const TextStyle(
                         color: AcnooAppColors.k02,
                         fontWeight: FontWeight.w500,
@@ -650,7 +651,7 @@ class __StockTransferList extends StatelessWidget {
               // Total Quantity
               Text.rich(
                 TextSpan(
-                  text: 'Total Qty\n',
+                  text: '${LangKeys.totalQty.tr}\n',
                   children: [
                     TextSpan(
                       text: (item.quantity ?? 0).addCommaSeparator,
@@ -670,7 +671,7 @@ class __StockTransferList extends StatelessWidget {
               // Total Free Qty
               Text.rich(
                 TextSpan(
-                  text: 'Free Qty\n',
+                  text: '${LangKeys.freeQty.tr}\n',
                   children: [
                     TextSpan(
                       text: (item.freeQuantity ?? 0).addCommaSeparator,
@@ -691,7 +692,7 @@ class __StockTransferList extends StatelessWidget {
               // Total Stock Value
               Text.rich(
                 TextSpan(
-                  text: 'Stock Value\n',
+                  text: '${LangKeys.stockValue.tr}\n',
                   children: [
                     TextSpan(
                       text:
@@ -725,7 +726,7 @@ class __StockTransferList extends StatelessWidget {
       showDialog(
         context: context,
         builder: (popupContext) => ShowRemoveAlert(
-          msg: 'Are you sure you want to remove this brand?',
+          msg: LangKeys.areYouSureYouWantToDeleteThisWarehouse.tr,
           onCancel: () => Navigator.pop(popupContext),
           onYes: () async {
             await controller

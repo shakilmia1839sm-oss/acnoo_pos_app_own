@@ -2,7 +2,6 @@ import 'package:electronics_pos/app/data/products/units/units_model.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:internet_connection_checker/internet_connection_checker.dart';
-
 import '../../../../../../../../services/language/lang_keys.dart';
 import '../../../../../../../data/products/units/units_repo.dart';
 import '../../../../../../../widgets/common_widgets.dart';

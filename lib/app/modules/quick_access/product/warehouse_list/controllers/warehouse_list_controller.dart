@@ -1,3 +1,4 @@
+import 'package:electronics_pos/services/language/lang_keys.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
@@ -43,7 +44,7 @@ class WarehouseListController extends GetxController
     if (_result == null) {
       return showScaffoldToast(
         context: Get.context!,
-        message: 'Something went wrong!, please try again.',
+        message: LangKeys.someThingWentWrongPleaseTryAgain.tr,
       );
     }
 
@@ -55,7 +56,7 @@ class WarehouseListController extends GetxController
       Get.close(close);
       return showScaffoldToast(
         context: Get.context!,
-        message: _result['message']?.toString() ?? 'Unknown error.',
+        message: _result['message']?.toString() ?? LangKeys.unKnowError.tr,
       );
     }
   }
@@ -109,7 +110,7 @@ class WarehouseListController extends GetxController
     if (_result == null) {
       return showScaffoldToast(
         context: Get.context!,
-        message: 'Something went wrong!, please try again.',
+        message: LangKeys.someThingWentWrongPleaseTryAgain.tr,
       );
     }
 
@@ -156,10 +157,10 @@ class WarehouseListController extends GetxController
     if (_data == null) {
       return showScaffoldToast(
         context: Get.context!,
-        message: "Unable to generate report! please try again.",
+        message: LangKeys.unableToGenerateReportPleaseTryAgain.tr,
       );
     }
-    await Share.shareXFiles([XFile(_data)], text: 'Warehouse Report');
+    await Share.shareXFiles([XFile(_data)], text: LangKeys.wareHouseReports.tr);
   }
 
   Future<void> getWarehouseReportExcel() async {
@@ -174,10 +175,10 @@ class WarehouseListController extends GetxController
     if (_data == null) {
       return showScaffoldToast(
         context: Get.context!,
-        message: "Unable to generate report! please try again.",
+        message: LangKeys.unableToGenerateReportPleaseTryAgain.tr,
       );
     }
-    await Share.shareXFiles([XFile(_data)], text: 'Warehouse Report');
+    await Share.shareXFiles([XFile(_data)], text: LangKeys.wareHouseReports.tr);
   }
 
   Future<String?> handleGeneratingInvoice(stlm.StockTransfer transfer) async {

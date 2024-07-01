@@ -495,7 +495,7 @@ abstract class LangKeys {
   static const noProductFound="No Product Found";
   static const free="Free";
 
-  ///---------------------Size list---------------
+  ///---------------------product Size list---------------
   static const noSizeAddedYet="No Size Added Yet";
   static const areYouSureYouWantToRemoveThisSize="Are you sure you want to remove this size?";
   static const editSize="Edit Size";
@@ -504,7 +504,7 @@ abstract class LangKeys {
   static const enterSizeName="Enter Size Name";
   static const pleaseEnterSizeName="Please enter size name";
 
-  ///-------------------Type List-------------------
+  ///-------------------product Type List-------------------
   static const noProductTypeAddedYet="No Product Type Added Yet";
   static const areYouSureYouWantToRemoveThisProductType="Are you sure you want to remove this product type?";
   static const typeName="Type Name";
@@ -512,7 +512,7 @@ abstract class LangKeys {
   static const editType="Edit Type";
   static const addType="Add Type";
 
-  ///----------------warranty list-----------------
+  ///----------------product warranty list-----------------
   static const noWarrantyAddedYet="No Warranty Added Yet";
   static const areYouSureYouWantToRemoveThisWarranty="Are you sure you want to remove this warranty?";
   static const editWarranty ="Edit Warranty";
@@ -520,7 +520,7 @@ abstract class LangKeys {
   static const warrantyName ="Warranty Name";
   static const enterWarrantyName ="Enter Warranty Name";
 
-  ///---------------------weight list----------------
+  ///---------------------product weight list----------------
   static const noWeightAddedYet ="No Weight Added Yet";
   static const areYouSureYouWantToRemoveThisWeight ="Are you sure you want to remove this weight?";
   static const editWeight ="Edit Weight";
@@ -528,12 +528,32 @@ abstract class LangKeys {
   static const weightName ="Weight Name";
   static const enterWeightName ="Enter Weight Name";
 
-  ///-------------------unit list
+  ///-------------------product unit list-------------------
   static const noUnitAddedYet ="No Unit Added Yet";
   static const areYouSureYouWantToDeleteThisUnit ="Are you sure you want to remove this Unit?";
   static const addNewUnit ="Add New Unit";
   static const editUnit ="Edit Unit";
   static const unitName ="Unit Name";
   static const enterUnitName ="Enter Unit Name";
+
+  ///-----------------product warehouse---------------------
+  static const  stockTransfer ="Stock Transfer";
+  static const  addItemTransfer ="Add items Transfer";
+  static const  noWarehouseAdded ="No Warehouse Added";
+  static const  areYouSureYouWantToDeleteThisWarehouse ="Are you sure you want to remove this warehouse?";
+  static const  viewDetails ="View Details";
+  static const  state ="State";
+  static const  zipCode ="Zip Code";
+  static const  status ="Status";
+  static const  active ="Active";
+  static const  inActive ="Inactive";
+  static const  invoiceId ="Invoice  ID";
+  static const  unableToGenerateInvoicePleaseTryAgain ="Unable to generate invoice! please try again";
+  static const  from ="From";
+  static const  itemsTransfer ="Items Transfer";
+  static const  unKnowError ="Unknown error.";
+  static const  unableToGenerateReportPleaseTryAgain ="Unable to generate report! please try again";
+  static const  wareHouseReports ="Warehouse Report";
 }
+
 
