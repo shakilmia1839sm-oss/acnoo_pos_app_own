@@ -66,21 +66,38 @@ class PartyDetailsController extends GetxController {
   }
 
   Future<void> handleEmail(String? emailAddress) async {
-    if (emailAddress != null && emailAddress.isNotEmpty) {
-      Uri uri = Uri(scheme: 'mailto', path: emailAddress);
-      if (await canLaunchUrl(uri)) {
-        await launchUrl(uri);
-      } else {
-        return showScaffoldToast(
-          context: Get.context!,
-          message: LangKeys.noEmailAddressAdded.tr,
-        );
-      }
-    } else {
+    // if (emailAddress != null && emailAddress.isNotEmpty) {
+    //   Uri uri = Uri(scheme: 'mailto', path: emailAddress);
+    //   if (await canLaunchUrl(uri)) {
+    //     await launchUrl(uri);
+    //   } else {
+    //     return showScaffoldToast(
+    //       context: Get.context!,
+    //       message: LangKeys.noEmailAddressAdded.tr,
+    //     );
+    //   }
+    // } else {
+    //   return showScaffoldToast(
+    //     context: Get.context!,
+    //     message: LangKeys.noEmailAddressAdded.tr,
+    //   );
+    // }
+    if (emailAddress == null || emailAddress.isEmpty) {
       return showScaffoldToast(
         context: Get.context!,
         message: LangKeys.noEmailAddressAdded.tr,
       );
+    }
+
+    try {
+      Uri email = Uri(
+        scheme: 'mailto',
+        path: emailAddress,
+        queryParameters: {'subject': ''},
+      );
+      await launchUrl(email);
+    } catch (e) {
+      debugPrint(e.toString());
     }
   }
 
