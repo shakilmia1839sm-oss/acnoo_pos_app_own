@@ -50,7 +50,7 @@ abstract class LangKeys {
   static const enterCompanyAndBusinessName = "Enter  company & business name";
   static const businessCategory = "Business Category";
   static const selectCategory = "Select Category";
-  static const openingBalance = "Enter Balance";
+  static const openingBalance = "Opening Balance";
   static const rememberMe = "Remember Me";
   static const enterBalance = "Enter Balance";
   static const pleaseSelectBusinessCategory = "Please select business category";
