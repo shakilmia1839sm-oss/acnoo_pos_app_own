@@ -519,5 +519,13 @@ abstract class LangKeys {
   static const addWarranty ="Add Warranty";
   static const warrantyName ="Warranty Name";
   static const enterWarrantyName ="Enter Warranty Name";
+
+  ///---------------------weight list----------------
+  static const noWeightAddedYet ="No Weight Added Yet";
+  static const areYouSureYouWantToRemoveThisWeight ="Are you sure you want to remove this weight?";
+  static const editWeight ="Edit Weight";
+  static const addWeight ="Add Weight";
+  static const weightName ="Weight Name";
+  static const enterWeightName ="Enter Weight Name";
 }
 

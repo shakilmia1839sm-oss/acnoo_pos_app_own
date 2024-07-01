@@ -503,5 +503,13 @@ Map<String, String> _en_US = {
   LangKeys.warrantyName: "Warranty Name",
   LangKeys.enterWarrantyName: "Enter Warranty Name",
 
+  ///---------weight list-----------------------
+  LangKeys.noWeightAddedYet : "No Weight Added Yet",
+  LangKeys.areYouSureYouWantToRemoveThisWeight : "Are you sure you want to remove this weight?",
+  LangKeys.editWeight : "Edit Weight",
+  LangKeys.addWeight : "Add Weight",
+  LangKeys.weightName : "Weight Name",
+  LangKeys.enterWeightName : "Enter Weight Name",
+
 };
 

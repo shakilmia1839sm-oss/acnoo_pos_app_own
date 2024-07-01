@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
 import 'package:get/get.dart';
-
+import '../../../../../../../../services/language/lang_keys.dart';
 import '../../../../../../../widgets/common_widgets.dart';
 import '../../../../../../../widgets/constants.dart';
 import '../../../../../../../widgets/helper_widgets/loading_widget.dart';
@@ -14,7 +14,7 @@ class AddProductWeightView extends StatelessWidget {
     return GetBuilder<AddProductWeightController>(
       builder: (controller) => Scaffold(
         appBar: AppBar(
-          title: Text(controller.isEditMode ? 'Edit Weight' : 'Add Weight'),
+          title: Text(controller.isEditMode ? LangKeys.editWeight.tr : LangKeys.addWeight.tr),
         ),
         body: AcnooScaffoldContainer(
           child: SingleChildScrollView(
@@ -27,8 +27,8 @@ class AddProductWeightView extends StatelessWidget {
                     controller: controller.weightNameController,
                     keyboardType: TextInputType.name,
                     decoration: InputDecoration(
-                      labelText: 'Weight Name',
-                      hintText: 'Enter Weight Name',
+                      labelText: LangKeys.weightName.tr,
+                      hintText: LangKeys.enterWeightName.tr,
                     ),
                     validator: (value) => controller.handleValidation(value),
                   ),
@@ -43,7 +43,7 @@ class AddProductWeightView extends StatelessWidget {
                       }
                     },
                     style: AcnooButtonStyle.kPrimaryTextButton,
-                    child: Text(controller.isEditMode ? 'Update' : 'Save'),
+                    child: Text(controller.isEditMode ? LangKeys.update.tr : LangKeys.save.tr),
                   )
                 ],
               ),
