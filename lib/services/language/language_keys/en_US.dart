@@ -481,5 +481,10 @@ Map<String, String> _en_US = {
   ///-------------size list----------------
   LangKeys.noSizeAddedYet: "No Size Added Yet",
   LangKeys.areYouSureYouWantToRemoveThisSize: "Are you sure you want to remove this size?",
+  LangKeys.editSize: "Edit Size",
+  LangKeys.addNewSize: "Add New Size",
+  LangKeys.sizeName: "Size Name",
+  LangKeys.enterSizeName: "Enter Size Name",
+  LangKeys.pleaseEnterSizeName: "Please enter size name",
 };
 

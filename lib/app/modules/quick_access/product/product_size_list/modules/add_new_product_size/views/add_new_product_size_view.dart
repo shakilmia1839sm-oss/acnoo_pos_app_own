@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 
+import '../../../../../../../../services/language/lang_keys.dart';
 import '../../../../../../../widgets/common_widgets.dart';
 import '../../../../../../../widgets/constants.dart';
 import '../controllers/add_new_product_size_controller.dart';
@@ -14,7 +15,7 @@ class AddNewProductSizeView extends StatelessWidget {
       init: AddNewProductSizeController(),
       builder: (controller) => Scaffold(
         appBar: AppBar(
-          title: Text(controller.isEditMode ? 'Edit Size' : 'Add New Size'),
+          title: Text(controller.isEditMode ? LangKeys.editSize.tr : LangKeys.addNewSize.tr),
         ),
         body: AcnooScaffoldContainer(
           child: SingleChildScrollView(
@@ -26,12 +27,12 @@ class AddNewProductSizeView extends StatelessWidget {
                   TextFormField(
                     controller: controller.sizeNameController,
                     decoration: InputDecoration(
-                      labelText: 'Size Name',
-                      hintText: 'Enter Size Name',
+                      labelText: LangKeys.sizeName.tr,
+                      hintText: LangKeys.enterSizeName.tr,
                     ),
                     validator: (value) {
                       if (value == null || value.isEmpty) {
-                        return "Please enter size name";
+                        return LangKeys.pleaseEnterSizeName.tr;
                       }
                       return null;
                     },
@@ -47,7 +48,7 @@ class AddNewProductSizeView extends StatelessWidget {
                       }
                     },
                     style: AcnooButtonStyle.kPrimaryTextButton,
-                    child: Text(controller.isEditMode ? 'Update' : 'Save'),
+                    child: Text(controller.isEditMode ? LangKeys.update.tr : LangKeys.save.tr),
                   ),
                 ],
               ),

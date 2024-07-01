@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
+import '../../../../../../../../services/language/lang_keys.dart';
 import '../../../../../../../data/products/sizes/sizes_model.dart' as pSm;
 import '../../../../../../../data/products/sizes/sizes_repo.dart';
 import '../../../../../../../widgets/common_widgets.dart';
@@ -46,8 +47,8 @@ class AddNewProductSizeController extends GetxController {
       context: Get.context!,
       message: _result != null
           ? (_result['message']?['message']?.toString() ??
-              'Something went wrong, please try again')
-          : 'Something went wrong, please try again',
+              LangKeys.someThingWentWrongPleaseTryAgain.tr)
+          : LangKeys.someThingWentWrongPleaseTryAgain.tr,
     );
   }
 
@@ -76,8 +77,8 @@ class AddNewProductSizeController extends GetxController {
       context: Get.context!,
       message: _result != null
           ? (_result['message']?['message']?.toString() ??
-              'Something went wrong, please try again')
-          : 'Something went wrong, please try again',
+              LangKeys.someThingWentWrongPleaseTryAgain.tr)
+          : LangKeys.someThingWentWrongPleaseTryAgain.tr,
     );
   }
 

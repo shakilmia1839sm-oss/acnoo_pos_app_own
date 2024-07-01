@@ -498,5 +498,10 @@ abstract class LangKeys {
   ///---------------------Size list---------------
   static const noSizeAddedYet="No Size Added Yet";
   static const areYouSureYouWantToRemoveThisSize="Are you sure you want to remove this size?";
+  static const editSize="Edit Size";
+  static const addNewSize="Add New Size";
+  static const sizeName="Size Name";
+  static const enterSizeName="Enter Size Name";
+  static const pleaseEnterSizeName="Please enter size name";
 }
 
