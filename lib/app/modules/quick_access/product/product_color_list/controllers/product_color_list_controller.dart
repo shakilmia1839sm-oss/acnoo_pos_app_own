@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
+import '../../../../../../services/language/lang_keys.dart';
 import '../../../../../data/products/colors/colors_repo.dart';
 import '../../../../../widgets/common_widgets.dart';
 import '../../../../../widgets/helper_widgets/loading_widget.dart';
@@ -29,7 +30,7 @@ class ProductColorListController extends GetxController {
     if (_result == null) {
       return showScaffoldToast(
         context: Get.context!,
-        message: 'Something went wrong!, please try again.',
+        message: LangKeys.someThingWentWrongPleaseTryAgain.tr,
       );
     }
 

@@ -5,6 +5,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:material_design_icons_flutter/material_design_icons_flutter.dart';
 
+import '../../../../../../../../services/language/lang_keys.dart';
 import '../../../../../../../widgets/common_widgets.dart';
 import '../../../../../../../widgets/constants.dart';
 import '../controllers/add_new_product_color_controller.dart';
@@ -17,7 +18,7 @@ class AddNewProductColorView extends StatelessWidget {
       init: AddNewProductColorController(),
       builder: (controller) => Scaffold(
         appBar: AppBar(
-          title: Text(controller.isEditMode ? 'Edit Color' : 'Add New Color'),
+          title: Text(controller.isEditMode ? LangKeys.editColor.tr : LangKeys.addNewColor.tr),
         ),
         body: AcnooScaffoldContainer(
           child: SingleChildScrollView(
@@ -30,12 +31,12 @@ class AddNewProductColorView extends StatelessWidget {
                   TextFormField(
                     controller: controller.colorNameController,
                     decoration: InputDecoration(
-                      labelText: 'Color Name',
-                      hintText: 'Enter Color Name',
+                      labelText: LangKeys.colorName.tr,
+                      hintText: LangKeys.enterColorName.tr,
                     ),
                     validator: (value) {
                       if (value == null || value.isEmpty) {
-                        return "Please enter color name";
+                        return LangKeys.pleaseEnterColorName.tr;
                       }
                       return null;
                     },
@@ -46,8 +47,8 @@ class AddNewProductColorView extends StatelessWidget {
                   TextFormField(
                     controller: controller.hexCodeController,
                     decoration: InputDecoration(
-                      labelText: 'Hex Code',
-                      hintText: 'Enter Hex Code',
+                      labelText: LangKeys.hexCode.tr,
+                      hintText: LangKeys.enterHexCode.tr,
                       suffixIcon: IconButton(
                         onPressed: () {
                           FocusManager.instance.primaryFocus?.unfocus();
@@ -94,7 +95,7 @@ class AddNewProductColorView extends StatelessWidget {
                       }
                     },
                     style: AcnooButtonStyle.kPrimaryTextButton,
-                    child: Text(controller.isEditMode ? 'Update' : 'Save'),
+                    child: Text(controller.isEditMode ? LangKeys.update.tr : LangKeys.save.tr),
                   ),
                 ],
               ),

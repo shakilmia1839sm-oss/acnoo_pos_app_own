@@ -456,5 +456,12 @@ abstract class LangKeys {
   static const colorList="Color List";
   static const noColorAddedYet="No Color Added Yet";
   static const areYouSureYouWantToRemoveThisColor="Are you sure you want to remove this color?";
+  static const editColor="Edit Color";
+  static const addNewColor="Add New Color";
+  static const colorName="Color Name";
+  static const enterColorName="Enter Color Name";
+  static const pleaseEnterColorName="Please Enter Color Name";
+  static const hexCode="Hex Code";
+  static const enterHexCode="Enter Hex Code";
 }
 

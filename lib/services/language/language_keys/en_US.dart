@@ -437,5 +437,12 @@ Map<String, String> _en_US = {
   LangKeys.colorList: "Color List",
   LangKeys.noColorAddedYet: "No Color Added Yet",
   LangKeys.areYouSureYouWantToRemoveThisColor: "Are you sure you want to remove this color?",
+  LangKeys.addNewColor: "Add New Color",
+  LangKeys.editColor: "Edit Color",
+  LangKeys.colorName: "Color Name",
+  LangKeys.enterColorName: "Enter Color Name",
+  LangKeys.pleaseEnterColorName: "Please Enter Color Name",
+  LangKeys.hexCode: "Hex Code",
+  LangKeys.enterHexCode: "Enter Hex Code",
 };
 
