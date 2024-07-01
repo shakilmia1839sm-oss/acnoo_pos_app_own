@@ -369,44 +369,14 @@ class DueCollectionView extends StatelessWidget {
                                               .map(
                                                 (dueParty) =>
                                                     AcnooDropdownSearchItem
-                                                        .otherItems<
+                                                        .partyItems<
                                                             dlm.DueParty>(
                                                   searchKey:
                                                       dueParty.name ?? '',
-                                                  leadingTitle: Text(
-                                                    dueParty.name ?? '',
-                                                    style: AcnooTextStyle
-                                                        .kSubtitleText
-                                                        .copyWith(
-                                                      fontSize: 14,
-                                                      fontWeight:
-                                                          FontWeight.w500,
-                                                      color: Color(0xff1A1A1A),
-                                                    ),
-                                                  ),
-                                                  leadingSubtitle: Text(
-                                                    dueParty.phone ?? '',
-                                                  ),
-                                                  tralingTitle: Text(
-                                                    LangKeys.balance.tr,
-                                                  ),
-                                                  tralingSubtitle: Text(
-                                                    "${AcnooUtils.businessCurrency}${(dueParty.balance ?? 0).abs()}",
-                                                    style: AcnooTextStyle
-                                                        .kSubtitleText
-                                                        .copyWith(
-                                                      fontSize: 14,
-                                                      color: switch (dueParty
-                                                          .balanceInfo
-                                                          ?.openingBalanceType) {
-                                                        "Advance" =>
-                                                          AcnooAppColors.k09,
-                                                        "Due" =>
-                                                          AcnooAppColors.k05,
-                                                        _ => AcnooAppColors.k05
-                                                      },
-                                                    ),
-                                                  ),
+                                                  partyName: dueParty.name,
+                                                  partyPhone: dueParty.phone,
+                                                  partyType: dueParty.partyType,
+                                                  lastBalance: dueParty.balance,
                                                   item: dueParty,
                                                 ),
                                               )
@@ -422,43 +392,13 @@ class DueCollectionView extends StatelessWidget {
                                               .map(
                                                 (party) =>
                                                     AcnooDropdownSearchItem
-                                                        .otherItems<
+                                                        .partyItems<
                                                             dlm.DueParty>(
                                                   searchKey: party.name!,
-                                                  leadingTitle: Text(
-                                                    party.name ?? '',
-                                                    style: AcnooTextStyle
-                                                        .kSubtitleText
-                                                        .copyWith(
-                                                      fontSize: 14,
-                                                      fontWeight:
-                                                          FontWeight.w500,
-                                                      color: Color(0xff1A1A1A),
-                                                    ),
-                                                  ),
-                                                  leadingSubtitle: Text(
-                                                    party.phone ?? '',
-                                                  ),
-                                                  tralingTitle: Text(
-                                                    LangKeys.balance.tr,
-                                                  ),
-                                                  tralingSubtitle: Text(
-                                                    "${AcnooUtils.businessCurrency}${(party.balance ?? 0).abs()}",
-                                                    style: AcnooTextStyle
-                                                        .kSubtitleText
-                                                        .copyWith(
-                                                      fontSize: 14,
-                                                      color: switch (party
-                                                          .balanceInfo
-                                                          ?.openingBalanceType) {
-                                                        "Advance" =>
-                                                          AcnooAppColors.k09,
-                                                        "Due" =>
-                                                          AcnooAppColors.k05,
-                                                        _ => AcnooAppColors.k05
-                                                      },
-                                                    ),
-                                                  ),
+                                                  partyName: party.name,
+                                                  partyPhone: party.phone,
+                                                  partyType: party.partyType,
+                                                  lastBalance: party.balance,
                                                 ),
                                               )
                                               .toList();

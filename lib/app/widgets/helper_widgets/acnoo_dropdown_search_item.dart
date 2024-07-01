@@ -1,3 +1,4 @@
+import 'package:electronics_pos/core/helpers/extensions.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:gap/gap.dart';
@@ -54,46 +55,75 @@ class AcnooDropdownSearchItem<T> {
     );
   }
 
-  static SearchFieldListItem<T> otherItems<T>({
+  static SearchFieldListItem<T> partyItems<T>({
     required String searchKey,
-    required Text leadingTitle,
-    Text? leadingSubtitle,
-    Text? tralingTitle,
-    Text? tralingSubtitle,
+    required String? partyName,
+    required String? partyType,
+    required String? partyPhone,
+    required num? lastBalance,
     T? item,
   }) {
+    final _partyRole = switch (partyType) {
+      "1" => "Supplier",
+      "2" => "Dealer",
+      "3" => "Retailer",
+      "4" => "Wholesaler",
+      _ => '',
+    };
+
+    final _balance = lastBalance ?? 0;
     return SearchFieldListItem<T>(
       searchKey,
-      child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 16),
-        child: Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+      child: ListTile(
+        visualDensity: const VisualDensity(horizontal: -4, vertical: -4),
+        contentPadding: REdgeInsets.symmetric(horizontal: 12),
+        title: Row(
           children: [
-            // Leading
-            Column(
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                // Leading Title
-                leadingTitle,
-                const Gap(4),
-                // Leading Sub Title
-                leadingSubtitle ?? SizedBox.shrink(),
-              ],
+            Flexible(
+              flex: 8,
+              child: Text(
+                partyName ?? 'N/A',
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+              ),
             ),
-
-            // Traling
-            Column(
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.end,
-              children: [
-                // Traling Title
-                tralingTitle ?? SizedBox.shrink(),
-                const Gap(4),
-
-                // Traling Sub Title
-                tralingSubtitle ?? SizedBox.shrink(),
-              ],
+            const RSizedBox(width: 2),
+            Flexible(
+              flex: 4,
+              child: Text(
+                "(${_partyRole})",
+                style: AcnooDropdownStyle.textStyle.copyWith(
+                  fontSize: 12.sp,
+                  color: switch (partyType) {
+                    "1" => AcnooAppColors.k09,
+                    "2" => AcnooAppColors.k07,
+                    "3" => AcnooAppColors.kPrimary,
+                    "4" => AcnooAppColors.k06,
+                    _ => null,
+                  },
+                ),
+              ),
+            )
+          ],
+        ),
+        subtitle: Text(partyPhone ?? 'N/A'),
+        trailing: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.end,
+          children: [
+            Text(
+              'Balance',
+              style: AcnooDropdownStyle.textStyle.copyWith(
+                fontSize: 13.sp,
+                color: AcnooAppColors.kParagraphColor,
+              ),
+            ),
+            Text(
+              "${AcnooUtils.businessCurrency}${_balance.abs().addCommaSeparator}",
+              style: AcnooDropdownStyle.textStyle.copyWith(
+                fontSize: 14.sp,
+                color: _balance > 0 ? AcnooAppColors.k09 : AcnooAppColors.k05,
+              ),
             )
           ],
         ),

@@ -455,91 +455,19 @@ class AddPurchaseView extends StatelessWidget {
                                               final _sCustomer = controller
                                                   .supplierList[index];
                                               return AcnooDropdownSearchItem
-                                                  .otherItems<
+                                                  .partyItems<
                                                       partiesModel.Party>(
                                                 item: _sCustomer,
                                                 searchKey: _sCustomer?.name ??
                                                     _sCustomer?.email ??
                                                     _sCustomer?.phone ??
                                                     '',
-                                                leadingTitle: Text.rich(
-                                                  TextSpan(
-                                                    text: _sCustomer?.name ??
-                                                        'N/A',
-                                                    children: [
-                                                      TextSpan(
-                                                        text:
-                                                            " (${switch (_sCustomer?.partyType) {
-                                                          "1" => "Supplier",
-                                                          "2" => "Dealer",
-                                                          "3" => "Retailer",
-                                                          "4" => "Wholesaler",
-                                                          _ => '',
-                                                        }})",
-                                                        style: Theme.of(context)
-                                                            .textTheme
-                                                            .bodySmall
-                                                            ?.copyWith(
-                                                              color: switch (
-                                                                  _sCustomer
-                                                                      ?.partyType) {
-                                                                "1" =>
-                                                                  AcnooAppColors
-                                                                      .k09,
-                                                                "2" =>
-                                                                  AcnooAppColors
-                                                                      .k07,
-                                                                "3" =>
-                                                                  AcnooAppColors
-                                                                      .kPrimary,
-                                                                "4" =>
-                                                                  AcnooAppColors
-                                                                      .k06,
-                                                                _ => null,
-                                                              },
-                                                            ),
-                                                      ),
-                                                    ],
-                                                  ),
-                                                  style: Theme.of(context)
-                                                      .textTheme
-                                                      .bodyLarge,
-                                                ),
-                                                leadingSubtitle: Text(
-                                                  _sCustomer?.phone ?? '',
-                                                  style: AcnooTextStyle
-                                                      .kSubtitleText
-                                                      .copyWith(
-                                                    fontSize: 13,
-                                                    color: AcnooAppColors.k03,
-                                                  ),
-                                                ),
-                                                tralingTitle: Text(
-                                                  "Balance",
-                                                  style: AcnooTextStyle
-                                                      .kSubtitleText
-                                                      .copyWith(
-                                                    fontSize: 13,
-                                                    color: AcnooAppColors.k03,
-                                                  ),
-                                                ),
-                                                tralingSubtitle: Text(
-                                                  "${AcnooUtils.businessCurrency}${(_sCustomer?.balance ?? 0).abs().addCommaSeparator}",
-                                                  style: AcnooTextStyle
-                                                      .kSubtitleText
-                                                      .copyWith(
-                                                    fontSize: 14,
-                                                    color: switch (_sCustomer
-                                                        ?.balanceInfo
-                                                        ?.openingBalanceType) {
-                                                      "Advance" =>
-                                                        AcnooAppColors.k09,
-                                                      "Due" =>
-                                                        AcnooAppColors.k05,
-                                                      _ => AcnooAppColors.k05
-                                                    },
-                                                  ),
-                                                ),
+                                                partyName: _sCustomer?.name,
+                                                partyPhone: _sCustomer?.phone,
+                                                partyType:
+                                                    _sCustomer?.partyType,
+                                                lastBalance:
+                                                    _sCustomer?.balance,
                                               );
                                             },
                                           )
@@ -584,92 +512,19 @@ class AddPurchaseView extends StatelessWidget {
                                                 final _sCustomer =
                                                     _filteredList[index];
                                                 return AcnooDropdownSearchItem
-                                                    .otherItems<
+                                                    .partyItems<
                                                         partiesModel.Party>(
                                                   item: _sCustomer,
                                                   searchKey: _sCustomer?.name ??
                                                       _sCustomer?.email ??
                                                       _sCustomer?.phone ??
                                                       '',
-                                                  leadingTitle: Text.rich(
-                                                    TextSpan(
-                                                      text: _sCustomer?.name ??
-                                                          'N/A',
-                                                      children: [
-                                                        TextSpan(
-                                                          text:
-                                                              " (${switch (_sCustomer?.partyType) {
-                                                            "1" => "Supplier",
-                                                            "2" => "Dealer",
-                                                            "3" => "Retailer",
-                                                            "4" => "Wholesaler",
-                                                            _ => '',
-                                                          }})",
-                                                          style:
-                                                              Theme.of(context)
-                                                                  .textTheme
-                                                                  .bodySmall
-                                                                  ?.copyWith(
-                                                                    color: switch (
-                                                                        _sCustomer
-                                                                            ?.partyType) {
-                                                                      "1" =>
-                                                                        AcnooAppColors
-                                                                            .k09,
-                                                                      "2" =>
-                                                                        AcnooAppColors
-                                                                            .k06,
-                                                                      "3" =>
-                                                                        AcnooAppColors
-                                                                            .kPrimary,
-                                                                      "4" =>
-                                                                        AcnooAppColors
-                                                                            .k07,
-                                                                      _ => null,
-                                                                    },
-                                                                  ),
-                                                        ),
-                                                      ],
-                                                    ),
-                                                    style: Theme.of(context)
-                                                        .textTheme
-                                                        .bodyLarge,
-                                                  ),
-                                                  leadingSubtitle: Text(
-                                                    _sCustomer?.phone ?? '',
-                                                    style: AcnooTextStyle
-                                                        .kSubtitleText
-                                                        .copyWith(
-                                                      fontSize: 13,
-                                                      color: AcnooAppColors.k03,
-                                                    ),
-                                                  ),
-                                                  tralingTitle: Text(
-                                                    "Balance",
-                                                    style: AcnooTextStyle
-                                                        .kSubtitleText
-                                                        .copyWith(
-                                                      fontSize: 13,
-                                                      color: AcnooAppColors.k03,
-                                                    ),
-                                                  ),
-                                                  tralingSubtitle: Text(
-                                                    "${AcnooUtils.businessCurrency}${(_sCustomer?.balance ?? 0).abs().addCommaSeparator}",
-                                                    style: AcnooTextStyle
-                                                        .kSubtitleText
-                                                        .copyWith(
-                                                      fontSize: 14,
-                                                      color: switch (_sCustomer
-                                                          ?.balanceInfo
-                                                          ?.openingBalanceType) {
-                                                        "Advance" =>
-                                                          AcnooAppColors.k09,
-                                                        "Due" =>
-                                                          AcnooAppColors.k05,
-                                                        _ => AcnooAppColors.k05
-                                                      },
-                                                    ),
-                                                  ),
+                                                  partyName: _sCustomer?.name,
+                                                  partyPhone: _sCustomer?.phone,
+                                                  partyType:
+                                                      _sCustomer?.partyType,
+                                                  lastBalance: _sCustomer
+                                                      ?.closingBalance,
                                                 );
                                               },
                                             ),
