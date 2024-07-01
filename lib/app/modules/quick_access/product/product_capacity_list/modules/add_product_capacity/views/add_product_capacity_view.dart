@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
 import 'package:get/get.dart';
 
+import '../../../../../../../../services/language/lang_keys.dart';
 import '../../../../../../../widgets/common_widgets.dart';
 import '../controllers/add_product_capacity_controller.dart';
 
@@ -14,7 +15,7 @@ class AddProductCapacityView extends StatelessWidget {
     return GetBuilder<AddProductCapacityController>(
       builder: (controller) => Scaffold(
         appBar: AppBar(
-          title: Text(controller.isEditMode ? 'Edit Capacity' : 'Add Capacity'),
+          title: Text(controller.isEditMode ? LangKeys.editCapacity.tr : LangKeys.addCapacity.tr),
         ),
         body: AcnooScaffoldContainer(
           child: SingleChildScrollView(
@@ -27,8 +28,8 @@ class AddProductCapacityView extends StatelessWidget {
                     controller: controller.capacityNameController,
                     keyboardType: TextInputType.name,
                     decoration: InputDecoration(
-                      labelText: 'Capacity Name',
-                      hintText: 'Enter capacity Name',
+                      labelText: LangKeys.capacityName.tr,
+                      hintText: LangKeys.enterCapacityName.tr,
                     ),
                     validator: (value) => controller.handleValidation(value),
                   ),
@@ -44,7 +45,7 @@ class AddProductCapacityView extends StatelessWidget {
                       }
                     },
                     style: AcnooButtonStyle.kPrimaryTextButton,
-                    child: Text(controller.isEditMode ? 'Update' : 'Save'),
+                    child: Text(controller.isEditMode ? LangKeys.update.tr : LangKeys.save.tr),
                   )
                 ],
               ),

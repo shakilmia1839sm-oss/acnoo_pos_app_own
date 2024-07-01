@@ -1,3 +1,4 @@
+import 'package:electronics_pos/services/language/lang_keys.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -31,7 +32,7 @@ class ProductCapacityListController extends GetxController {
     if (_result == null) {
       return showScaffoldToast(
         context: Get.context!,
-        message: 'Something went wrong!, please try again.',
+        message: LangKeys.someThingWentWrongPleaseTryAgain.tr,
       );
     }
 

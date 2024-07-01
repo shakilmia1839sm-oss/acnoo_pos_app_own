@@ -1,3 +1,4 @@
+import 'package:electronics_pos/services/language/lang_keys.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -61,7 +62,7 @@ class AddProductCapacityController extends GetxController {
           } else {
             showScaffoldToast(
               context: Get.context!,
-              message: 'Something went wrong. Please try again',
+              message: LangKeys.someThingWentWrongPleaseTryAgain.tr,
             );
           }
         },
@@ -81,7 +82,7 @@ class AddProductCapacityController extends GetxController {
           } else {
             showScaffoldToast(
               context: Get.context!,
-              message: 'Something went wrong. Please try again',
+              message: LangKeys.someThingWentWrongPleaseTryAgain.tr,
             );
           }
         },

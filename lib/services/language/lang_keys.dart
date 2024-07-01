@@ -443,9 +443,13 @@ abstract class LangKeys {
   static const enterModelName = "Enter Model Name";
   static const pleaseEnterModelName = "Please enter model name";
 
-  ///-----------------start-----------------------------------------
+  ///-----------------Product Capacity List-----------------------------------------
   static const capacityList = "Capacity List";
   static const noCapacityAddedYet = "No Capacity Added Yet";
   static const areYouSureYouWantToRemoveThisCapacity = "Are you sure you want to remove this capacity?";
+  static const editCapacity = "Edit Capacity";
+  static const addCapacity = "Add Capacity";
+  static const capacityName = "Capacity Name";
+  static const enterCapacityName = "Enter capacity Name";
 }
 
