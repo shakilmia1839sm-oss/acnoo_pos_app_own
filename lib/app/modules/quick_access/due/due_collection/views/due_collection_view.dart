@@ -548,7 +548,11 @@ class DueCollectionView extends StatelessWidget {
                                                 ),
                                               ).marginOnly(right: 8.w),
                                               Text(
-                                                LangKeys.received.tr,
+                                                controller.selectedParty.value
+                                                            ?.partyType ==
+                                                        '1'
+                                                    ? LangKeys.payment.tr
+                                                    : LangKeys.received.tr,
                                                 style: AcnooTextStyle
                                                     .kSubtitleText
                                                     .copyWith(
