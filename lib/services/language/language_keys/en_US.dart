@@ -426,6 +426,9 @@ Map<String, String> _en_US = {
   LangKeys.enterModelName: "Enter Model Name",
   LangKeys.pleaseEnterModelName: "Please enter model name",
 
-
   ///------------start----------------------
+  LangKeys.capacityList: "Capacity List",
+  LangKeys.noCapacityAddedYet: "No Capacity Added Yet",
+  LangKeys.areYouSureYouWantToRemoveThisCapacity: "Are you sure you want to remove this capacity?",
 };
+
