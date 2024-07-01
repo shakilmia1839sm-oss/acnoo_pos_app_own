@@ -2,6 +2,7 @@ import 'package:atlas_icons/atlas_icons.dart';
 import 'package:dropdown_button2/dropdown_button2.dart';
 import 'package:feather_icons/feather_icons.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:iconly/iconly.dart';
 import 'package:line_awesome_flutter/line_awesome_flutter.dart';
@@ -108,7 +109,7 @@ class SettingsView extends StatelessWidget {
       init: SettingsController(),
       builder: (controller) => LayoutBuilder(
         builder: (context, constraints) {
-          final _size = constraints.biggest;
+          // final _size = constraints.biggest;
 
           return Scaffold(
             appBar: AppBar(title: const Text('Settings')),
@@ -116,81 +117,77 @@ class SettingsView extends StatelessWidget {
               child: SingleChildScrollView(
                 padding: const EdgeInsets.only(top: 8),
                 child: Column(
-                  children: _settingsList.entries
-                      .map(
-                        (navItem) => navItem.value['navigation'] == null
-                            ? SizedBox.shrink()
-                            : Container(
-                                decoration: BoxDecoration(
-                                  border: Border(
-                                    bottom: BorderSide(
-                                      color: AcnooAppColors.kLine,
-                                    ),
-                                  ),
-                                ),
-                                child: ListTile(
-                                  onTap: () => switch (
-                                      navItem.value['tileType'] as _TileType) {
-                                    _TileType.util => null,
-                                    _ => Get.toNamed(
-                                        navItem.value['navigation'],
-                                      ),
-                                  },
-                                  leading: CircleAvatar(
-                                    foregroundColor: navItem.value['color'],
-                                    backgroundColor: navItem.value['color']
-                                        ?.withOpacity(0.15),
-                                    child: Icon(navItem.value['icon']),
-                                  ),
-                                  title: Text(
-                                    navItem.key,
-                                    style:
-                                        Theme.of(context).textTheme.bodyLarge,
-                                  ),
-                                  titleTextStyle: Theme.of(context)
-                                      .textTheme
-                                      .titleSmall
-                                      ?.copyWith(fontWeight: FontWeight.w500),
-                                  trailing: Row(
-                                    mainAxisSize: MainAxisSize.min,
-                                    children: [
-                                      switch (
-                                          navItem.key.trim().toLowerCase()) {
-                                        'date format' => Text('dd/MM/yyyy'),
-                                        'currency' => ObxValue(
-                                            (selectedCurrency) =>
-                                                _buildCurrencyDropdown<
-                                                    cur.Currencies?>(
-                                              context,
-                                              value: selectedCurrency.value,
-                                              items: controller.currencies,
-                                              onChanged: (value) {
-                                                selectedCurrency(value);
-                                                controller.handleSavingSettings(
-                                                  onError: (error) =>
-                                                      showScaffoldToast(
-                                                    context: context,
-                                                    message: error,
-                                                  ),
-                                                );
-                                              },
-                                            ),
-                                            controller.selectedCurrency,
-                                          ),
-                                        _ => SizedBox.shrink(),
-                                      },
-                                      switch (
-                                          navItem.key.trim().toLowerCase()) {
-                                        ("currency" || "date format") =>
-                                          SizedBox.shrink(),
-                                        _ => Icon(FeatherIcons.chevronRight),
-                                      }
-                                    ],
+                  children: _settingsList.entries.map(
+                    (navItem) {
+                      final _isUtil =
+                          (navItem.value['tileType'] as _TileType) ==
+                              _TileType.util;
+
+                      final _leftFlex = _isUtil ? 5 : 12;
+                      final _rightFlex = _isUtil ? 6 : 1;
+
+                      return navItem.value['navigation'] == null
+                          ? SizedBox.shrink()
+                          : Container(
+                              decoration: BoxDecoration(
+                                border: Border(
+                                  bottom: BorderSide(
+                                    color: AcnooAppColors.kLine,
                                   ),
                                 ),
                               ),
-                      )
-                      .toList(),
+                              padding: REdgeInsets.symmetric(
+                                horizontal: 20,
+                                vertical: 10,
+                              ),
+                              child: Row(
+                                mainAxisAlignment:
+                                    MainAxisAlignment.spaceBetween,
+                                children: [
+                                  Expanded(
+                                    flex: _leftFlex,
+                                    child: Row(
+                                      children: [
+                                        RSizedBox.square(
+                                          child: CircleAvatar(
+                                            foregroundColor:
+                                                navItem.value['color'],
+                                            backgroundColor: navItem
+                                                .value['color']
+                                                ?.withOpacity(0.15),
+                                            child: Icon(navItem.value['icon']),
+                                          ),
+                                        ),
+                                        const RSizedBox(width: 10),
+                                        Expanded(
+                                          child: Text(
+                                            navItem.key,
+                                            style: Theme.of(context)
+                                                .textTheme
+                                                .titleSmall
+                                                ?.copyWith(
+                                                  fontWeight: FontWeight.w500,
+                                                ),
+                                          ),
+                                        )
+                                      ],
+                                    ),
+                                  ),
+                                  Flexible(
+                                    flex: _rightFlex,
+                                    child: !_isUtil
+                                        ? const Icon(FeatherIcons.chevronRight)
+                                        : _buildUtil(
+                                            context,
+                                            navItem.key,
+                                            controller,
+                                          ),
+                                  )
+                                ],
+                              ),
+                            );
+                    },
+                  ).toList(),
                 ),
               ),
             ),
@@ -200,7 +197,40 @@ class SettingsView extends StatelessWidget {
     );
   }
 
-  Widget _buildCurrencyDropdown<T>(
+  Widget _buildUtil(
+    BuildContext context,
+    String key,
+    SettingsController controller,
+  ) {
+    final _trimmedKey = key.trim().toLowerCase();
+    if (_trimmedKey == 'currency') {
+      return ObxValue(
+        (selectedCurrency) => _buildCurrencyDropdown(
+          context,
+          value: selectedCurrency.value,
+          items: controller.currencies,
+          onChanged: (value) {
+            selectedCurrency(value);
+            controller.handleSavingSettings(
+              onError: (error) => showScaffoldToast(
+                context: context,
+                message: error,
+              ),
+            );
+          },
+        ),
+        controller.selectedCurrency,
+      );
+    }
+
+    if (_trimmedKey == 'date format') {
+      return Text('dd/MM/yyyy');
+    }
+
+    return const SizedBox.shrink();
+  }
+
+  Widget _buildCurrencyDropdown(
     BuildContext context, {
     cur.Currencies? value,
     void Function(cur.Currencies? value)? onChanged,
@@ -210,16 +240,35 @@ class SettingsView extends StatelessWidget {
           fontWeight: FontWeight.w400,
         );
 
+    final _selectedValue = (value?.isoCode != null && value?.symbol != null)
+        ? "${value?.isoCode} ${value?.symbol}"
+        : "N/A";
+
     return DropdownButton2<cur.Currencies?>(
       key: ValueKey('business_currency'),
-      // hint: Text('Select one', style: _textStyle),
       underline: SizedBox.shrink(),
+      customButton: Row(
+        mainAxisAlignment: MainAxisAlignment.end,
+        children: [
+          Flexible(
+            child: Text(
+              _selectedValue,
+              textAlign: TextAlign.end,
+              maxLines: 1,
+              style: AcnooDropdownStyle.textStyle.copyWith(
+                overflow: TextOverflow.ellipsis,
+              ),
+            ),
+          ),
+          AcnooDropdownStyle.iconStyle.icon,
+        ],
+      ),
       alignment: AlignmentDirectional.centerEnd,
-      style: AcnooDropdownStyle.textStyle,
       iconStyleData: AcnooDropdownStyle.iconStyle,
+      isExpanded: true,
       dropdownStyleData: DropdownStyleData(
         maxHeight: 50 * 10,
-        width: MediaQuery.of(context).size.width * 0.325,
+        // width: (MediaQuery.of(context).size.width * 0.325).w,
         offset: const Offset(-10, -10),
         decoration: BoxDecoration(borderRadius: BorderRadius.circular(6)),
       ),
