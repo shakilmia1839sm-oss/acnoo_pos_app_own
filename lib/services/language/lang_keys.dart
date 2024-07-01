@@ -494,5 +494,9 @@ abstract class LangKeys {
   static const warrantyList="Warranty List";
   static const noProductFound="No Product Found";
   static const free="Free";
+
+  ///---------------------Size list---------------
+  static const noSizeAddedYet="No Size Added Yet";
+  static const areYouSureYouWantToRemoveThisSize="Are you sure you want to remove this size?";
 }
 

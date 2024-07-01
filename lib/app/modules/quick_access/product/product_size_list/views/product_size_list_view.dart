@@ -1,3 +1,4 @@
+import 'package:electronics_pos/services/language/lang_keys.dart';
 import 'package:feather_icons/feather_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -22,7 +23,7 @@ class ProductSizeListView extends StatelessWidget {
           return GestureDetector(
             onTap: () => FocusManager.instance.primaryFocus?.unfocus(),
             child: Scaffold(
-              appBar: AppBar(title: Text('Size List')),
+              appBar: AppBar(title: Text(LangKeys.sizeList.tr)),
               body: AcnooScaffoldContainer(
                 topBar: Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -33,7 +34,7 @@ class ProductSizeListView extends StatelessWidget {
                         controller: controller.searchController,
                         decoration: InputDecoration(
                           prefixIcon: Icon(FeatherIcons.search),
-                          hintText: 'Search here...',
+                          hintText: LangKeys.searchHere.tr,
                         ),
                         onChanged: (value) => controller.update(),
                       ).marginOnly(right: 16.w),
@@ -66,7 +67,7 @@ class ProductSizeListView extends StatelessWidget {
                 child: controller.isLoading.value
                     ? Center(child: CircularProgressIndicator())
                     : controller.productSizeRepo.productSize.isEmpty
-                        ? AcnooEmptyScreen(yourMsg: 'No Size Added Yet')
+                        ? AcnooEmptyScreen(yourMsg: LangKeys.noSizeAddedYet.tr)
                         : ListView.builder(
                             keyboardDismissBehavior:
                                 ScrollViewKeyboardDismissBehavior.onDrag,
@@ -136,7 +137,7 @@ class ProductSizeListView extends StatelessWidget {
                                               onTap: () => Get.dialog(
                                                 ShowRemoveAlert(
                                                   msg:
-                                                      'Are you sure you want to remove this size?',
+                                                      LangKeys.areYouSureYouWantToRemoveThisSize.tr,
                                                   onCancel: () => Get.close(1),
                                                   onYes: () async {
                                                     await controller

@@ -464,7 +464,7 @@ Map<String, String> _en_US = {
   LangKeys.totalValue: "Total Value",
   LangKeys.totalQty: "Total Qty",
 
-  ///------------product list
+  ///------------product list------------------
   LangKeys.productList: "Product List",
   LangKeys.apply: "Apply",
   LangKeys.noFilterAdded: "No Filter Added",
@@ -477,5 +477,9 @@ Map<String, String> _en_US = {
   LangKeys.warrantyList: "Warranty List",
   LangKeys.noProductFound: "No Product Found",
   LangKeys.free: "Free",
+
+  ///-------------size list----------------
+  LangKeys.noSizeAddedYet: "No Size Added Yet",
+  LangKeys.areYouSureYouWantToRemoveThisSize: "Are you sure you want to remove this size?",
 };
 
