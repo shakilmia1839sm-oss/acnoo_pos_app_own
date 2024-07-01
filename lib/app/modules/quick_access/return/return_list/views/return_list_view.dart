@@ -51,7 +51,7 @@ class ReturnListView extends StatelessWidget {
                     Expanded(
                       child: OverviewContainer(
                         amount: controller.totalSalesReturn.value,
-                        title: 'Total Sale Return',
+                        title: 'Sale Return',
                         bgColor: const Color(0xffD7FFEE),
                       ),
                     ),
@@ -61,7 +61,7 @@ class ReturnListView extends StatelessWidget {
                     Expanded(
                       child: OverviewContainer(
                         amount: controller.totalPurchaseReturn.value,
-                        title: 'Total Purchase Return',
+                        title: 'Purchase Return',
                         bgColor: const Color(0xffFFD9D9),
                       ),
                     ),
