@@ -432,5 +432,10 @@ Map<String, String> _en_US = {
   LangKeys.editCapacity: "Edit Capacity",
   LangKeys.addCapacity: "Add Capacity",
   LangKeys.capacityName: "Enter capacity Name",
+
+  ///----------------Product Color List-----------------------
+  LangKeys.colorList: "Color List",
+  LangKeys.noColorAddedYet: "No Color Added Yet",
+  LangKeys.areYouSureYouWantToRemoveThisColor: "Are you sure you want to remove this color?",
 };
 

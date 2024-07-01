@@ -451,5 +451,10 @@ abstract class LangKeys {
   static const addCapacity = "Add Capacity";
   static const capacityName = "Capacity Name";
   static const enterCapacityName = "Enter capacity Name";
+
+  ///---------------Product Color List-------------------
+  static const colorList="Color List";
+  static const noColorAddedYet="No Color Added Yet";
+  static const areYouSureYouWantToRemoveThisColor="Are you sure you want to remove this color?";
 }
 
