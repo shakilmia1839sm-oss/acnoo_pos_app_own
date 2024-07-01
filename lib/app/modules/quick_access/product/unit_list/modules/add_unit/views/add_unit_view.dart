@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 
+import '../../../../../../../../services/language/lang_keys.dart';
 import '../../../../../../../widgets/common_widgets.dart';
 import '../../../../../../../widgets/constants.dart';
 import '../../../../../../../widgets/helper_widgets/loading_widget.dart';
@@ -15,7 +16,7 @@ class AddUnitView extends StatelessWidget {
       init: AddUnitController(),
       builder: (controller) => Scaffold(
         appBar: AppBar(
-          title: Text(controller.isEditMode ? 'Edit Unit' : 'Add New Unit'),
+          title: Text(controller.isEditMode ? LangKeys.editUnit.tr : LangKeys.addNewUnit.tr),
         ),
         body: AcnooScaffoldContainer(
           child: SingleChildScrollView(
@@ -27,8 +28,8 @@ class AddUnitView extends StatelessWidget {
                   TextFormField(
                     controller: controller.unitNameController,
                     decoration: InputDecoration(
-                      labelText: 'Unit Name',
-                      hintText: 'Enter Unit Name',
+                      labelText: LangKeys.unitName.tr,
+                      hintText: LangKeys.enterUnitName.tr,
                     ),
                     validator: (value) => controller.handleValidation(value),
                   ),
@@ -48,7 +49,7 @@ class AddUnitView extends StatelessWidget {
                       }
                     },
                     style: AcnooButtonStyle.kPrimaryTextButton,
-                    child: Text(controller.isEditMode ? 'Update' : 'Save'),
+                    child: Text(controller.isEditMode ? LangKeys.update.tr : LangKeys.save.tr),
                   ),
                 ],
               ),

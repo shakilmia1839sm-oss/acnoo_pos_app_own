@@ -511,5 +511,13 @@ Map<String, String> _en_US = {
   LangKeys.weightName : "Weight Name",
   LangKeys.enterWeightName : "Enter Weight Name",
 
+  ///------------------------unit list---------------------
+  LangKeys.noUnitAddedYet : "No Unit Added Yet",
+  LangKeys.areYouSureYouWantToDeleteThisUnit : "Are you sure you want to remove this brand?",
+  LangKeys.addNewUnit : "Add New Unit",
+  LangKeys.editUnit : "Edit Unit",
+  LangKeys.unitName : "Unit Name",
+  LangKeys.enterUnitName : "Enter Unit Name",
+
 };
 

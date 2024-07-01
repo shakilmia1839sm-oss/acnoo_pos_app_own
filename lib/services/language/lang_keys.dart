@@ -527,5 +527,13 @@ abstract class LangKeys {
   static const addWeight ="Add Weight";
   static const weightName ="Weight Name";
   static const enterWeightName ="Enter Weight Name";
+
+  ///-------------------unit list
+  static const noUnitAddedYet ="No Unit Added Yet";
+  static const areYouSureYouWantToDeleteThisUnit ="Are you sure you want to remove this Unit?";
+  static const addNewUnit ="Add New Unit";
+  static const editUnit ="Edit Unit";
+  static const unitName ="Unit Name";
+  static const enterUnitName ="Enter Unit Name";
 }
 

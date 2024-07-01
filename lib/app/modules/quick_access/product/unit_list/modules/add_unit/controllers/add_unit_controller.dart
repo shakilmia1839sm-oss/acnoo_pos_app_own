@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:internet_connection_checker/internet_connection_checker.dart';
 
+import '../../../../../../../../services/language/lang_keys.dart';
 import '../../../../../../../data/products/units/units_repo.dart';
 import '../../../../../../../widgets/common_widgets.dart';
 
@@ -30,7 +31,7 @@ class AddUnitController extends GetxController {
           } else {
             showScaffoldToast(
               context: Get.context!,
-              message: 'Something went wrong.',
+              message: LangKeys.someThingWentWrong.tr,
             );
           }
         },
@@ -39,7 +40,7 @@ class AddUnitController extends GetxController {
     } else {
       showScaffoldToast(
         context: Get.context!,
-        message: 'No internet connection',
+        message: LangKeys.noInterNetConnection.tr,
       );
     }
   }
@@ -63,7 +64,7 @@ class AddUnitController extends GetxController {
           } else {
             showScaffoldToast(
               context: Get.context!,
-              message: 'Something went wrong.',
+              message: LangKeys.someThingWentWrong.tr,
             );
           }
         },
@@ -72,7 +73,7 @@ class AddUnitController extends GetxController {
     } else {
       showScaffoldToast(
         context: Get.context!,
-        message: 'No internet connection',
+        message: LangKeys.noInterNetConnection.tr,
       );
     }
   }
