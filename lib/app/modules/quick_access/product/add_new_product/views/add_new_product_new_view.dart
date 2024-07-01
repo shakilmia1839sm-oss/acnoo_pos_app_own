@@ -1238,25 +1238,25 @@ class AddNewProductNewView extends StatelessWidget {
   }) {
     if (variation == null) return SizedBox.shrink();
     Map<String, String?> _variationData = {
-      if (hasColor) "Color": variation.color?.name,
-      if (hasSize) "Size": variation.size?.name,
-      if (hasWeight) "Weight": variation.weight?.name,
-      if (hasCapacity) "Capacity": variation.capacity?.name,
-      if (hasType) "Type": variation.type?.name,
-      "QTY": variation.quantity?.addCommaSeparator,
-      if (hasFreeQty) "Free Qty": variation.freeQuantity?.addCommaSeparator,
-      if (hasLowQty) "Low Qty": variation.lowQuantity?.addCommaSeparator,
+      if (hasColor) LangKeys.color.tr: variation.color?.name,
+      if (hasSize) LangKeys.size.tr: variation.size?.name,
+      if (hasWeight) LangKeys.weight.tr: variation.weight?.name,
+      if (hasCapacity) LangKeys.capacity.tr: variation.capacity?.name,
+      if (hasType) LangKeys.type.tr: variation.type?.name,
+      LangKeys.quantity.tr: variation.quantity?.addCommaSeparator,
+      if (hasFreeQty) LangKeys.freeQty.tr: variation.freeQuantity?.addCommaSeparator,
+      if (hasLowQty) LangKeys.lowQuantity.tr: variation.lowQuantity?.addCommaSeparator,
     };
     Map<String, String?> _priceData = {
-      "Purchase":
+      LangKeys.purchase.tr:
           "${AcnooUtils.businessCurrency}${(variation.purchasePrice ?? 0).addCommaSeparator}",
-      "Sales":
+      LangKeys.sales.tr:
           "${AcnooUtils.businessCurrency}${(variation.salePrice ?? 0).addCommaSeparator}",
-      "Wholesale":
+      LangKeys.wholeSale.tr:
           "${AcnooUtils.businessCurrency}${(variation.wholesalePrice ?? 0).addCommaSeparator}",
-      "Dealer":
+      LangKeys.dealer.tr:
           "${AcnooUtils.businessCurrency}${(variation.dealerPrice ?? 0).addCommaSeparator}",
-      "Discount": variation.discountType == 'Fixed'
+      LangKeys.discount.tr: variation.discountType == LangKeys.fixed.tr
           ? "${AcnooUtils.businessCurrency}${(variation.discount ?? 0).addCommaSeparator}"
           : "${(variation.discount ?? 0).addCommaSeparator}%",
     };
