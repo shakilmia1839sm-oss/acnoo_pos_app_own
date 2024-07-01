@@ -486,5 +486,13 @@ Map<String, String> _en_US = {
   LangKeys.sizeName: "Size Name",
   LangKeys.enterSizeName: "Enter Size Name",
   LangKeys.pleaseEnterSizeName: "Please enter size name",
+
+  ///---------------Type List----------------------
+  LangKeys.noProductTypeAddedYet: "No Product Type Added Yet",
+  LangKeys.areYouSureYouWantToRemoveThisProductType: "Are you sure you want to remove this product type?",
+  LangKeys.enterTypeName: "Enter Type Name",
+  LangKeys.typeName: "Type Name",
+  LangKeys.addType: "Add Type",
+  LangKeys.editType: "Edit Type",
 };
 

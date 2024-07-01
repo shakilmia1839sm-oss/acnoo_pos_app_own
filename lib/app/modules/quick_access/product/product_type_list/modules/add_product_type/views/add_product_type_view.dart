@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
 import 'package:get/get.dart';
 
+import '../../../../../../../../services/language/lang_keys.dart';
 import '../../../../../../../widgets/common_widgets.dart';
 import '../../../../../../../widgets/constants.dart';
 import '../../../../../../../widgets/helper_widgets/loading_widget.dart';
@@ -14,7 +15,7 @@ class AddProductTypeView extends StatelessWidget {
     return GetBuilder<AddProductTypeController>(
       builder: (controller) => Scaffold(
         appBar: AppBar(
-          title: Text(controller.isEditMode ? 'Edit Type' : 'Add Type'),
+          title: Text(controller.isEditMode ? LangKeys.editType.tr : LangKeys.addType.tr),
         ),
         body: AcnooScaffoldContainer(
           child: SingleChildScrollView(
@@ -27,8 +28,8 @@ class AddProductTypeView extends StatelessWidget {
                     controller: controller.typeNameController,
                     keyboardType: TextInputType.name,
                     decoration: InputDecoration(
-                      labelText: 'Type Name',
-                      hintText: 'Enter Type Name',
+                      labelText: LangKeys.typeName.tr,
+                      hintText: LangKeys.enterTypeName.tr,
                     ),
                     validator: (value) => controller.handleValidation(value),
                   ),
@@ -43,7 +44,7 @@ class AddProductTypeView extends StatelessWidget {
                       }
                     },
                     style: AcnooButtonStyle.kPrimaryTextButton,
-                    child: Text(controller.isEditMode ? 'Update' : 'Save'),
+                    child: Text(controller.isEditMode ? LangKeys.update.tr : LangKeys.save.tr),
                   )
                 ],
               ),

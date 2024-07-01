@@ -503,5 +503,13 @@ abstract class LangKeys {
   static const sizeName="Size Name";
   static const enterSizeName="Enter Size Name";
   static const pleaseEnterSizeName="Please enter size name";
+
+  ///-------------------Type List-------------------
+  static const noProductTypeAddedYet="No Product Type Added Yet";
+  static const areYouSureYouWantToRemoveThisProductType="Are you sure you want to remove this product type?";
+  static const typeName="Type Name";
+  static const enterTypeName="Enter Type Name";
+  static const editType="Edit Type";
+  static const addType="Add Type";
 }
 

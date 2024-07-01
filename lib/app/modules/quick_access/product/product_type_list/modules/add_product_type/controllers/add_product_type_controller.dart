@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
+import '../../../../../../../../services/language/lang_keys.dart';
 import '../../../../../../../data/products/types/types_model.dart';
 import '../../../../../../../data/products/types/types_repo.dart';
 import '../../../../../../../widgets/common_widgets.dart';
@@ -60,7 +61,7 @@ class AddProductTypeController extends GetxController {
           } else {
             showScaffoldToast(
               context: Get.context!,
-              message: 'Something went wrong. Please try again',
+              message: LangKeys.someThingWentWrongPleaseTryAgain.tr,
             );
           }
         },
@@ -80,7 +81,7 @@ class AddProductTypeController extends GetxController {
           } else {
             showScaffoldToast(
               context: Get.context!,
-              message: 'Something went wrong. Please try again',
+              message: LangKeys.someThingWentWrongPleaseTryAgain.tr,
             );
           }
         },
