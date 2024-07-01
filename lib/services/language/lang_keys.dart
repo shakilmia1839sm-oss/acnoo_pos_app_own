@@ -511,5 +511,13 @@ abstract class LangKeys {
   static const enterTypeName="Enter Type Name";
   static const editType="Edit Type";
   static const addType="Add Type";
+
+  ///----------------warranty list-----------------
+  static const noWarrantyAddedYet="No Warranty Added Yet";
+  static const areYouSureYouWantToRemoveThisWarranty="Are you sure you want to remove this warranty?";
+  static const editWarranty ="Edit Warranty";
+  static const addWarranty ="Add Warranty";
+  static const warrantyName ="Warranty Name";
+  static const enterWarrantyName ="Enter Warranty Name";
 }
 

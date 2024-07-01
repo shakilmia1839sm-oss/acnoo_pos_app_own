@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
 import 'package:get/get.dart';
 
+import '../../../../../../../../services/language/lang_keys.dart';
 import '../../../../../../../widgets/common_widgets.dart';
 import '../../../../../../../widgets/constants.dart';
 import '../../../../../../../widgets/helper_widgets/loading_widget.dart';
@@ -14,7 +15,7 @@ class AddProductWarrantyView extends StatelessWidget {
     return GetBuilder<AddProductWarrantyController>(
       builder: (controller) => Scaffold(
         appBar: AppBar(
-          title: Text(controller.isEditMode ? 'Edit Warranty' : 'Add Warranty'),
+          title: Text(controller.isEditMode ? LangKeys.editWarranty.tr : LangKeys.addWarranty.tr),
         ),
         body: AcnooScaffoldContainer(
           child: SingleChildScrollView(
@@ -27,8 +28,8 @@ class AddProductWarrantyView extends StatelessWidget {
                     controller: controller.WarrantyNameController,
                     keyboardType: TextInputType.name,
                     decoration: InputDecoration(
-                      labelText: 'Warranty Name',
-                      hintText: 'Enter Warranty Name',
+                      labelText: LangKeys.warrantyName.tr,
+                      hintText: LangKeys.enterWarrantyName.tr,
                     ),
                     validator: (value) => controller.handleValidation(value),
                   ),
@@ -44,7 +45,7 @@ class AddProductWarrantyView extends StatelessWidget {
                       }
                     },
                     style: AcnooButtonStyle.kPrimaryTextButton,
-                    child: Text(controller.isEditMode ? 'Update' : 'Save'),
+                    child: Text(controller.isEditMode ? LangKeys.update.tr : LangKeys.save.tr),
                   )
                 ],
               ),

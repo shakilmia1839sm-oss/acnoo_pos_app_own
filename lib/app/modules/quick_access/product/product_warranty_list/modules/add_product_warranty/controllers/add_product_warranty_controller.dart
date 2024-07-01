@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
+import '../../../../../../../../services/language/lang_keys.dart';
 import '../../../../../../../data/products/warranty/warranty_model.dart';
 import '../../../../../../../data/products/warranty/warranty_repo.dart';
 import '../../../../../../../widgets/common_widgets.dart';
@@ -61,7 +62,7 @@ class AddProductWarrantyController extends GetxController {
           } else {
             showScaffoldToast(
               context: Get.context!,
-              message: 'Something went wrong. Please try again',
+              message: LangKeys.someThingWentWrongPleaseTryAgain.tr,
             );
           }
         },
@@ -81,7 +82,7 @@ class AddProductWarrantyController extends GetxController {
           } else {
             showScaffoldToast(
               context: Get.context!,
-              message: 'Something went wrong. Please try again',
+              message: LangKeys.someThingWentWrongPleaseTryAgain.tr,
             );
           }
         },

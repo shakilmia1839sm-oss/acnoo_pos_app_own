@@ -494,5 +494,14 @@ Map<String, String> _en_US = {
   LangKeys.typeName: "Type Name",
   LangKeys.addType: "Add Type",
   LangKeys.editType: "Edit Type",
+
+  ///-------------------warranty list-----------------
+  LangKeys.noWarrantyAddedYet: "No Warranty Added Yet",
+  LangKeys.areYouSureYouWantToRemoveThisWarranty: "Are you sure you want to remove this warranty?",
+  LangKeys.editWarranty: "Edit Warranty",
+  LangKeys.addWarranty: "Add Warranty",
+  LangKeys.warrantyName: "Warranty Name",
+  LangKeys.enterWarrantyName: "Enter Warranty Name",
+
 };
 

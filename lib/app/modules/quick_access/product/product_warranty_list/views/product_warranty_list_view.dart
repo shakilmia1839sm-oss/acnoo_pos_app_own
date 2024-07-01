@@ -4,6 +4,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:iconly/iconly.dart';
 
+import '../../../../../../services/language/lang_keys.dart';
 import '../../../../../widgets/common_widgets.dart';
 import '../../../../../widgets/constants.dart';
 import '../../../../../widgets/empty_view.dart';
@@ -23,7 +24,7 @@ class ProductWarrantyListView extends StatelessWidget {
           return GestureDetector(
             onTap: () => FocusManager.instance.primaryFocus?.unfocus(),
             child: Scaffold(
-              appBar: AppBar(title: Text('Warranty List')),
+              appBar: AppBar(title: Text(LangKeys.warrantyList.tr)),
               body: AcnooScaffoldContainer(
                 topBar: Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -34,7 +35,7 @@ class ProductWarrantyListView extends StatelessWidget {
                         controller: controller.searchController,
                         decoration: InputDecoration(
                           prefixIcon: Icon(FeatherIcons.search),
-                          hintText: 'Search here...',
+                          hintText: LangKeys.searchHere.tr,
                         ),
                         onChanged: (value) => controller.update(),
                       ).marginOnly(right: 16.w),
@@ -67,7 +68,7 @@ class ProductWarrantyListView extends StatelessWidget {
                 child: controller.isLoading.value
                     ? Center(child: CircularProgressIndicator())
                     : controller.productWarrantyRepo.productWarrantys.isEmpty
-                        ? AcnooEmptyScreen(yourMsg: 'No Warranty Added Yet')
+                        ? AcnooEmptyScreen(yourMsg: LangKeys.noWarrantyAddedYet.tr)
                         : ListView.builder(
                             keyboardDismissBehavior:
                                 ScrollViewKeyboardDismissBehavior.onDrag,
@@ -137,7 +138,7 @@ class ProductWarrantyListView extends StatelessWidget {
                                               onTap: () => Get.dialog(
                                                 ShowRemoveAlert(
                                                   msg:
-                                                      'Are you sure you want to remove this warranty?',
+                                                      LangKeys.areYouSureYouWantToRemoveThisWarranty.tr,
                                                   onCancel: () => Get.close(1),
                                                   onYes: () async {
                                                     await controller
