@@ -1,6 +1,8 @@
 import 'package:dropdown_button2/dropdown_button2.dart';
+import 'package:electronics_pos/services/language/lang_keys.dart';
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
+import 'package:get/get.dart';
 
 import '../constants.dart';
 
@@ -84,7 +86,7 @@ class _AcnooFilterBottomSheetState<T> extends State<AcnooFilterBottomSheet> {
             child: widget.filters.isEmpty
                 ? Center(
                     child: Text(
-                      'No Filter Added',
+                      LangKeys.noFilterAdded.tr,
                       style: AcnooTextStyle.kSubtitleText.copyWith(
                         fontSize: 18,
                       ),
@@ -144,7 +146,7 @@ class _AcnooFilterBottomSheetState<T> extends State<AcnooFilterBottomSheet> {
                 child: TextButton(
                   onPressed: () => Navigator.pop(context),
                   style: AcnooButtonStyle.kTertiaryButton,
-                  child: Text('Cancel'),
+                  child: Text(LangKeys.cancel.tr),
                 ),
               ),
               const Gap(18),
@@ -157,7 +159,7 @@ class _AcnooFilterBottomSheetState<T> extends State<AcnooFilterBottomSheet> {
                     Navigator.pop(context);
                   },
                   style: AcnooButtonStyle.kPrimaryTextButton,
-                  child: Text('Apply'),
+                  child: Text(LangKeys.apply.tr),
                 ),
               ),
             ],

@@ -480,5 +480,19 @@ abstract class LangKeys {
   static const freeQty="Free Qty";
   static const totalValue="Total Value";
   static const totalQty="Total Qty";
+
+  ///-------------------product list-----------------
+  static const productList="Product List";
+  static const apply="Apply";
+  static const noFilterAdded="No Filter Added";
+  static const filter="Filter";
+  static const unitList="Unit List";
+  static const wareHouseList="Warehouse List";
+  static const sizeList="Size List";
+  static const weightList="Weight List";
+  static const typeList="Type List";
+  static const warrantyList="Warranty List";
+  static const noProductFound="No Product Found";
+  static const free="Free";
 }
 

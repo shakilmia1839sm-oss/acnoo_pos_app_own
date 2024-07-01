@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
+import '../../../../../../services/language/lang_keys.dart';
 import '../../../../../widgets/common_widgets.dart';
 import '../../../../../widgets/constants.dart';
 import '../../../../../widgets/empty_view.dart';
@@ -19,7 +20,7 @@ class ProductListView extends StatelessWidget {
         onTap: () => FocusManager.instance.primaryFocus?.unfocus(),
         child: Scaffold(
           appBar: AppBar(
-            title: Text('Product List'),
+            title: Text(LangKeys.productList.tr),
             actions: [
               PopupMenuButton(
                 shape: RoundedRectangleBorder(
@@ -49,7 +50,7 @@ class ProductListView extends StatelessWidget {
                 arguments: {"isEditMode": false},
               ),
               style: AcnooButtonStyle.kPrimaryTextButton,
-              child: Text('Add New Product'),
+              child: Text(LangKeys.addNewProduct.tr),
             ),
           ),
 
@@ -66,9 +67,9 @@ class ProductListView extends StatelessWidget {
                 builder: (context) => AcnooFilterBottomSheet(
                   filters: [
                     AcnooCustomFilters(
-                      title: 'Category',
+                      title: LangKeys.category.tr,
                       filterItems: [
-                        DropdownMenuItem(child: Text('All'), value: -1),
+                        DropdownMenuItem(child: Text(LangKeys.all.tr), value: -1),
                         ...controller.categoryRepo.categories.map(
                           (category) => DropdownMenuItem(
                             child: Text(category.name),
@@ -96,7 +97,7 @@ class ProductListView extends StatelessWidget {
                 : ObxValue(
                     (productList) => productList.isEmpty
                         ? AcnooEmptyScreen(
-                            yourMsg: 'No Product Found',
+                            yourMsg: LangKeys.noProductFound.tr,
                           )
                         : ListView.builder(
                             itemCount: productList.length,

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
+import '../../../../../../services/language/lang_keys.dart';
 import '../../../../../data/products/brands/brands_repo.dart';
 import '../../../../../data/products/capacity/capacity_repo.dart';
 import '../../../../../data/products/category/categories_repo.dart';
@@ -19,16 +20,16 @@ import '../../../../../data/products/weight/weight_repo.dart';
 class ProductListController extends GetxController
     with GetTickerProviderStateMixin {
   Map<String, String> popupMenuOptions = {
-    "Category List": '/category-list',
-    "Brand List": '/brand-list',
-    "Unit List": '/unit-list',
-    "Warehouse List": "/warehouse-list",
-    "Color List": '/product-color-list',
-    "Size List": '/product-size-list',
-    "Capacity List": '/product-capacity-list',
-    "Weight List": '/product-weight-list',
-    "Type List": '/product-type-list',
-    "Warranty List": '/product-warranty-list'
+    LangKeys.categoryList.tr: '/category-list',
+    LangKeys.brandList.tr: '/brand-list',
+    LangKeys.unitList.tr: '/unit-list',
+    LangKeys.wareHouseList.tr: "/warehouse-list",
+    LangKeys.colorList.tr: '/product-color-list',
+    LangKeys.sizeList.tr: '/product-size-list',
+    LangKeys.capacityList.tr: '/product-capacity-list',
+    LangKeys.weightList.tr: '/product-weight-list',
+    LangKeys.typeList.tr: '/product-type-list',
+    LangKeys.warrantyList.tr: '/product-warranty-list'
   };
 
   final productsRepo = ProductRepoSingleton.instance;

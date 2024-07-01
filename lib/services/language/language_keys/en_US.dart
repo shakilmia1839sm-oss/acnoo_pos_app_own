@@ -429,9 +429,11 @@ Map<String, String> _en_US = {
   ///------------Product Capacity List----------------------
   LangKeys.capacityList: "Capacity List",
   LangKeys.noCapacityAddedYet: "No Capacity Added Yet",
+  LangKeys.areYouSureYouWantToRemoveThisCapacity: "Are you sure you want to remove this capacity?",
   LangKeys.editCapacity: "Edit Capacity",
   LangKeys.addCapacity: "Add Capacity",
-  LangKeys.capacityName: "Enter capacity Name",
+  LangKeys.capacityName: "Capacity Name",
+  LangKeys.enterCapacityName: "Enter capacity Name",
 
   ///----------------Product Color List-----------------------
   LangKeys.colorList: "Color List",
@@ -461,5 +463,19 @@ Map<String, String> _en_US = {
   LangKeys.freeQty: "Free Qty",
   LangKeys.totalValue: "Total Value",
   LangKeys.totalQty: "Total Qty",
+
+  ///------------product list
+  LangKeys.productList: "Product List",
+  LangKeys.apply: "Apply",
+  LangKeys.noFilterAdded: "No Filter Added",
+  LangKeys.filter: "Filter",
+  LangKeys.unitList: "Unit List",
+  LangKeys.wareHouseList: "Warehouse List",
+  LangKeys.sizeList: "Size List",
+  LangKeys.weightList: "Weight List",
+  LangKeys.typeList: "Type List",
+  LangKeys.warrantyList: "Warranty List",
+  LangKeys.noProductFound: "No Product Found",
+  LangKeys.free: "Free",
 };
 

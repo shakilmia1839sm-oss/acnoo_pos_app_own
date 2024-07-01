@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:get/get.dart';
 
+import '../../../../../../services/language/lang_keys.dart';
 import '../../../../../widgets/constants.dart';
 
 class ProductCard extends StatelessWidget {
@@ -67,7 +69,7 @@ class ProductCard extends StatelessWidget {
                 freeQty <= 0
                     ? SizedBox()
                     : Text(
-                        'Free',
+                        LangKeys.free.tr,
                         style: AcnooTextStyle.kSubtitleText.copyWith(
                           fontSize: 14.spMax,
                           color: AcnooAppColors.k02,
@@ -83,7 +85,7 @@ class ProductCard extends StatelessWidget {
                 Visibility(
                   visible: articleCode != null,
                   child: Text(
-                    "Item Code: $articleCode",
+                    "${LangKeys.itemCode.tr}: $articleCode",
                     style: AcnooTextStyle.kSubtitleText.copyWith(
                       fontSize: 12.spMax,
                       color: AcnooAppColors.kParagraphColor,
@@ -110,7 +112,7 @@ class ProductCard extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      'Purchase Price',
+                      LangKeys.purchasePrice.tr,
                       style: AcnooTextStyle.kSubtitleText.copyWith(
                         fontSize: 13.spMax,
                         color: AcnooAppColors.kParagraphColor,
@@ -130,7 +132,7 @@ class ProductCard extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      'Sales Price',
+                      LangKeys.salePrices.tr,
                       style: AcnooTextStyle.kSubtitleText.copyWith(
                         fontSize: 13.spMax,
                         color: AcnooAppColors.kParagraphColor,
@@ -164,7 +166,7 @@ class ProductCard extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.end,
                   children: [
                     Text(
-                      'Stock',
+                      LangKeys.stock.tr,
                       style: AcnooTextStyle.kSubtitleText.copyWith(
                         fontSize: 13.spMax,
                         color: AcnooAppColors.kParagraphColor,
