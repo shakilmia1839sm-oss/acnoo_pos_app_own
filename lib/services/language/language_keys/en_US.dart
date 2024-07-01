@@ -536,6 +536,15 @@ Map<String, String> _en_US = {
   LangKeys.itemsTransfer : "Items Transfer",
   LangKeys.unKnowError : "Unknown error.",
   LangKeys.wareHouseReports : "Warehouse Report",
-
+  LangKeys.editWarehouse : "Edit Warehouse",
+  LangKeys.addNewWarehouse : "Add New Warehouse",
+  LangKeys.enterName : "Enter Name",
+  LangKeys.pleaseEnterWarehouseName : "Please enter warehouse name",
+  LangKeys.phone : "Phone",
+  LangKeys.enterPhoneNumber : "Enter phone number",
+  LangKeys.city : "City",
+  LangKeys.enterCity : "Enter City",
+  LangKeys.enterZipCode : "Enter Zip Code",
+  LangKeys.stockQty : "Stock Quantity",
 };
 

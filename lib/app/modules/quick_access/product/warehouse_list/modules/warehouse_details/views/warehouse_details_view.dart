@@ -1,3 +1,4 @@
+import 'package:electronics_pos/services/language/lang_keys.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
@@ -161,7 +162,7 @@ class WarehouseDetailsView extends StatelessWidget {
                         ),
                         Flexible(
                           child: Text(
-                            "Free",
+                            LangKeys.free.tr,
                             style: _titleStyle?.copyWith(fontSize: 14),
                           ),
                         )
@@ -194,10 +195,10 @@ class WarehouseDetailsView extends StatelessWidget {
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
                         Flexible(
-                          child: Text('Purchase Price', style: _subtitleStyle),
+                          child: Text(LangKeys.purchasePrice.tr, style: _subtitleStyle),
                         ),
                         Flexible(
-                          child: Text('Stock Qty', style: _subtitleStyle),
+                          child: Text(LangKeys.stockQty.tr, style: _subtitleStyle),
                         ),
                       ],
                     ),

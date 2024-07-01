@@ -557,11 +557,11 @@ class __StockTransferList extends StatelessWidget {
                           child: Text(e), value: e.toLowerCase()))
                       .toList(),
                   onSelected: (value) async => switch (value) {
-                    LangKeys.edit => await Get.toNamed('/stock-transfer', arguments: {
+                    'edit' => await Get.toNamed('/stock-transfer', arguments: {
                         "isEditMode": true,
                         "editValue": item,
                       })?.then((_) => controller.update()),
-                    LangKeys.delete => _showDeletePopup(context, controller, item.id!),
+                    'delete' => _showDeletePopup(context, controller, item.id!),
                     _ => null,
                   },
                   onPrint: () async {
@@ -591,7 +591,7 @@ class __StockTransferList extends StatelessWidget {
                       );
                     }
 
-                    await Share.shareXFiles([XFile(_path)], text: 'Invoice');
+                    await Share.shareXFiles([XFile(_path)], text: LangKeys.invoice.tr);
                   },
                 ),
               )

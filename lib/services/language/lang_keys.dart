@@ -554,6 +554,16 @@ abstract class LangKeys {
   static const  unKnowError ="Unknown error.";
   static const  unableToGenerateReportPleaseTryAgain ="Unable to generate report! please try again";
   static const  wareHouseReports ="Warehouse Report";
+  static const  editWarehouse ="Edit Warehouse";
+  static const  addNewWarehouse ="Add New Warehouse";
+  static const  enterName ="Enter Name";
+  static const  pleaseEnterWarehouseName ="Please enter warehouse name";
+  static const  phone ="Phone";
+  static const  enterPhoneNumber ="Enter phone number";
+  static const  city ="City";
+  static const  enterCity ="Enter City";
+  static const  enterZipCode ="Enter Zip Code";
+  static const  stockQty ="Stock Quantity";
 }
 
 

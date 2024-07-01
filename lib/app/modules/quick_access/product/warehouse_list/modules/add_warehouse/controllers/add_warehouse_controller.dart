@@ -1,3 +1,4 @@
+import 'package:electronics_pos/services/language/lang_keys.dart';
 import 'package:flutter/widgets.dart';
 import 'package:get/get.dart';
 
@@ -63,8 +64,8 @@ class AddWarehouseController extends GetxController {
       context: Get.context!,
       message: _result != null
           ? (_result['message']?['message']?.toString() ??
-              'Something went wrong, please try again')
-          : 'Something went wrong, please try again',
+              LangKeys.someThingWentWrongPleaseTryAgain.tr)
+          : LangKeys.someThingWentWrongPleaseTryAgain.tr,
     );
   }
 
@@ -98,8 +99,8 @@ class AddWarehouseController extends GetxController {
       context: Get.context!,
       message: _result != null
           ? (_result['message']?['message']?.toString() ??
-              'Something went wrong, please try again')
-          : 'Something went wrong, please try again',
+              LangKeys.someThingWentWrongPleaseTryAgain.tr)
+          : LangKeys.someThingWentWrongPleaseTryAgain.tr,
     );
   }
 

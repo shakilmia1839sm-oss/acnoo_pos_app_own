@@ -1,3 +1,4 @@
+import 'package:electronics_pos/services/language/lang_keys.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
@@ -17,7 +18,7 @@ class AddWarehouseView extends StatelessWidget {
         child: Scaffold(
           appBar: AppBar(
             title: Text(
-                controller.isEditMode ? 'Edit Warehouse' : 'Add New Warehouse'),
+                controller.isEditMode ? LangKeys.editWarehouse.tr : LangKeys.addNewWarehouse.tr),
           ),
           bottomNavigationBar: Container(
             padding: REdgeInsets.symmetric(horizontal: 20, vertical: 16),
@@ -33,7 +34,7 @@ class AddWarehouseView extends StatelessWidget {
               },
               style: AcnooButtonStyle.kPrimaryTextButton,
               child: Text(
-                controller.isEditMode ? 'Update' : 'Save',
+                controller.isEditMode ? LangKeys.update.tr : LangKeys.save.tr,
               ),
             ),
           ),
@@ -47,12 +48,12 @@ class AddWarehouseView extends StatelessWidget {
                     TextFormField(
                       controller: controller.nameController,
                       decoration: InputDecoration(
-                        labelText: 'Name',
-                        hintText: 'Enter name',
+                        labelText: LangKeys.name.tr,
+                        hintText: LangKeys.enterName.tr,
                       ),
                       validator: (value) {
                         if (value == null || value.isEmpty) {
-                          return 'Please enter warehouse name';
+                          return LangKeys.pleaseEnterWarehouseName.tr;
                         }
                         return null;
                       },
@@ -62,8 +63,8 @@ class AddWarehouseView extends StatelessWidget {
                       controller: controller.phoneController,
                       keyboardType: TextInputType.phone,
                       decoration: InputDecoration(
-                        labelText: 'Phone',
-                        hintText: 'Enter phone number',
+                        labelText: LangKeys.phone.tr,
+                        hintText: LangKeys.enterPhoneNumber.tr,
                       ),
                       // validator: (value) {
                       //   if (value == null || value.isEmpty) {
@@ -77,8 +78,8 @@ class AddWarehouseView extends StatelessWidget {
                       controller: controller.emailController,
                       keyboardType: TextInputType.emailAddress,
                       decoration: InputDecoration(
-                        labelText: 'Email',
-                        hintText: 'Enter email',
+                        labelText: LangKeys.email.tr,
+                        hintText: LangKeys.enterEmail.tr,
                       ),
                       // validator: (value) {
                       //   if (value == null || value.isEmpty) {
@@ -92,8 +93,8 @@ class AddWarehouseView extends StatelessWidget {
                       controller: controller.addressController,
                       keyboardType: TextInputType.streetAddress,
                       decoration: InputDecoration(
-                        labelText: 'Address',
-                        hintText: 'Enter address',
+                        labelText: LangKeys.address.tr,
+                        hintText: LangKeys.enterAddress.tr,
                       ),
                       // validator: (value) {
                       //   if (value == null || value.isEmpty) {
@@ -106,8 +107,8 @@ class AddWarehouseView extends StatelessWidget {
                     TextFormField(
                       controller: controller.cityController,
                       decoration: InputDecoration(
-                        labelText: 'City',
-                        hintText: 'Enter city',
+                        labelText: LangKeys.city.tr,
+                        hintText: LangKeys.enterCity.tr,
                       ),
                       // validator: (value) {
                       //   if (value == null || value.isEmpty) {
@@ -121,8 +122,8 @@ class AddWarehouseView extends StatelessWidget {
                       controller: controller.zipCodeController,
                       keyboardType: TextInputType.number,
                       decoration: InputDecoration(
-                        labelText: 'Zip Code',
-                        hintText: 'Enter zip code',
+                        labelText: LangKeys.zipCode.tr,
+                        hintText: LangKeys.enterZipCode.tr,
                       ),
                       // validator: (value) {
                       //   if (value == null || value.isEmpty) {
