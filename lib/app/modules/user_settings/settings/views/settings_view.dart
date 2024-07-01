@@ -282,6 +282,8 @@ class SettingsView extends StatelessWidget {
             child: Text(
               '${currency?.isoCode ?? 'N/A'} ${currency?.symbol ?? 'N/A'}',
               style: _textStyle,
+              maxLines: 2,
+              overflow: TextOverflow.ellipsis,
             ),
             value: currency,
           ),
