@@ -1,10 +1,11 @@
 import 'package:flutter/material.dart';
+
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:material_design_icons_flutter/material_design_icons_flutter.dart';
 
-import '../../../../../widgets/common_widgets.dart';
 import "../../../../../../services/language/lang_keys.dart";
+import '../../../../../widgets/common_widgets.dart';
 import '../../../../../widgets/constants.dart';
 import '../../../../../widgets/empty_view.dart';
 import '../../../../../widgets/helper_widgets/acnoo_filter_bottom_sheet.dart';
@@ -20,7 +21,7 @@ class PartiesListView extends StatelessWidget {
       init: PartiesListController(),
       builder: (controller) => Scaffold(
         appBar: AppBar(
-          title:  Text(LangKeys.partyList.tr),
+          title: Text(LangKeys.partyList.tr),
           actions: [
             Padding(
               padding: REdgeInsets.symmetric(horizontal: 20, vertical: 16),
@@ -28,7 +29,9 @@ class PartiesListView extends StatelessWidget {
                 children: [
                   ReportGenBtn.excelIcon(),
                   RSizedBox.horizontal(16),
-                  ReportGenBtn.pdfIcon(),
+                  ReportGenBtn.pdfIcon(
+                    onTap: controller.getAllPartiesReportPdf,
+                  ),
                   /*
                   RSizedBox.horizontal(16),
                   ReportGenBtn.printerIcon()
@@ -90,10 +93,12 @@ class PartiesListView extends StatelessWidget {
                   )
                 ],
                 selectedValues: {
-                  LangKeys.partyTypes.tr: controller.selectedPartyTypeFilter.value
+                  LangKeys.partyTypes.tr:
+                      controller.selectedPartyTypeFilter.value
                 },
                 onChanged: (value) {
-                  controller.selectedPartyTypeFilter(value?[LangKeys.partyTypes.tr]);
+                  controller
+                      .selectedPartyTypeFilter(value?[LangKeys.partyTypes.tr]);
                   controller.filterParties(
                     partyTypeID: controller.selectedPartyTypeFilter.value,
                   );
@@ -129,7 +134,9 @@ class PartiesListView extends StatelessWidget {
                             child: Icon(MdiIcons.dotsVertical),
                             itemBuilder: (context) => [
                               if ((_party.balance ?? 0) < 0)
-                                _party.partyType == "1" ? LangKeys.payment.tr: LangKeys.collect.tr,
+                                _party.partyType == "1"
+                                    ? LangKeys.payment.tr
+                                    : LangKeys.collect.tr,
                               LangKeys.edit.tr,
                               LangKeys.delete.tr
                             ].map((action) {

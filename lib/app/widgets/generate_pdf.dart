@@ -12,9 +12,10 @@ import '../data/business/due_list/due_collection_list_model.dart' as dclm;
 import '../data/business/due_list/due_list_model.dart' as dlm;
 import '../data/business/income_expense/expense_list_model.dart' as expense;
 import '../data/business/income_expense/income_list_model.dart' as income;
+import '../data/business/parties/parties_model.dart' as partyModel;
 import '../data/business/parties/party_ledger_details_model.dart' as pldm;
-import '../data/business/parties/party_statement_details_model.dart' as psdm;
 import '../data/business/parties/party_ledger_list_model.dart' as ledger;
+import '../data/business/parties/party_statement_details_model.dart' as psdm;
 import '../data/business/sales/sale/return_sales_model.dart' as rSm;
 import '../data/business/sales/sale/sales_list_model.dart';
 import '../data/business/sales/sale_loss_profit_model.dart' as slp;
@@ -22,8 +23,8 @@ import '../data/products/products/products_model.dart' as productsModel;
 import '../data/products/purchase/purchase_list_model.dart';
 import '../data/products/purchase/purchase_return_list_model.dart' as prlm;
 import '../data/products/warehouse/warehouse_model.dart' as wm;
-import '../data/business/parties/parties_model.dart' as partyModel;
 import '../data/user_info/user_info_repo.dart';
+
 import 'constants.dart';
 
 //----------------------Page Theme----------------------//
@@ -626,6 +627,50 @@ FutureOr<String?> generateAllPartiesReportPdf({
 
   const PdfPageFormat _pageFormat = PdfPageFormat.a4;
 
+  num supplierTotalDue = 0;
+  num supplierTotalAdvance = 0;
+
+  num dealerTotalDue = 0;
+  num dealerTotalAdvance = 0;
+
+  num retailerTotalDue = 0;
+  num retailerTotalAdvance = 0;
+
+  num wholesalerTotalDue = 0;
+  num wholesalerTotalAdvance = 0;
+
+  (num advance, num supplierDue, num customerDue) _handleCalculation(
+    partyModel.Party party,
+  ) {
+    final _openingAdvance = (party.balanceInfo?.openingBalance == 'Due'
+            ? 0
+            : num.tryParse(party.balanceInfo?.openingBalance ?? '0') ?? 0)
+        .abs();
+
+    num _supplierDue = 0;
+    num _customerDue = 0;
+
+    if (party.partyType == '1') {
+      _supplierDue = (party.closingBalance ?? 0).abs();
+      supplierTotalAdvance += _openingAdvance;
+      supplierTotalDue += _supplierDue.abs();
+    } else {
+      _customerDue = (party.closingBalance ?? 0).abs();
+
+      if (party.partyType == '2') {
+        dealerTotalDue += _customerDue;
+        dealerTotalAdvance += _openingAdvance;
+      } else if (party.partyType == '3') {
+        retailerTotalDue += _customerDue;
+        retailerTotalAdvance += _openingAdvance;
+      } else if (party.partyType == '4') {
+        wholesalerTotalDue += _customerDue;
+        wholesalerTotalAdvance += _openingAdvance;
+      }
+    }
+    return (_openingAdvance, _supplierDue, _customerDue);
+  }
+
   final pw.MultiPage _page = pw.MultiPage(
     pageTheme: await _pageTheme(_pageFormat),
     header: (context) => pw.LayoutBuilder(
@@ -669,7 +714,38 @@ FutureOr<String?> generateAllPartiesReportPdf({
         );
       },
     ),
-    build: (context) => <pw.Widget>[__AllPartiesItem(partyList: partyList)],
+    build: (context) => <pw.Widget>[
+      __AllPartiesItem(
+        rows: partyList.map((party) {
+          final _aSdCd = _handleCalculation(party);
+          return (
+            party.name,
+            party.partyType,
+            party.phone,
+            _aSdCd.$1,
+            _aSdCd.$2,
+            _aSdCd.$3
+          );
+        }).toList(),
+        totalAdvance: (supplierTotalAdvance +
+            dealerTotalAdvance +
+            retailerTotalAdvance +
+            wholesalerTotalAdvance),
+        totalSupplierDue: supplierTotalDue,
+        totalCustomerDue:
+            (dealerTotalDue + retailerTotalDue + wholesalerTotalDue),
+      ),
+      __AllPartiesCalculation(
+        retailerTotalAdvance: retailerTotalAdvance,
+        wholesalerTotalAdvance: wholesalerTotalAdvance,
+        dealerTotalAdvance: dealerTotalAdvance,
+        supplierTotalAdvance: supplierTotalAdvance,
+        retailerTotalDue: retailerTotalDue,
+        wholesalerTotalDue: wholesalerTotalDue,
+        dealerTotalDue: dealerTotalDue,
+        supplierTotalDue: supplierTotalDue,
+      )
+    ],
     footer: (context) => __ReportFooter(),
   );
 
@@ -4473,8 +4549,25 @@ class __ReturnPurchaseReportItems extends pw.StatelessWidget {
 }
 
 class __AllPartiesItem extends pw.StatelessWidget {
-  __AllPartiesItem({required this.partyList});
-  final List<partyModel.Party> partyList;
+  __AllPartiesItem({
+    required this.rows,
+    required this.totalAdvance,
+    required this.totalSupplierDue,
+    required this.totalCustomerDue,
+  });
+
+  final num totalAdvance;
+  final num totalSupplierDue;
+  final num totalCustomerDue;
+  final List<
+      (
+        String? partyName,
+        String? partyType,
+        String? phoneNumber,
+        num advance,
+        num supplierDue,
+        num customerDue
+      )> rows;
 
   @override
   pw.Widget build(pw.Context context) {
@@ -4483,7 +4576,7 @@ class __AllPartiesItem extends pw.StatelessWidget {
         final _size = constraints!.biggest;
         final _tableBorder = pw.BorderSide(
           width: 0.5.pdfWidth(_size),
-          color: PdfColor.fromHex('DEDEDE'),
+          color: PdfColor.fromHex('000000'),
         );
 
         final _cellStyle = pw.Theme.of(context).defaultTextStyle.copyWith(
@@ -4520,7 +4613,7 @@ class __AllPartiesItem extends pw.StatelessWidget {
                   child: pw.Text(
                     header,
                     textAlign: switch (header) {
-                      "Party Name" => pw.TextAlign.center,
+                      "Party Name" => pw.TextAlign.start,
                       _ => pw.TextAlign.center,
                     },
                     style: pw.Theme.of(context).defaultTextStyle.copyWith(
@@ -4534,77 +4627,102 @@ class __AllPartiesItem extends pw.StatelessWidget {
             ),
 
             // Info Row
-            ...partyList.asMap().entries.map(
-                  (party) => pw.TableRow(
-                    children: [
-                      pw.Text("${party.key + 1}", style: _cellStyle),
-                      pw.Text(
-                        "${party.value.name ?? 'N/A'}",
-                        style: _cellStyle,
-                      ),
-                      pw.Text(
-                        "${AcnooUtils.getPartyType(party.value.partyType)}",
-                        style: _cellStyle,
-                      ),
-                      pw.Text(
-                        "${party.value.phone ?? 'N/A'}",
-                        style: _cellStyle,
-                      ),
-                      pw.Text(
-                        "${AcnooUtils.businessCurrency}${_getPartyBalance(party.value).addCommaSeparator}",
-                        textAlign: pw.TextAlign.center,
-                        style: _cellStyle,
-                      ),
-                      pw.Text(
-                        "${AcnooUtils.businessCurrency}${_getPartyBalance(party.value).addCommaSeparator}",
-                        textAlign: pw.TextAlign.center,
-                        style: _cellStyle,
-                      ),
-                      pw.Text(
-                        // "${(_stockItem["stock_quantity"] as num?)?.addCommaSeparator ?? 0}",
-                        "",
-                        textAlign: pw.TextAlign.center,
-                        style: _cellStyle,
-                      ),
-                      pw.Text(
-                        // "${AcnooUtils.businessCurrency}${(((_stockItem["stock_value"] as num?) ?? 0)).addCommaSeparator}",
-                        "",
-                        textAlign: pw.TextAlign.end,
-                        style: _cellStyle.copyWith(
-                          fontWeight: pw.FontWeight.bold,
-                        ),
-                      ),
-                    ]
-                        .map(
-                          (cellWidget) => pw.Padding(
-                            padding: pw.EdgeInsets.symmetric(
-                              horizontal: 10.pdfWidth(_size),
-                              vertical: 5.pdfHeight(_size),
-                            ),
-                            child: cellWidget,
+
+            ...rows.asMap().entries.map(
+              (row) {
+                return pw.TableRow(
+                  children: [
+                    pw.Text(
+                      "${row.key + 1}",
+                      style: _cellStyle,
+                      textAlign: pw.TextAlign.center,
+                    ),
+                    pw.Text(
+                      "${row.value.$1 ?? 'N/A'}",
+                      style: _cellStyle,
+                      textAlign: pw.TextAlign.start,
+                    ),
+                    pw.Text(
+                      "${AcnooUtils.getPartyType(row.value.$2)}",
+                      style: _cellStyle,
+                      textAlign: pw.TextAlign.center,
+                    ),
+                    pw.Text(
+                      "${row.value.$3 ?? 'N/A'}",
+                      style: _cellStyle,
+                      textAlign: pw.TextAlign.center,
+                    ),
+                    pw.Text(
+                      "${AcnooUtils.businessCurrency}${row.value.$4.addCommaSeparator}",
+                      textAlign: pw.TextAlign.center,
+                      style: _cellStyle,
+                    ),
+                    pw.Text(
+                      "${AcnooUtils.businessCurrency}${row.value.$5.addCommaSeparator}",
+                      textAlign: pw.TextAlign.center,
+                      style: _cellStyle,
+                    ),
+                    pw.Text(
+                      "${AcnooUtils.businessCurrency}${row.value.$6.addCommaSeparator}",
+                      textAlign: pw.TextAlign.center,
+                      style: _cellStyle,
+                    ),
+                  ]
+                      .map(
+                        (cellWidget) => pw.Padding(
+                          padding: pw.EdgeInsets.symmetric(
+                            horizontal: 10.pdfWidth(_size),
+                            vertical: 5.pdfHeight(_size),
                           ),
-                        )
-                        .toList(),
-                  ),
-                ),
+                          child: cellWidget,
+                        ),
+                      )
+                      .toList(),
+                );
+              },
+            ),
 
             // Total Calculation
             pw.TableRow(
               children: [
-                ...List.generate(5, (index) => pw.SizedBox()),
+                ...List.generate(2, (index) => pw.SizedBox()),
                 pw.Text(
                   'Total : ',
-                  textAlign: pw.TextAlign.end,
+                  textAlign: pw.TextAlign.start,
                   style: pw.Theme.of(context).defaultTextStyle.copyWith(
                         fontSize: 12.pdfWidth(_size),
                         fontWeight: pw.FontWeight.bold,
                         color: PdfColor.fromHex('2E2E3E'),
                       ),
                 ),
+                pw.SizedBox(),
+
+                // Total Advance
                 pw.Text(
-                  // "${AcnooUtils.businessCurrency}${partyList.fold<num>(0, (p, eV) => p + (eV.stockValue ?? 0)).addCommaSeparator}",
-                  "",
-                  textAlign: pw.TextAlign.end,
+                  "${totalAdvance.addCommaSeparator}",
+                  textAlign: pw.TextAlign.center,
+                  style: pw.Theme.of(context).defaultTextStyle.copyWith(
+                        fontSize: 12.pdfWidth(_size),
+                        fontWeight: pw.FontWeight.bold,
+                        color: PdfColor.fromHex('2E2E3E'),
+                      ),
+                ),
+
+                // Total Supplier's Due
+                pw.Text(
+                  "${totalSupplierDue.addCommaSeparator}",
+                  textAlign: pw.TextAlign.center,
+                  style: pw.Theme.of(context).defaultTextStyle.copyWith(
+                        fontSize: 12.pdfWidth(_size),
+                        fontWeight: pw.FontWeight.bold,
+                        color: PdfColor.fromHex('2E2E3E'),
+                      ),
+                ),
+
+                // Total Customer's Due
+                pw.Text(
+                  "${totalCustomerDue.addCommaSeparator}",
+                  textAlign: pw.TextAlign.center,
                   style: pw.Theme.of(context).defaultTextStyle.copyWith(
                         fontSize: 12.pdfWidth(_size),
                         fontWeight: pw.FontWeight.bold,
@@ -4628,9 +4746,163 @@ class __AllPartiesItem extends pw.StatelessWidget {
       },
     );
   }
+}
 
-  num _getPartyBalance(partyModel.Party party) {
-    return 0;
+class __AllPartiesCalculation extends pw.StatelessWidget {
+  __AllPartiesCalculation({
+    required this.retailerTotalAdvance,
+    required this.wholesalerTotalAdvance,
+    required this.dealerTotalAdvance,
+    required this.supplierTotalAdvance,
+    required this.retailerTotalDue,
+    required this.wholesalerTotalDue,
+    required this.dealerTotalDue,
+    required this.supplierTotalDue,
+  });
+  final num retailerTotalAdvance;
+  final num wholesalerTotalAdvance;
+  final num dealerTotalAdvance;
+  final num supplierTotalAdvance;
+
+  final num retailerTotalDue;
+  final num wholesalerTotalDue;
+  final num dealerTotalDue;
+  final num supplierTotalDue;
+
+  pw.TextStyle _bottomTextStyle(pw.Context context, PdfPoint size) =>
+      pw.Theme.of(context).paragraphStyle.copyWith(
+            fontWeight: pw.FontWeight.bold,
+            fontSize: 14.pdfWidth(size),
+          );
+
+  final _keyColor = PdfColor.fromHex('585865');
+  final _valueColor = PdfColor.fromHex('000000');
+
+  @override
+  pw.Widget build(pw.Context context) {
+    return pw.LayoutBuilder(
+      builder: (context, constraints) {
+        final _size = constraints!.biggest;
+        return pw.Container(
+          width: double.maxFinite,
+          alignment: pw.Alignment.center,
+          padding: pw.EdgeInsets.symmetric(vertical: 15.pdfHeight(_size)),
+          decoration: pw.BoxDecoration(
+            border: pw.Border.all(
+              color: PdfColor.fromHex('000000'),
+              width: 0.5.pdfWidth(_size),
+            ),
+          ),
+          child: pw.Row(
+            mainAxisAlignment: pw.MainAxisAlignment.center,
+            children: [
+              pw.Spacer(flex: 2),
+              pw.Expanded(
+                flex: 8,
+                child: pw.Column(
+                  children: {
+                    "Retailer Advance": retailerTotalAdvance.addCommaSeparator,
+                    "Wholesaler Advance":
+                        wholesalerTotalAdvance.addCommaSeparator,
+                    "Dealer Advance": dealerTotalAdvance.addCommaSeparator,
+                    "Supplier Advance": supplierTotalAdvance.addCommaSeparator,
+                  }
+                      .entries
+                      .map(
+                        (e) => pw.Row(
+                          mainAxisAlignment: pw.MainAxisAlignment.spaceBetween,
+                          children: [
+                            pw.Flexible(
+                              child: pw.Text(
+                                e.key,
+                                style:
+                                    _bottomTextStyle(context, _size).copyWith(
+                                  fontWeight: pw.FontWeight.normal,
+                                  color: _keyColor,
+                                ),
+                              ),
+                            ),
+                            pw.SizedBox(width: 8.pdfWidth(_size)),
+                            pw.Expanded(
+                              child: pw.Row(
+                                crossAxisAlignment: pw.CrossAxisAlignment.start,
+                                children: [
+                                  pw.Text(
+                                    ' :  ',
+                                    style: _bottomTextStyle(context, _size),
+                                  ),
+                                  pw.Text(
+                                    "${AcnooUtils.businessCurrency}${e.value}",
+                                    style: _bottomTextStyle(context, _size)
+                                        .copyWith(
+                                      color: _valueColor,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ],
+                        ),
+                      )
+                      .toList(),
+                ),
+              ),
+              pw.Spacer(flex: 3),
+              pw.Expanded(
+                flex: 8,
+                child: pw.Column(
+                  children: {
+                    "Retailer Due": retailerTotalDue.addCommaSeparator,
+                    "Wholesaler Due": wholesalerTotalDue.addCommaSeparator,
+                    "Dealer Due": dealerTotalDue.addCommaSeparator,
+                    "Supplier Due": supplierTotalDue.addCommaSeparator,
+                  }
+                      .entries
+                      .map(
+                        (e) => pw.Row(
+                          mainAxisAlignment: pw.MainAxisAlignment.spaceBetween,
+                          children: [
+                            pw.Flexible(
+                              child: pw.Text(
+                                e.key,
+                                style:
+                                    _bottomTextStyle(context, _size).copyWith(
+                                  fontWeight: pw.FontWeight.normal,
+                                  color: _keyColor,
+                                ),
+                              ),
+                            ),
+                            pw.SizedBox(width: 8.pdfWidth(_size)),
+                            pw.Expanded(
+                              child: pw.Row(
+                                crossAxisAlignment: pw.CrossAxisAlignment.start,
+                                children: [
+                                  pw.Text(
+                                    ' :  ',
+                                    style: _bottomTextStyle(context, _size),
+                                  ),
+                                  pw.Text(
+                                    "${AcnooUtils.businessCurrency}${e.value}",
+                                    style: _bottomTextStyle(context, _size)
+                                        .copyWith(
+                                      color: _valueColor,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ],
+                        ),
+                      )
+                      .toList(),
+                ),
+              ),
+              pw.Spacer(flex: 2),
+            ],
+          ),
+        );
+      },
+    );
   }
 }
 

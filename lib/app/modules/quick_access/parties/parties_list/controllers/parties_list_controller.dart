@@ -1,8 +1,13 @@
 import 'package:flutter/material.dart';
+
 import 'package:get/get.dart';
 
+import 'package:electronics_pos/app/widgets/generate_pdf.dart';
+
+import '../../../../../../services/language/lang_keys.dart';
 import '../../../../../data/business/parties/parties_model.dart' as pm;
 import '../../../../../data/business/parties/parties_repo.dart';
+import '../../../../../widgets/common_widgets.dart';
 import '../../../../../widgets/helper_widgets/loading_widget.dart';
 
 class PartiesListController extends GetxController {
@@ -109,5 +114,24 @@ class PartiesListController extends GetxController {
   void onInit() async {
     await getPartyList().then((value) => handleSearch());
     super.onInit();
+  }
+
+  Future<void> getAllPartiesReportPdf() async {
+    final _data = await Get.showOverlay(
+      asyncFunction: () async => generateAllPartiesReportPdf(
+        partyList: List.from(partyList),
+      ),
+      loadingWidget: const AcnooLoadingWidget(),
+    );
+
+    if (_data == null) {
+      return showScaffoldToast(
+        context: Get.context!,
+        message: LangKeys.unableToGeneratePdfPleaseTryAgain.tr,
+      );
+    }
+
+    await Get.toNamed('/invoice-print-setting', arguments: {'pdfPath': _data});
+    // await Share.shareXFiles([XFile(_data)], text: LangKeys.ledgerListReport.tr);
   }
 }
