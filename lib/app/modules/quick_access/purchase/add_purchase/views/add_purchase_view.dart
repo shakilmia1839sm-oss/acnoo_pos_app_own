@@ -11,6 +11,7 @@ import 'package:intl/intl.dart';
 import 'package:searchfield/searchfield.dart';
 import 'package:unicons/unicons.dart';
 
+import '../../../../../../services/language/lang_keys.dart';
 import '../../../../../../core/helpers/extensions.dart';
 import '../../../../../../core/helpers/number_formatter.dart';
 import '../../../../../data/business/parties/parties_model.dart'
@@ -36,7 +37,7 @@ class AddPurchaseView extends StatelessWidget {
           key: controller.scaffoldKey,
           appBar: AppBar(
             title:
-                Text(controller.isEditMode ? 'Edit Purchase' : 'Add Purchase'),
+                Text(controller.isEditMode ? LangKeys.editPurchase.tr : LangKeys.addPurchase.tr),
             actions: [
               Padding(
                 padding: REdgeInsets.symmetric(horizontal: 20, vertical: 16),
@@ -79,7 +80,7 @@ class AddPurchaseView extends StatelessWidget {
                         Get.back();
                       },
                       style: AcnooButtonStyle.kTertiaryButton,
-                      child: Text('Cancel'),
+                      child: Text(LangKeys.cancel.tr),
                     ),
                   ),
                   const RSizedBox(width: 20),
@@ -96,14 +97,14 @@ class AddPurchaseView extends StatelessWidget {
                           if (controller.selectedPaymentType.value == null) {
                             return showScaffoldToast(
                               context: context,
-                              message: 'Please select a payment type',
+                              message: LangKeys.pleaseSelectAPaymentType.tr,
                             );
                           } else if (controller.selectedPaymentType.value?.id ==
                               6) {
                             return showScaffoldToast(
                               context: context,
                               message:
-                                  "Change payment type if paid amount is greater than 0.",
+                                  LangKeys.changePaymentTypeIfPaidAmountIsGreaterThanZero.tr,
                             );
                           }
                         }
@@ -113,7 +114,7 @@ class AddPurchaseView extends StatelessWidget {
                             : controller.handleAddPurchase();
                       },
                       style: AcnooButtonStyle.kPrimaryTextButton,
-                      child: Text('Save'),
+                      child: Text(LangKeys.save.tr),
                     ),
                   ),
                 ],
@@ -272,13 +273,13 @@ class AddPurchaseView extends StatelessWidget {
                                                 controller.invoiceNoController,
                                             keyboardType: TextInputType.text,
                                             decoration: InputDecoration(
-                                              labelText: "Invoice No*",
-                                              hintText: 'Enter Invoice',
+                                              labelText: LangKeys.invoiceNo.tr,
+                                              hintText: LangKeys.enterInvoice.tr,
                                             ),
                                             validator: (value) {
                                               if (value == null ||
                                                   value.isEmpty) {
-                                                return "Please enter invoice number";
+                                                return LangKeys.pleaseEnterInvoiceNumber.tr;
                                               }
                                               return null;
                                             },
@@ -291,8 +292,8 @@ class AddPurchaseView extends StatelessWidget {
                                                 controller.dateController,
                                             readOnly: true,
                                             decoration: InputDecoration(
-                                              labelText: 'Date',
-                                              hintText: 'Enter Date',
+                                              labelText: LangKeys.date.tr,
+                                              hintText: LangKeys.enterDate.tr,
                                               // suffixIcon: Icon(
                                               //   IconlyLight.calendar,
                                               //   size: 18.sp,
@@ -324,8 +325,8 @@ class AddPurchaseView extends StatelessWidget {
                                                   controller.timeController,
                                               readOnly: true,
                                               decoration: InputDecoration(
-                                                labelText: 'Time',
-                                                hintText: 'Enter Time',
+                                                labelText: LangKeys.time.tr,
+                                                hintText: LangKeys.enterTime.tr,
                                                 // suffixIcon: Icon(
                                                 //   MdiIcons.clockOutline,
                                                 //   size: 18.sp,
@@ -360,7 +361,7 @@ class AddPurchaseView extends StatelessWidget {
                                       child: ObxValue(
                                         (party) => Text.rich(
                                           TextSpan(
-                                            text: 'Party Balance:  ',
+                                            text: '${LangKeys.partyBalance.tr}:  ',
                                             children: [
                                               TextSpan(
                                                 text:
@@ -404,12 +405,12 @@ class AddPurchaseView extends StatelessWidget {
                                         controller:
                                             controller.partyListController,
                                         searchInputDecoration: InputDecoration(
-                                          labelText: 'Party Name*',
-                                          hintText: 'Enter Party Name',
+                                          labelText: LangKeys.partyNames.tr,
+                                          hintText: LangKeys.enterPartyName.tr,
                                         ),
                                         emptyWidget:
                                             AcnooDropdownSearchItem.emptyItem(
-                                          notFoundText: 'Party Not Found!',
+                                          notFoundText: LangKeys.partiesNotFound.tr,
                                           onTrailingTap: () async {
                                             FocusScope.of(context).unfocus();
                                             await Get.toNamed(
@@ -430,8 +431,8 @@ class AddPurchaseView extends StatelessWidget {
                                           // First Item
                                           AcnooDropdownSearchItem.firstItem<
                                               partiesModel.Party>(
-                                            title: 'Showing Saved Parties',
-                                            subTitle: 'Add New',
+                                            title: LangKeys.showingSaveParties.tr,
+                                            subTitle: LangKeys.addNew.tr,
                                             onTap: () async {
                                               FocusScope.of(context).unfocus();
                                               await Get.toNamed(
@@ -475,11 +476,11 @@ class AddPurchaseView extends StatelessWidget {
                                         maxSuggestionsInViewPort: 4,
                                         validator: (value) {
                                           if (value == null || value.isEmpty) {
-                                            return "Please select a party";
+                                            return LangKeys.pleaseSelectAParty.tr;
                                           } else if (controller
                                                   .selectedParty.value ==
                                               null) {
-                                            return "Please select a valid party";
+                                            return LangKeys.pleaseSelectAValidParty.tr;
                                           }
                                           return null;
                                         },
@@ -492,8 +493,8 @@ class AddPurchaseView extends StatelessWidget {
                                             // First Item
                                             AcnooDropdownSearchItem.firstItem<
                                                 partiesModel.Party>(
-                                              title: 'Showing Saved Parties',
-                                              subTitle: 'Add New',
+                                              title: LangKeys.showingSaveParties.tr,
+                                              subTitle: LangKeys.addNew.tr,
                                               onTap: () async {
                                                 FocusScope.of(context)
                                                     .unfocus();
@@ -652,7 +653,7 @@ class AddPurchaseView extends StatelessWidget {
                                           AutovalidateMode.onUserInteraction,
                                       validator: (value) {
                                         if (value == null || value.isEmpty) {
-                                          return 'Item cannot be empty';
+                                          return LangKeys.itemCannotBeEmpty.tr;
                                         }
                                         return null;
                                       },
@@ -704,7 +705,7 @@ class AddPurchaseView extends StatelessWidget {
                                                             : UniconsLine
                                                                 .angle_down),
                                                         Text(
-                                                          'Item Added',
+                                                          LangKeys.itemAdded.tr,
                                                           style: AcnooTextStyle
                                                               .kSubtitleText
                                                               .copyWith(
@@ -725,7 +726,7 @@ class AddPurchaseView extends StatelessWidget {
                                                             alignment: Alignment
                                                                 .center,
                                                             child: Text(
-                                                                'No item added yet!'),
+                                                                LangKeys.noItemAddedYet.tr),
                                                           )
                                                         : ListView.builder(
                                                             physics:
@@ -929,7 +930,7 @@ class AddPurchaseView extends StatelessWidget {
                                               controller.discountAmount > 0,
                                           child: Text.rich(
                                             TextSpan(
-                                              text: 'Total Disc: ',
+                                              text: '${LangKeys.totalDiscount.tr}: ',
                                               children: [
                                                 TextSpan(
                                                   text:
@@ -974,7 +975,7 @@ class AddPurchaseView extends StatelessWidget {
                                           Flexible(
                                             child: Text.rich(
                                               TextSpan(
-                                                text: 'Total Qty: ',
+                                                text: '${LangKeys.totalQty.tr}: ',
                                                 children: [
                                                   TextSpan(
                                                     text:
@@ -1000,7 +1001,7 @@ class AddPurchaseView extends StatelessWidget {
                                           Flexible(
                                             child: Text.rich(
                                               TextSpan(
-                                                text: 'Subtotal: ',
+                                                text: '${LangKeys.subtotal.tr}: ',
                                                 children: [
                                                   TextSpan(
                                                     text:
@@ -1070,7 +1071,7 @@ class AddPurchaseView extends StatelessWidget {
                                             ),
                                             const RSizedBox(width: 4),
                                             Text(
-                                              'Add New',
+                                              LangKeys.addNew.tr,
                                               style: AcnooTextStyle
                                                   .kSubtitleText
                                                   .copyWith(
@@ -1124,7 +1125,7 @@ class AddPurchaseView extends StatelessWidget {
                                               child: Row(
                                                 children: [
                                                   Text(
-                                                    'Tax & Discount',
+                                                    LangKeys.totalDiscount.tr,
                                                     style: AcnooTextStyle
                                                         .kSubtitleText
                                                         .copyWith(
@@ -1154,7 +1155,7 @@ class AddPurchaseView extends StatelessWidget {
                                                               .spaceBetween,
                                                       children: [
                                                         Text(
-                                                          'VAT',
+                                                          LangKeys.vat.tr,
                                                           style: AcnooTextStyle
                                                               .kSubtitleText
                                                               .copyWith(
@@ -1265,7 +1266,7 @@ class AddPurchaseView extends StatelessWidget {
                                                               .spaceBetween,
                                                       children: [
                                                         Text(
-                                                          'Discount',
+                                                          LangKeys.discount.tr,
                                                           style: AcnooTextStyle
                                                               .kSubtitleText
                                                               .copyWith(
@@ -1385,7 +1386,7 @@ class AddPurchaseView extends StatelessWidget {
                                                       .spaceBetween,
                                               children: [
                                                 Text(
-                                                  'Total Amount',
+                                                  LangKeys.totalAmount.tr,
                                                   style: AcnooTextStyle
                                                       .kSubtitleText
                                                       .copyWith(
@@ -1483,7 +1484,7 @@ class AddPurchaseView extends StatelessWidget {
                                                     ),
                                                     const RSizedBox(width: 12),
                                                     Text(
-                                                      'Payment',
+                                                      LangKeys.payment.tr,
                                                       style: AcnooTextStyle
                                                           .kSubtitleText
                                                           .copyWith(
@@ -1571,8 +1572,8 @@ class AddPurchaseView extends StatelessWidget {
                                                 Expanded(
                                                   child: Text(
                                                     controller.dueAmount < 0
-                                                        ? 'Change Amount'
-                                                        : 'Due Amount',
+                                                        ? LangKeys.changeAmount.tr
+                                                        : LangKeys.dueAmount.tr,
                                                     style: AcnooTextStyle
                                                         .kSubtitleText
                                                         .copyWith(
@@ -1613,8 +1614,8 @@ class AddPurchaseView extends StatelessWidget {
                                     controller: controller.dueDateController,
                                     readOnly: true,
                                     decoration: InputDecoration(
-                                      labelText: 'Due Date',
-                                      hintText: 'Select Due Date',
+                                      labelText: LangKeys.dueDate.tr,
+                                      hintText: LangKeys.selectDueDate.tr,
                                       // suffixIcon: Icon(
                                       //   IconlyLight.calendar,
                                       //   size: 18.sp,
@@ -1657,7 +1658,7 @@ class AddPurchaseView extends StatelessWidget {
                               Row(
                                 children: [
                                   Text(
-                                    'Payment Type',
+                                    LangKeys.paymentType.tr,
                                     style:
                                         AcnooTextStyle.kSubtitleText.copyWith(
                                       fontSize: 14,
@@ -1689,7 +1690,7 @@ class AddPurchaseView extends StatelessWidget {
                                       Text(
                                         controller.selectedPaymentType.value
                                                 ?.name ??
-                                            'Select One',
+                                            LangKeys.selectOne.tr,
                                       ),
                                       const RSizedBox(width: 6),
                                       Icon(
@@ -1754,7 +1755,7 @@ class AddPurchaseView extends StatelessWidget {
                                         MainAxisAlignment.spaceBetween,
                                     children: [
                                       Text(
-                                        'Loan Amount',
+                                        LangKeys.loanAmount.tr,
                                         style: AcnooTextStyle.kSubtitleText
                                             .copyWith(
                                           fontWeight: FontWeight.w500,
@@ -2164,9 +2165,9 @@ class AddPurchaseView extends StatelessWidget {
                             children: [
                               // Bank Accounts Dropdown
                               DropdownButtonFormField2<int?>(
-                                hint: Text('Select Bank'),
+                                hint: Text(LangKeys.selectBank.tr),
                                 decoration: InputDecoration(
-                                  labelText: 'Bank Account',
+                                  labelText: LangKeys.bankAccount.tr,
                                 ),
                                 style: AcnooDropdownStyle.textStyle,
                                 iconStyleData: AcnooDropdownStyle.iconStyle,
@@ -2176,8 +2177,8 @@ class AddPurchaseView extends StatelessWidget {
                                 items: [
                                   //First Item
                                   AcnooDropdownStyle.firstItem<int?>(
-                                    title: 'Select Bank',
-                                    actionTitle: '+ Add New',
+                                    title: LangKeys.selectBank.tr,
+                                    actionTitle: '+ ${LangKeys.addNew.tr}',
                                     onTap: () async {
                                       controller.selectedBank = null;
                                       await Get.offNamed(
@@ -2207,7 +2208,7 @@ class AddPurchaseView extends StatelessWidget {
                                 },
                                 validator: (value) {
                                   if (value == null) {
-                                    return "Please select bank";
+                                    return LangKeys.pleaseSelectBank.tr;
                                   }
                                   return null;
                                 },
@@ -2219,12 +2220,12 @@ class AddPurchaseView extends StatelessWidget {
                                 controller: controller
                                     .mobileBankTransactionIDController,
                                 decoration: InputDecoration(
-                                  labelText: 'Transaction ID',
-                                  hintText: 'Enter Transaction ID',
+                                  labelText: LangKeys.transactionId.tr,
+                                  hintText: LangKeys.enterTransactionId.tr,
                                 ),
                                 validator: (value) {
                                   if (value == null || value.isEmpty) {
-                                    return "Please enter transaction id";
+                                    return LangKeys.pleaseEnterTransactionId.tr;
                                   }
                                   return null;
                                 },
@@ -2241,9 +2242,9 @@ class AddPurchaseView extends StatelessWidget {
                             children: [
                               // Bank Accounts Dropdown
                               DropdownButtonFormField2<int?>(
-                                hint: Text('Select Bank'),
+                                hint: Text(LangKeys.selectBank.tr),
                                 decoration: InputDecoration(
-                                  labelText: 'Bank Account',
+                                  labelText: LangKeys.bankAccount.tr,
                                 ),
                                 style: AcnooDropdownStyle.textStyle,
                                 iconStyleData: AcnooDropdownStyle.iconStyle,
@@ -2253,8 +2254,8 @@ class AddPurchaseView extends StatelessWidget {
                                 items: [
                                   //First Item
                                   AcnooDropdownStyle.firstItem<int?>(
-                                    title: 'Select Bank',
-                                    actionTitle: '+ Add New',
+                                    title: LangKeys.selectBank.tr,
+                                    actionTitle: '+ ${LangKeys.addNew.tr}',
                                     onTap: () async {
                                       controller.selectedBank = null;
                                       await Get.offNamed(
@@ -2284,7 +2285,7 @@ class AddPurchaseView extends StatelessWidget {
                                 },
                                 validator: (value) {
                                   if (value == null) {
-                                    return "Please select bank";
+                                    return LangKeys.pleaseSelectBank.tr;
                                   }
                                   return null;
                                 },
@@ -2296,12 +2297,12 @@ class AddPurchaseView extends StatelessWidget {
                                 controller:
                                     controller.bankTransactionIDController,
                                 decoration: InputDecoration(
-                                  labelText: 'Transaction ID',
-                                  hintText: 'Enter Transaction ID',
+                                  labelText: LangKeys.transactionId.tr,
+                                  hintText: LangKeys.enterTransactionId.tr,
                                 ),
                                 validator: (value) {
                                   if (value == null || value.isEmpty) {
-                                    return "Please enter transaction id";
+                                    return LangKeys.pleaseEnterTransactionId.tr;
                                   }
                                   return null;
                                 },
@@ -2329,8 +2330,8 @@ class AddPurchaseView extends StatelessWidget {
                                       child: TextFormField(
                                         maxLines: 2,
                                         decoration: InputDecoration(
-                                            labelText: 'Description',
-                                            hintText: 'Add note'),
+                                            labelText: LangKeys.description.tr,
+                                            hintText: LangKeys.addNote.tr),
                                       ),
                                     ),
                                   ),

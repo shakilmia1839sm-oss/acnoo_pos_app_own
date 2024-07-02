@@ -1,9 +1,9 @@
 import 'dart:io';
-
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 
+import '../../../../../../services/language/lang_keys.dart';
 import '../../../../../../core/helpers/extensions.dart';
 import '../../../../../data/business/business_settings/business_settings_repo.dart';
 import '../../../../../data/business/parties/parties_model.dart'
@@ -448,7 +448,7 @@ class AddPurchaseController extends GetxController {
         discountInPercentController.clear();
         showScaffoldToast(
           context: Get.context!,
-          message: "Enter valid discount amount",
+          message: LangKeys.enterValidDiscountAmount.tr,
         );
       } else {
         num _discountInPercent = (_cashDiscount / subtotal) * 100;
