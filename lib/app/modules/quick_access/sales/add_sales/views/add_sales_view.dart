@@ -1,7 +1,8 @@
-import 'package:dropdown_button2/dropdown_button2.dart';
-import 'package:expansion_widget/expansion_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+
+import 'package:dropdown_button2/dropdown_button2.dart';
+import 'package:expansion_widget/expansion_widget.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_slidable/flutter_slidable.dart';
 import 'package:gap/gap.dart';
@@ -1485,7 +1486,7 @@ class AddSalesView extends StatelessWidget {
                             ],
                           ),
                           DropdownButton2<int?>(
-                            underline: SizedBox(),
+                            underline: const SizedBox.shrink(),
                             customButton: Container(
                               margin: REdgeInsets.symmetric(vertical: 14),
                               padding: REdgeInsets.symmetric(
@@ -1532,7 +1533,8 @@ class AddSalesView extends StatelessWidget {
                                 .where((element) {
                                   if (controller.selectedSalesMode.value ==
                                       "Cash") {
-                                    return element.name != "Due";
+                                    return !(["Due", "Credit"]
+                                        .contains(element.name));
                                   }
                                   return true;
                                 })
