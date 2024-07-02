@@ -121,7 +121,7 @@ Map<String, String> _en_US = {
   LangKeys.purchaseOverflow: "Purchase Overflow",
   LangKeys.totalPurchase: "Total Purchase",
   LangKeys.paidPurchase: "Paid Purchase",
-  LangKeys.lossOrProfitOverview: "Loss / Profit Overview",
+  LangKeys.profitAndLossOverview: "Profit & Loss Overview",
   LangKeys.totalProfit: "Total Profit",
   LangKeys.totalLoss: "Total Loss",
   LangKeys.expenseAndIncome: "Expense & Income",
@@ -590,5 +590,15 @@ Map<String, String> _en_US = {
   LangKeys.paymentBy : "Payment By",
   LangKeys.saleReturn : "Sale Return",
   LangKeys.loading : "Loading...",
+
+  ///-----------------------sale--------------------
+  LangKeys.totalSale : "Total Sale",
+  LangKeys.totalReturn : "Total Return",
+  LangKeys.salesType : "Sales Type",
+  LangKeys.discountSaleCannotBeReturned : "Discounted sale can't be returned.",
+  LangKeys.cannotEditReturnSale : "Cannot edit returned sale",
+  LangKeys.allSales : "All Sales",
+  LangKeys.dueSales : "Due Sales",
+  LangKeys.returnSales : "Return Sales",
 };
 

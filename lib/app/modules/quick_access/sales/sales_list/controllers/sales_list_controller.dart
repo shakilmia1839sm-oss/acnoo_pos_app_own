@@ -1,3 +1,4 @@
+import 'package:electronics_pos/services/language/lang_keys.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
@@ -33,10 +34,10 @@ class SalesListController extends GetxController {
   String? selectedFilter;
   //Filter By Frequency
   Map<String, dynamic> filters = <String, dynamic>{
-    'All Sales': null,
-    'Due Sales': 'Due',
-    'Paid Sales': 'Paid',
-    'Return Sales': 'Return',
+    LangKeys.allSales.tr: null,
+    LangKeys.dueSales.tr: 'Due',
+    LangKeys.paidSales.tr: 'Paid',
+    LangKeys.returnSales.tr: 'Return',
     // 'Loan Sales': 'Loan',
   };
   //------------Sales List Filter Properties------------//

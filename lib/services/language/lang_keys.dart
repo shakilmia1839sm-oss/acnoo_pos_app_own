@@ -110,12 +110,12 @@ abstract class LangKeys {
   static const salesOverview = "Sales Overview";
   static const totalSales = "Total Sales";
   static const paidSales = "Paid Sales";
-  static const dueSale = "Due Sales";
+  static const dueSale = "Due Sale";
   static const purchaseOverflow = "Purchase Overflow";
   static const totalPurchase = "Total Purchase";
   static const paidPurchase = "Paid Purchase";
   static const duePurchase = "Due Purchase";
-  static const lossOrProfitOverview = "Loss / Profit Overview";
+  static const profitAndLossOverview = "Profit & Loss Overview";
   static const totalProfit = "Total Profit";
   static const totalLoss = "Total Loss";
   static const expenseAndIncome = "Expense & Income";
@@ -610,6 +610,15 @@ abstract class LangKeys {
   static const  saleReturn="Sale Return";
   static const  loading="Loading...";
 
+  ///-----------------------sale-------------------
+  static const  totalSale="Total Sale";
+  static const  totalReturn="Total Return";
+  static const  salesType="Sales Type";
+  static const  discountSaleCannotBeReturned="Discounted sale can't be returned.";
+  static const  cannotEditReturnSale="Cannot edit returned sale";
+  static const  allSales="All Sales";
+  static const  dueSales="Due Sales";
+  static const  returnSales="Return Sales";
 }
 
 
