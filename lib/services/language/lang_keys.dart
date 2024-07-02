@@ -599,6 +599,15 @@ abstract class LangKeys {
   static const  thankYouForSharingThisInvoice="Thank you for sharing the invoice!";
   static const  allPurchase="All Purchase";
   static const  returnPurchase="Return Purchase";
+
+  ///---------------return-------------------------
+  static const  editReturn="Edit Return";
+  static const  purchaseReturn="Purchase Return";
+  static const  returnQuantityCannotBeZero="Return quantity cannot be 0";
+  static const  invoiceTotal="Invoice Total";
+  static const  invoicePaid="Invoice Paid";
+  static const  paymentBy="Payment By";
+
 }
 
 

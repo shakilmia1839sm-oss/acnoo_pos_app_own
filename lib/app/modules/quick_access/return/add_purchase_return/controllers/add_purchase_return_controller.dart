@@ -1,9 +1,9 @@
 import 'dart:io';
-
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 
+import '../../../../../../services/language/lang_keys.dart';
 import '../../../../../../core/helpers/extensions.dart';
 import '../../../../../data/business/parties/parties_repo.dart';
 import '../../../../../data/products/capacity/capacities_model.dart' as pCpm;
@@ -478,7 +478,7 @@ class AddPurchaseReturnController extends GetxController {
     if (_result == null) {
       return showScaffoldToast(
         context: Get.context!,
-        message: 'Something went wrong!, please try again.',
+        message: LangKeys.someThingWentWrongPleaseTryAgain.tr,
       );
     }
 
@@ -532,7 +532,7 @@ class AddPurchaseReturnController extends GetxController {
     if (_result == null) {
       return showScaffoldToast(
         context: Get.context!,
-        message: 'Something went wrong!, please try again.',
+        message: LangKeys.someThingWentWrongPleaseTryAgain.tr,
       );
     }
 

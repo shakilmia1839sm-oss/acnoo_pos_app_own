@@ -580,5 +580,13 @@ Map<String, String> _en_US = {
   LangKeys.thankYouForSharingThisInvoice: "Thank you for sharing the invoice!",
   LangKeys.allPurchase: "All Purchase",
   LangKeys.returnPurchase: "Return Purchase",
+
+  ///----------------return---------------------
+  LangKeys.purchaseReturn : "Purchase Return",
+  LangKeys.editReturn : "Edit Return",
+  LangKeys.returnQuantityCannotBeZero : "Return quantity cannot be 0",
+  LangKeys.invoiceTotal : "Invoice Total",
+  LangKeys.invoicePaid : "Invoice Paid",
+  LangKeys.paymentBy : "Payment By",
 };
 
