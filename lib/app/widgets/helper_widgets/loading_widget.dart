@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 import 'package:loading_animation_widget/loading_animation_widget.dart';
-
 import '../constants.dart';
+import '../../../services/language/lang_keys.dart';
 
 class AcnooLoadingWidget extends StatelessWidget {
   const AcnooLoadingWidget({super.key});
@@ -20,7 +21,7 @@ class AcnooLoadingWidget extends StatelessWidget {
             size: 60,
           ),
           Text(
-            "Loading...",
+            LangKeys.loading.tr,
             style: AcnooTextStyle.kSubtitleText.copyWith(
               fontSize: 16,
               color: AcnooAppColors.kWhite,

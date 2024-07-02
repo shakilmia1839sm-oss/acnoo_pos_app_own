@@ -1,9 +1,10 @@
 import 'dart:async';
-
 import 'package:feather_icons/feather_icons.dart';
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 import 'package:material_design_icons_flutter/material_design_icons_flutter.dart';
 
+import '../../../services/language/lang_keys.dart';
 import '../constants.dart';
 
 class AcnooSearchInputField extends StatefulWidget {
@@ -58,7 +59,7 @@ class _AcnooSearchInputFieldState extends State<AcnooSearchInputField> {
       decoration:
           (widget.decoration ?? AcnooInputDecoration.kSearchTextField).copyWith(
         prefixIcon: Icon(FeatherIcons.search, size: 24),
-        hintText: 'Search here...',
+        hintText: LangKeys.searchHere.tr,
         suffixIcon: widget.showFilterSuffix
             ? InkWell(
                 onTap: widget.onFilterTap,

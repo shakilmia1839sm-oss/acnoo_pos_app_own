@@ -3,7 +3,6 @@ import 'package:get/get.dart';
 import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
 import 'package:intl/intl.dart';
 import 'package:invoice_generator/invoice_generator.dart';
-
 import '../../../../../../core/invoice_model_handler/invoice_model_handler.dart'
     as imh;
 import '../../../../../data/business/business_settings/business_settings_repo.dart';

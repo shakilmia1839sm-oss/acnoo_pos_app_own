@@ -1,3 +1,4 @@
+import 'package:electronics_pos/services/language/lang_keys.dart';
 import 'package:feather_icons/feather_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -24,7 +25,7 @@ class ReturnListView extends StatelessWidget {
       init: ReturnListController(),
       builder: (controller) => Scaffold(
         appBar: AppBar(
-          title: const Text('Return List'),
+          title:  Text(LangKeys.returnList.tr),
           actions: [
             Padding(
               padding: REdgeInsets.symmetric(vertical: 16, horizontal: 20),
@@ -51,7 +52,7 @@ class ReturnListView extends StatelessWidget {
                     Expanded(
                       child: OverviewContainer(
                         amount: controller.totalSalesReturn.value,
-                        title: 'Sale Return',
+                        title: LangKeys.saleReturn.tr,
                         bgColor: const Color(0xffD7FFEE),
                       ),
                     ),
@@ -61,7 +62,7 @@ class ReturnListView extends StatelessWidget {
                     Expanded(
                       child: OverviewContainer(
                         amount: controller.totalPurchaseReturn.value,
-                        title: 'Purchase Return',
+                        title: LangKeys.purchaseReturn.tr,
                         bgColor: const Color(0xffFFD9D9),
                       ),
                     ),
@@ -75,7 +76,7 @@ class ReturnListView extends StatelessWidget {
                 decoration: BoxDecoration(color: AcnooAppColors.kbg),
                 child: TabBar(
                   controller: controller.tabController,
-                  tabs: ["Sales Return", "Purchase Return"]
+                  tabs: [LangKeys.saleReturn.tr, LangKeys.purchaseReturn.tr]
                       .map((e) => Tab(text: e))
                       .toList(),
                   labelColor: AcnooAppColors.kPrimary,
@@ -124,23 +125,23 @@ class ReturnListView extends StatelessWidget {
                 itemBuilder: (context, item, index) {
                   return TransactionOverviewCard(
                     customerName: item.party?.name,
-                    currentStatus: "Return",
+                    currentStatus: LangKeys.returns.tr,
                     status: <String, Color>{
-                      "Paid": AcnooAppColors.k09,
-                      "Due": AcnooAppColors.k05,
-                      "Return": AcnooAppColors.k07,
+                      LangKeys.paid.tr: AcnooAppColors.k09,
+                      LangKeys.due.tr: AcnooAppColors.k05,
+                      LangKeys.returns.tr: AcnooAppColors.k07,
                     },
                     invoiceNumber: (item.prefix != null && item.invoice != null)
                         ? "${item.prefix}${item.invoice}"
                         : 'N/A',
                     invoiceDate: item.returnDate!,
                     calcValues: <String, num>{
-                      "Total": item.grandTotal ?? 0,
-                      "Paid": item.paidAmount ?? 0,
-                      "Return": item.paidAmount ?? 0,
+                      LangKeys.total.tr: item.grandTotal ?? 0,
+                      LangKeys.paid.tr: item.paidAmount ?? 0,
+                      LangKeys.returns.tr: item.paidAmount ?? 0,
                     },
                     calcValuesStyle: <String, TextStyle?>{
-                      "Return":
+                      LangKeys.returns.tr:
                           Theme.of(context).textTheme.bodyMedium?.copyWith(
                                 color: Colors.red,
                                 fontWeight: FontWeight.w500,
@@ -206,23 +207,23 @@ class ReturnListView extends StatelessWidget {
                 itemBuilder: (context, item, index) {
                   return TransactionOverviewCard(
                     customerName: item.party?.name,
-                    currentStatus: "Return",
+                    currentStatus: LangKeys.returns.tr,
                     status: <String, Color>{
-                      "Paid": AcnooAppColors.k09,
-                      "Due": AcnooAppColors.k05,
-                      "Return": AcnooAppColors.k07,
+                      LangKeys.paid.tr: AcnooAppColors.k09,
+                      LangKeys.due.tr: AcnooAppColors.k05,
+                      LangKeys.returns.tr: AcnooAppColors.k07,
                     },
                     invoiceNumber: (item.prefix != null && item.invoice != null)
                         ? "${item.prefix}${item.invoice}"
                         : 'N/A',
                     invoiceDate: item.returnDate!,
                     calcValues: <String, num>{
-                      "Total": item.grandTotal ?? 0,
-                      "Paid": item.paidAmount ?? 0,
-                      "Return": item.paidAmount ?? 0,
+                      LangKeys.total.tr: item.grandTotal ?? 0,
+                      LangKeys.paid.tr: item.paidAmount ?? 0,
+                      LangKeys.returns.tr: item.paidAmount ?? 0,
                     },
                     calcValuesStyle: <String, TextStyle?>{
-                      "Return":
+                      LangKeys.returns.tr:
                           Theme.of(context).textTheme.bodyMedium?.copyWith(
                                 color: Colors.red,
                                 fontWeight: FontWeight.w500,
@@ -242,7 +243,7 @@ class ReturnListView extends StatelessWidget {
                           if (_path != null) {
                             final result = await Share.shareXFiles(
                               [XFile(_path)],
-                              text: 'Invoice',
+                              text: LangKeys.invoice.tr,
                             );
 
                             if (result.status == ShareResultStatus.success) {
@@ -251,7 +252,7 @@ class ReturnListView extends StatelessWidget {
                           } else {
                             return showScaffoldToast(
                               context: context,
-                              message: 'Something went wrong, please try again',
+                              message: LangKeys.someThingWentWrongPleaseTryAgain.tr,
                             );
                           }
                         },

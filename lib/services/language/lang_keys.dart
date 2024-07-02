@@ -608,6 +608,7 @@ abstract class LangKeys {
   static const  invoicePaid="Invoice Paid";
   static const  paymentBy="Payment By";
   static const  saleReturn="Sale Return";
+  static const  loading="Loading...";
 
 }
 
