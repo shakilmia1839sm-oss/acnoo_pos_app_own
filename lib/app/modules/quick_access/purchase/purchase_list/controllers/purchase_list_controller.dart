@@ -1,3 +1,4 @@
+import 'package:electronics_pos/services/language/lang_keys.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
@@ -35,10 +36,10 @@ class PurchaseListController extends GetxController
   String? selectedPurchaseType;
 
   Map<String, dynamic> filters = <String, dynamic>{
-    'All Purchase': null,
-    'Paid Purchase': 'Paid',
-    'Due Purchase': 'Due',
-    'Return Purchase': 'Return',
+    LangKeys.allPurchase.tr: null,
+    LangKeys.paidPurchase.tr: 'Paid',
+    LangKeys.duePurchase.tr: 'Due',
+    LangKeys.returnPurchase.tr: 'Return',
   };
   //------------Purchase List Filter Properties------------//
 
@@ -182,10 +183,10 @@ class PurchaseListController extends GetxController
     if (_data == null) {
       return showScaffoldToast(
         context: Get.context!,
-        message: "Unable to generate report! please try again.",
+        message: LangKeys.unableToGenerateReportPleaseTryAgain.tr,
       );
     }
-    await Share.shareXFiles([XFile(_data)], text: 'Purchase Report');
+    await Share.shareXFiles([XFile(_data)], text: LangKeys.purchaseReport.tr);
   }
 
   Future<void> getPdfPurchaseReport() async {
@@ -201,9 +202,9 @@ class PurchaseListController extends GetxController
     if (_data == null) {
       return showScaffoldToast(
         context: Get.context!,
-        message: "Unable to generate report! please try again.",
+        message: LangKeys.unableToGenerateReportPleaseTryAgain.tr,
       );
     }
-    await Share.shareXFiles([XFile(_data)], text: 'Purchase Report');
+    await Share.shareXFiles([XFile(_data)], text: LangKeys.purchaseReport.tr);
   }
 }

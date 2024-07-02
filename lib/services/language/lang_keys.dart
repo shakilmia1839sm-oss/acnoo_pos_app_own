@@ -593,6 +593,12 @@ abstract class LangKeys {
   static const  selectDueDate="Select Due Date";
   static const  loanAmount="Loan Amount";
   static const  enterValidDiscountAmount="Enter valid discount amount";
+  static const  purchaseType="Purchase Type";
+  static const  discountedPurchaseCannotReturn="Discounted purchase can't be returned.";
+  static const  cannotEditReturnedPurchased="Cannot edit returned purchase";
+  static const  thankYouForSharingThisInvoice="Thank you for sharing the invoice!";
+  static const  allPurchase="All Purchase";
+  static const  returnPurchase="Return Purchase";
 }
 
 

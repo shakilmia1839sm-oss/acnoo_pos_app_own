@@ -574,5 +574,11 @@ Map<String, String> _en_US = {
   LangKeys.selectDueDate: "Select Due Date",
   LangKeys.loanAmount: "Loan Amount",
   LangKeys.enterValidDiscountAmount: "Enter valid discount amount",
+  LangKeys.purchaseType: "Purchase Type",
+  LangKeys.discountedPurchaseCannotReturn: "Discounted purchase can't be returned.",
+  LangKeys.cannotEditReturnedPurchased: "Cannot edit returned purchase",
+  LangKeys.thankYouForSharingThisInvoice: "Thank you for sharing the invoice!",
+  LangKeys.allPurchase: "All Purchase",
+  LangKeys.returnPurchase: "Return Purchase",
 };
 

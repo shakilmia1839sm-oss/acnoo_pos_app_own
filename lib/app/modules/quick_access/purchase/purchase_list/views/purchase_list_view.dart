@@ -5,6 +5,7 @@ import 'package:get/get.dart';
 import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
 import 'package:share_plus/share_plus.dart';
 
+import '../../../../../../services/language/lang_keys.dart';
 import '../../../../../data/products/purchase/purchase_list_model.dart';
 import '../../../../../widgets/common_widgets.dart';
 import '../../../../../widgets/constants.dart';
@@ -25,7 +26,7 @@ class PurchaseListView extends StatelessWidget {
         onTap: () => FocusManager.instance.primaryFocus?.unfocus(),
         child: Scaffold(
           appBar: AppBar(
-            title: Text('Purchase List'),
+            title: Text(LangKeys.purchaseList.tr),
             actions: [
               Padding(
                 padding: REdgeInsets.symmetric(horizontal: 20, vertical: 16),
@@ -64,7 +65,7 @@ class PurchaseListView extends StatelessWidget {
                 await Get.toNamed('/add-purchase', arguments: {
               "isEditMode": false,
             })?.then((value) => controller.pagingController.refresh()),
-            label: Text('+ Add Purchas'),
+            label: Text('+ ${LangKeys.addPurchase.tr}'),
           ),
 
           body: AcnooScaffoldContainer(
@@ -76,7 +77,7 @@ class PurchaseListView extends StatelessWidget {
                         Expanded(
                           child: OverviewContainer(
                             amount: controller.totalPurchase.value,
-                            title: 'Total Purchase',
+                            title: LangKeys.totalPurchase.tr,
                             bgColor: Color(0xffD7FFEE),
                           ),
                         ),
@@ -84,7 +85,7 @@ class PurchaseListView extends StatelessWidget {
                         Expanded(
                           child: OverviewContainer(
                             amount: controller.totalDue.value,
-                            title: 'Due Purchase',
+                            title: LangKeys.duePurchase.tr,
                             bgColor: Color(0xffFFD9D9),
                           ),
                         ),
@@ -106,7 +107,7 @@ class PurchaseListView extends StatelessWidget {
                       filters: [
                         // Party Type Filter
                         AcnooCustomFilters(
-                          title: 'Purchase Type',
+                          title: LangKeys.purchaseType.tr,
                           filterItems: controller.filters.entries
                               .map((e) => DropdownMenuItem(
                                     child: Text(e.key),
@@ -150,28 +151,29 @@ class PurchaseListView extends StatelessWidget {
                     showMultiStatus: true,
                     multiStatus: [
                       // Check if Paid or Due
-                      ((item.payableDueAmount ?? 0) <= 0) ? "Paid" : "Due",
+                      ((item.payableDueAmount ?? 0) <= 0) ? LangKeys.paid.tr : LangKeys.due.tr,
+                      // ((item.payableDueAmount ?? 0) <= 0) ? "Paid" : "Due",
 
                       // Check if has return
                       if (_hasReturn) item.returnStatus!.displayTag!,
                     ],
                     status: <String, Color>{
-                      "Paid": AcnooAppColors.k09,
-                      "Due": AcnooAppColors.k05,
-                      "Return": AcnooAppColors.k07,
-                      "Full Return": AcnooAppColors.k07,
+                      LangKeys.paid.tr: AcnooAppColors.k09,
+                      LangKeys.due.tr: AcnooAppColors.k05,
+                      LangKeys.returns.tr: AcnooAppColors.k07,
+                      LangKeys.fullReturn.tr: AcnooAppColors.k07,
                     },
                     invoiceNumber: (item.prefix != null && item.invoice != null)
                         ? "${item.prefix}${item.invoice}"
                         : 'N/A',
                     invoiceDate: item.purchaseDate!,
                     calcValues: <String, num>{
-                      "Total": item.grandTotal ?? 0,
-                      "Paid": item.paidAllAmount ?? 0,
-                      "Due": item.payableDueAmount ?? 0,
+                      LangKeys.total.tr: item.grandTotal ?? 0,
+                      LangKeys.paid.tr: item.paidAllAmount ?? 0,
+                      LangKeys.due.tr: item.payableDueAmount ?? 0,
                     },
                     calcValuesStyle: <String, TextStyle?>{
-                      "Due": Theme.of(context).textTheme.bodyMedium?.copyWith(
+                      LangKeys.due.tr: Theme.of(context).textTheme.bodyMedium?.copyWith(
                             color: AcnooAppColors.k05,
                             fontWeight: FontWeight.w500,
                           )
@@ -189,15 +191,15 @@ class PurchaseListView extends StatelessWidget {
                           if (_path != null) {
                             final result = await Share.shareXFiles(
                                 [XFile(_path)],
-                                text: 'Invoice');
+                                text: LangKeys.invoice.tr);
 
                             if (result.status == ShareResultStatus.success) {
-                              print('Thank you for sharing the invoice!');
+                              print(LangKeys.thankYouForSharingThisInvoice.tr);
                             }
                           } else {
                             return showScaffoldToast(
                               context: context,
-                              message: 'Something went wrong, please try again',
+                              message: LangKeys.someThingWentWrongPleaseTryAgain.tr,
                             );
                           }
                         },
@@ -231,7 +233,7 @@ class PurchaseListView extends StatelessWidget {
                               return showScaffoldToast(
                                 context: context,
                                 message:
-                                    "Discounted purchase can't be returned.",
+                                    LangKeys.discountedPurchaseCannotReturn.tr,
                               );
                             }
                           }
@@ -250,7 +252,7 @@ class PurchaseListView extends StatelessWidget {
                             } else {
                               return showScaffoldToast(
                                 context: context,
-                                message: 'Cannot edit returned purchase',
+                                message: LangKeys.cannotEditReturnedPurchased.tr,
                               );
                             }
                           }
