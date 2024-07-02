@@ -2,8 +2,9 @@ import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:get/get_utils/src/extensions/widget_extensions.dart';
+import 'package:get/get.dart';
 
+import '../../../../../../services/language/lang_keys.dart';
 import '../../../../../../core/helpers/extensions.dart';
 import '../../../../../widgets/common_widgets.dart';
 import '../../../../../widgets/constants.dart';
@@ -164,7 +165,7 @@ class _AddedItemWidgetState extends State<AddedItemWidget> {
                                     if (widget.showFreeQty)
                                       TextSpan(
                                         text:
-                                            'Free : ${widget.freeQty.addCommaSeparator}',
+                                            '${LangKeys.free.tr} : ${widget.freeQty.addCommaSeparator}',
                                       )
                                   ],
                                 ),
@@ -188,7 +189,7 @@ class _AddedItemWidgetState extends State<AddedItemWidget> {
                           crossAxisAlignment: CrossAxisAlignment.end,
                           children: [
                             Text(
-                              'Total',
+                              LangKeys.total.tr,
                               style: Theme.of(context)
                                   .textTheme
                                   .bodyMedium
@@ -219,7 +220,7 @@ class _AddedItemWidgetState extends State<AddedItemWidget> {
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                       Text(
-                        'Return QTY',
+                        LangKeys.returnQuantity.tr,
                         style: AcnooTextStyle.kSubtitleText.copyWith(
                           fontSize: 14.sp,
                           color: AcnooAppColors.k03,
@@ -231,7 +232,7 @@ class _AddedItemWidgetState extends State<AddedItemWidget> {
                             visible: widget.hasSerialNo,
                             child: Text.rich(
                               TextSpan(
-                                text: 'Select Serial No.',
+                                text: LangKeys.selectSerialNumber.tr,
                                 recognizer: TapGestureRecognizer()
                                   ..onTap = () async {
                                     final _result =
@@ -349,7 +350,7 @@ class _AddedItemWidgetState extends State<AddedItemWidget> {
                                 _returnQTYCtrl.clear();
                                 return showScaffoldToast(
                                   context: context,
-                                  message: 'Invalid return quantity',
+                                  message: LangKeys.invalidReturnQuantity.tr,
                                 );
                               } else {
                                 widget.onReturnChange != null
@@ -382,7 +383,7 @@ class _AddedItemWidgetState extends State<AddedItemWidget> {
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
                           Text(
-                            'Discount (${widget.discountInPercent.addCommaSeparator}%)',
+                            '${LangKeys.discount.tr} (${widget.discountInPercent.addCommaSeparator}%)',
                             style: AcnooTextStyle.kSubtitleText.copyWith(
                               fontSize: 14.sp,
                               color: AcnooAppColors.k05,
@@ -408,7 +409,7 @@ class _AddedItemWidgetState extends State<AddedItemWidget> {
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                       Text(
-                        'Tax: ${widget.taxInPercent}%',
+                        '${LangKeys.tax.tr}: ${widget.taxInPercent}%',
                         style: AcnooTextStyle.kSubtitleText.copyWith(
                           fontSize: 14.sp,
                           color: AcnooAppColors.k03,
@@ -430,7 +431,7 @@ class _AddedItemWidgetState extends State<AddedItemWidget> {
                   visible: widget.warehouseName != null,
                   child: Text.rich(
                     TextSpan(
-                      text: 'Warehouse : ',
+                      text: '${LangKeys.wareHouse.tr} : ',
                       children: [TextSpan(text: widget.warehouseName ?? 'N/A')],
                     ),
                     textAlign: TextAlign.start,

@@ -564,6 +564,35 @@ abstract class LangKeys {
   static const  enterCity ="Enter City";
   static const  enterZipCode ="Enter Zip Code";
   static const  stockQty ="Stock Quantity";
+  static const  salesBy ="Sales By";
+  static const  checkProductWarranty ="Check Product Warranty";
+
+  ///-------------------------purchase-----------------------------------
+  static const  editPurchase ="Edit Purchase";
+  static const  addPurchase ="Add Purchase";
+  static const  pleaseSelectAPaymentType ="Please select a payment type";
+  static const  changePaymentTypeIfPaidAmountIsGreaterThanZero ="Change payment type if paid amount is greater than 0.";
+  static const  invoiceNo ="Invoice No*";
+  static const  enterInvoice ="Enter Invoice";
+  static const  pleaseEnterInvoiceNumber ="Please enter invoice number";
+  static const  enterDate ="Enter Date";
+  static const  itemAdded ="Item Added";
+  static const  noItemAddedYet ="No item added yet!";
+  static const  returnQuantity ="Return QTY";
+  static const  selectSerialNumber ="Select Serial No.";
+  static const  invalidReturnQuantity ="Invalid return quantity";
+  static const  tax ="Tax";
+  static const  partiesNotFound ="Party Not Found!";
+  static const  pleaseSelectAValidParty="Please select a valid party";
+  static const  itemCannotBeEmpty="Item cannot be empty";
+  static const  totalDiscount="Total Discount";
+  static const  taxAndDiscount="Tax & Discount";
+  static const  changeAmount="Change Amount";
+  static const  dueAmount="Due Amount";
+  static const  dueDate="Due Date";
+  static const  selectDueDate="Select Due Date";
+  static const  loanAmount="Loan Amount";
+  static const  enterValidDiscountAmount="Enter valid discount amount";
 }
 
 
