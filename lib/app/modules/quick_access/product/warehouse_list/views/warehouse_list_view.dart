@@ -8,8 +8,7 @@ import 'package:share_plus/share_plus.dart';
 
 import '../../../../../../services/language/lang_keys.dart';
 import '../../../../../../core/helpers/extensions.dart';
-import '../../../../../data/products/warehouse/stock_transfer_list_model.dart'
-    as stlm;
+import '../../../../../data/products/warehouse/stock_transfer_list_model.dart' as stlm;
 import '../../../../../data/products/warehouse/warehouse_model.dart' as wm;
 import '../../../../../widgets/common_widgets.dart';
 import '../../../../../widgets/constants.dart';

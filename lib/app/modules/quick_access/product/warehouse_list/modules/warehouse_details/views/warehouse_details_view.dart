@@ -4,7 +4,6 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
 import 'package:intl/intl.dart';
-
 import '../../../../../../../../core/helpers/extensions.dart';
 import '../../../../../../../data/products/warehouse/warehouse_product_model.dart'
     as wpm;
@@ -61,10 +60,10 @@ class WarehouseDetailsView extends StatelessWidget {
                           _ => 0,
                         },
                         title: switch (controller.tabController.index) {
-                          0 => 'Stock Value',
-                          1 => 'Total Sales',
-                          2 => 'Total Purchase',
-                          _ => 'Stock Value',
+                          0 => LangKeys.stockValue.tr,
+                          1 => LangKeys.totalSales.tr,
+                          2 => LangKeys.totalPurchase.tr,
+                          _ => LangKeys.stockValue.tr,
                         },
                         bgColor: const Color(0xffD7FFEE),
                       ).marginSymmetric(horizontal: 20.w, vertical: 16.h),
@@ -310,15 +309,15 @@ class WarehouseDetailsView extends StatelessWidget {
         );
     final _rData = {
       "": partyName,
-      "Date": DateFormat('dd MMM yyyy').format(invoiceDate),
-      "Sales By": salesBy,
+      LangKeys.date.tr: DateFormat('dd MMM yyyy').format(invoiceDate),
+      LangKeys.salesBy.tr: salesBy,
     };
     final _lData = {
       "": "#${invoiceNumber ?? "N/A"}",
-      "Amount":
+      LangKeys.amount.tr:
           "${AcnooUtils.businessCurrency}${totalAmount.addCommaSeparator}",
-      "Paid": "${AcnooUtils.businessCurrency}${paidAmount.addCommaSeparator}",
-      "Due": "${AcnooUtils.businessCurrency}${dueAmount.addCommaSeparator}",
+      LangKeys.paid.tr: "${AcnooUtils.businessCurrency}${paidAmount.addCommaSeparator}",
+      LangKeys.due.tr: "${AcnooUtils.businessCurrency}${dueAmount.addCommaSeparator}",
     };
     return Container(
       decoration: BoxDecoration(
