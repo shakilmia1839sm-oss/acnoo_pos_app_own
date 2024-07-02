@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
@@ -24,7 +25,7 @@ class LossProfitReportView extends StatelessWidget {
 
           return Scaffold(
             appBar: AppBar(
-              title: Text('Loss/Profit Report'),
+              title: Text('Profit & Loss Report'),
               actions: [
                 Padding(
                   padding: REdgeInsets.symmetric(horizontal: 20, vertical: 16),

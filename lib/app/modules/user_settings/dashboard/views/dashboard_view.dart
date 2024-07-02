@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:syncfusion_flutter_charts/charts.dart';
@@ -52,8 +53,8 @@ class DashboardView extends StatelessWidget {
                             alignment: Alignment.topRight,
                             children: [
                               SfCartesianChart(
-                                legend:
-                                    const Legend(isVisible: false, opacity: 0.7),
+                                legend: const Legend(
+                                    isVisible: false, opacity: 0.7),
                                 title: ChartTitle(
                                     text: 'Sales Overview',
                                     alignment: ChartAlignment.near),
@@ -65,7 +66,8 @@ class DashboardView extends StatelessWidget {
                                     labelFormat: '{value}',
                                     axisLine: AxisLine(width: 0),
                                     majorTickLines: MajorTickLines(size: 0)),
-                                series: <CartesianSeries<SplineAreaData, String>>[
+                                series: <CartesianSeries<SplineAreaData,
+                                    String>>[
                                   SplineAreaSeries<SplineAreaData, String>(
                                     dataSource: controller.splineAreaData,
                                     color:
@@ -141,8 +143,8 @@ class DashboardView extends StatelessWidget {
                             alignment: Alignment.topRight,
                             children: [
                               SfCartesianChart(
-                                legend:
-                                    const Legend(isVisible: false, opacity: 0.7),
+                                legend: const Legend(
+                                    isVisible: false, opacity: 0.7),
                                 title: ChartTitle(
                                     text: 'Purchase Overview',
                                     alignment: ChartAlignment.near),
@@ -154,9 +156,11 @@ class DashboardView extends StatelessWidget {
                                     labelFormat: '{value}',
                                     axisLine: AxisLine(width: 0),
                                     majorTickLines: MajorTickLines(size: 0)),
-                                series: <CartesianSeries<SplineAreaData, String>>[
+                                series: <CartesianSeries<SplineAreaData,
+                                    String>>[
                                   SplineAreaSeries<SplineAreaData, String>(
-                                    dataSource: controller.splineAreaPurchaseData,
+                                    dataSource:
+                                        controller.splineAreaPurchaseData,
                                     color:
                                         const Color.fromRGBO(75, 135, 185, 0.6),
                                     borderColor:
@@ -236,8 +240,8 @@ class DashboardView extends StatelessWidget {
                     children: [
                       Text(
                         'Total Items & Category',
-                        style: AcnooTextStyle.kSubtitleText
-                            .copyWith(fontSize: 18, fontWeight: FontWeight.w500),
+                        style: AcnooTextStyle.kSubtitleText.copyWith(
+                            fontSize: 18, fontWeight: FontWeight.w500),
                       ),
                       SizedBox(height: 16),
                       Row(
@@ -245,9 +249,9 @@ class DashboardView extends StatelessWidget {
                           Expanded(
                             child: OverviewContainer(
                               bgColor: Color(0xffD6F1E0),
-                              amount:
-                                  controller.overviewModel.value.dataa?.product ??
-                                      0,
+                              amount: controller
+                                      .overviewModel.value.dataa?.product ??
+                                  0,
                               title: 'Total Items',
                               showDollaSign: false,
                             ),
@@ -304,8 +308,8 @@ class DashboardView extends StatelessWidget {
                               // amount: int.parse(controller.itemOverviewModel.data
                               //         ?.productInfo?.firstOrNull?.totalQuantity ??
                               //     "0"),
-                              amount: controller
-                                      .overviewModel.value.dataa?.lowstockitem ??
+                              amount: controller.overviewModel.value.dataa
+                                      ?.lowstockitem ??
                                   0,
                               showDollaSign: false,
                               title: 'Low stock',
@@ -379,8 +383,8 @@ class DashboardView extends StatelessWidget {
                       // SizedBox(height: 16),
                       OverviewContainer(
                         bgColor: Color(0xffD6F1E0),
-                        amount: controller.overviewModel.value.dataa?.purchaseinfo
-                                ?.firstOrNull?.totalAmount ??
+                        amount: controller.overviewModel.value.dataa
+                                ?.purchaseinfo?.firstOrNull?.totalAmount ??
                             0,
                         title: 'Total Purchase',
                       ),
@@ -419,7 +423,7 @@ class DashboardView extends StatelessWidget {
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
                           Text(
-                            'Loss / Profit Overview',
+                            'Profit & Loss Overview',
                             style: AcnooTextStyle.kSubtitleText.copyWith(
                                 fontSize: 18, fontWeight: FontWeight.w500),
                           ),
@@ -429,7 +433,8 @@ class DashboardView extends StatelessWidget {
                       OverviewContainer(
                         bgColor: Color(0xffC5FDBF),
                         amount:
-                            controller.overviewModel.value.dataa?.grossTotal ?? 0,
+                            controller.overviewModel.value.dataa?.grossTotal ??
+                                0,
                         title: 'Gross Profit',
                       ),
                       SizedBox(height: 10),
@@ -480,8 +485,13 @@ class DashboardView extends StatelessWidget {
                           Expanded(
                             child: OverviewContainer(
                               bgColor: Color(0xffFFE7CB),
-                              amount: controller.overviewModel.value.dataa
-                                      ?.incomeexpense?.firstOrNull?.expenseinfo ??
+                              amount: controller
+                                      .overviewModel
+                                      .value
+                                      .dataa
+                                      ?.incomeexpense
+                                      ?.firstOrNull
+                                      ?.expenseinfo ??
                                   0,
                               title: 'Total Expense',
                             ),
@@ -490,8 +500,13 @@ class DashboardView extends StatelessWidget {
                           Expanded(
                             child: OverviewContainer(
                               bgColor: Color(0xffD6F1E0),
-                              amount: controller.overviewModel.value.dataa
-                                      ?.incomeexpense?.firstOrNull?.incomeinfo ??
+                              amount: controller
+                                      .overviewModel
+                                      .value
+                                      .dataa
+                                      ?.incomeexpense
+                                      ?.firstOrNull
+                                      ?.incomeinfo ??
                                   0,
                               title: 'Total Income',
                             ),
