@@ -195,6 +195,7 @@ class _DueInvoice extends StatelessWidget {
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: [
+        const RSizedBox(height: 10),
         // Description & Received Amount
         DecoratedBox(
           decoration: BoxDecoration(
@@ -224,12 +225,14 @@ class _DueInvoice extends StatelessWidget {
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
             Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: List.generate(
-                (descriptions?.length ?? 0),
+                descriptions?.length ?? 0,
                 (index) => Text(descriptions?[index] ?? ''),
               ),
             ),
             Column(
+              crossAxisAlignment: CrossAxisAlignment.end,
               children: List.generate(
                 (amounts?.length ?? 0),
                 (index) => Text(
@@ -240,7 +243,7 @@ class _DueInvoice extends StatelessWidget {
           ],
         ).marginSymmetric(horizontal: 6),
 
-        const Gap(14),
+        const RSizedBox(height: 14),
 
         // Divider
         // Divider(
@@ -310,6 +313,6 @@ class _DueInvoice extends StatelessWidget {
           ),
         )
       ],
-    ).marginSymmetric(horizontal: 6);
+    );
   }
 }

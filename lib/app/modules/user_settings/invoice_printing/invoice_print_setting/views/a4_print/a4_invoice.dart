@@ -90,7 +90,9 @@ class AcnooA4PrintPreview extends StatelessWidget {
               switch (controller.invoiceType) {
                 AcnooInvoiceType.DUE => _DueInvoice(
                     controller: controller,
-                    descriptions: [controller.dueInvoice?.note ?? ''],
+                    descriptions: imh.getCollectedFrom(
+                      controller.multiDueInvoice,
+                    ),
                     note: controller.dueInvoice?.note,
                     amounts: [controller.dueInvoice?.amount ?? 0],
                   ),

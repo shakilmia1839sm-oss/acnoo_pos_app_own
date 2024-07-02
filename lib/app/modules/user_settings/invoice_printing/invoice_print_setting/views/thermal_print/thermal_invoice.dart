@@ -78,9 +78,14 @@ class AcnooThermalPrintPreview extends StatelessWidget {
               switch (controller.invoiceType) {
                 AcnooInvoiceType.DUE => _DueInvoice(
                     controller: controller,
-                    descriptions: [controller.dueInvoice?.note ?? ''],
+                    descriptions: imh.getCollectedFrom(
+                      controller.multiDueInvoice,
+                    ),
                     note: controller.dueInvoice?.note,
-                    amounts: [controller.dueInvoice?.amount ?? 0],
+                    amounts: controller.multiDueInvoice
+                            ?.map((e) => e?.amount ?? 0)
+                            .toList() ??
+                        [],
                   ),
                 AcnooInvoiceType.SALE ||
                 AcnooInvoiceType.PURCHASE ||
@@ -725,13 +730,20 @@ class __THCopyrightMessage extends StatelessWidget {
             ).marginOnly(bottom: _size.width * 0.044),
 
             // Note
-            controller.drawerSettings["print_footer_settings"]!["show_message_title"]! ? Text(
-              controller.drawerSettings["print_footer_settings"]!["message_title"]! + " : " + controller.drawerSettings["print_footer_settings"]!["message_body"]!,
-              style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                    fontSize: 14,
-                    color: AcnooAppColors.kParagraphColor,
-                  ),
-            ).marginOnly(bottom: _size.width * 0.040) : Container(),
+            controller.drawerSettings["print_footer_settings"]![
+                    "show_message_title"]!
+                ? Text(
+                    controller.drawerSettings["print_footer_settings"]![
+                            "message_title"]! +
+                        " : " +
+                        controller.drawerSettings["print_footer_settings"]![
+                            "message_body"]!,
+                    style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                          fontSize: 14,
+                          color: AcnooAppColors.kParagraphColor,
+                        ),
+                  ).marginOnly(bottom: _size.width * 0.040)
+                : Container(),
 
             // Credit & QR
             Align(

@@ -378,28 +378,6 @@ DueCollectionReceiptPDFModel? convertToReceiptModel(
     'Due receipt data cannot be null or empty',
   );
 
-  List<String> _getCollectedFrom() {
-    if (dueInvoice == null || dueInvoice.isEmpty) return ['N/A'];
-    List<String> _invoices = [];
-    dueInvoice.forEach((element) {
-      if (element?.sale == null &&
-          element?.purchase == null &&
-          element?.invoiceID == null) {
-        _invoices.add("Party Due Balance");
-      } else if (element?.sale?.prefix != null &&
-          element?.sale?.invoice != null) {
-        _invoices.add("#${element?.sale?.prefix}${element?.sale?.invoice}");
-      } else if (element?.purchase?.prefix != null &&
-          element?.purchase?.invoice != null) {
-        _invoices.add(
-          "#${element?.purchase?.prefix}${element?.purchase?.invoice}",
-        );
-      }
-    });
-
-    return _invoices;
-  }
-
   String _getReceiptInvoice() {
     if (dueInvoice == null) return "N/A";
 
@@ -435,7 +413,30 @@ DueCollectionReceiptPDFModel? convertToReceiptModel(
       receivedBy: dueInvoice?.firstOrNull?.user?.name,
     ),
     collectionAmount: dueInvoice?.map((e) => e?.amount ?? 0).toList() ?? [],
-    description: _getCollectedFrom(),
+    description: getCollectedFrom(dueInvoice),
     // note: dueInvoice?.note,
   );
+}
+
+List<String> getCollectedFrom(List<DueInvoice?>? dueInvoice) {
+  if (dueInvoice == null || dueInvoice.isEmpty) return ['N/A'];
+  List<String> _invoices = [];
+  dueInvoice.forEach((element) {
+    if (element?.sale == null &&
+        element?.purchase == null &&
+        element?.invoiceID == null) {
+      _invoices.add("Party Due Balance");
+    } else if (element?.sale?.prefix != null &&
+        element?.sale?.invoice != null) {
+      _invoices.add(
+          "Collected From #${element?.sale?.prefix}${element?.sale?.invoice}");
+    } else if (element?.purchase?.prefix != null &&
+        element?.purchase?.invoice != null) {
+      _invoices.add(
+        "Collected From #${element?.purchase?.prefix}${element?.purchase?.invoice}",
+      );
+    }
+  });
+
+  return _invoices;
 }

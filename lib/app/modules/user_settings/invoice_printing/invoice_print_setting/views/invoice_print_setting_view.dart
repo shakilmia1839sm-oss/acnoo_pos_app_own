@@ -1,16 +1,19 @@
-import 'package:dropdown_button2/dropdown_button2.dart';
 import 'package:flutter/material.dart';
+
+import 'package:dropdown_button2/dropdown_button2.dart';
 import 'package:flutter_pdfview/flutter_pdfview.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:gap/gap.dart';
 import 'package:get/get.dart';
 import 'package:iconly/iconly.dart';
 import 'package:intl/intl.dart';
 import 'package:material_design_icons_flutter/material_design_icons_flutter.dart';
 import 'package:pretty_qr_code/pretty_qr_code.dart';
-import 'package:printing/printing.dart';
 import 'package:share_plus/share_plus.dart';
 
 import '../../../../../../core/helpers/extensions.dart';
+import '../../../../../../core/invoice_model_handler/invoice_model_handler.dart'
+    as imh;
 import '../../../../../../services/printing_templates/thermal_printing_samples.dart';
 import '../../../../../data/user_info/user_info_model.dart';
 import '../../../../../widgets/common_widgets.dart';
@@ -19,6 +22,7 @@ import '../../../../../widgets/generate_pdf.dart';
 import '../../../../home/modules/user_settings/controllers/user_settings_controller.dart';
 import '../controllers/invoice_print_setting_controller.dart';
 import '../widget/invoice_print_drawer_settings.dart';
+
 import 'thermal_print/custom_invoice_table.dart';
 
 part 'a4_print/a4_invoice.dart';
