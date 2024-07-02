@@ -6,6 +6,7 @@ import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 import 'package:unicons/unicons.dart';
 
+import '../../../../../services/language/lang_keys.dart';
 import '../controllers/product_warranty_controller.dart';
 
 class ProductWarrantyView extends GetView<ProductWarrantyController> {
@@ -13,7 +14,7 @@ class ProductWarrantyView extends GetView<ProductWarrantyController> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: Text('Check Product Warranty')),
+      appBar: AppBar(title: Text(LangKeys.checkProductWarranty.tr)),
       body: AcnooScaffoldContainer(
         topBar: Padding(
           padding: REdgeInsets.all(20),
