@@ -1,9 +1,9 @@
 import 'dart:io';
-
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 
+import '../../../../../../services/language/lang_keys.dart';
 import '../../../../../../core/helpers/extensions.dart';
 import '../../../../../data/business/parties/parties_repo.dart';
 import '../../../../../data/business/sales/sale/return_sales_model.dart' as sRm;
@@ -541,7 +541,7 @@ class AddSaleReturnController extends GetxController {
     if (_result == null) {
       return showScaffoldToast(
         context: Get.context!,
-        message: 'Something went wrong!, please try again.',
+        message: LangKeys.someThingWentWrongPleaseTryAgain.tr,
       );
     }
 
@@ -594,7 +594,7 @@ class AddSaleReturnController extends GetxController {
     if (_result == null) {
       return showScaffoldToast(
         context: Get.context!,
-        message: 'Something went wrong!, please try again.',
+        message: LangKeys.someThingWentWrongPleaseTryAgain.tr,
       );
     }
 

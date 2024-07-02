@@ -588,5 +588,6 @@ Map<String, String> _en_US = {
   LangKeys.invoiceTotal : "Invoice Total",
   LangKeys.invoicePaid : "Invoice Paid",
   LangKeys.paymentBy : "Payment By",
+  LangKeys.saleReturn : "Sale Return",
 };
 

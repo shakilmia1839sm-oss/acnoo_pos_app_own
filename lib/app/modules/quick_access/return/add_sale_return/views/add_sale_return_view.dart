@@ -7,6 +7,7 @@ import 'package:iconly/iconly.dart';
 import 'package:intl/intl.dart';
 import 'package:unicons/unicons.dart';
 
+import '../../../../../../services/language/lang_keys.dart';
 import '../../../../../../core/helpers/extensions.dart';
 import '../../../../../data/products/products/transactionable_product_model.dart'
     as tpm;
@@ -32,7 +33,7 @@ class AddSaleReturnView extends StatelessWidget {
             child: Scaffold(
               appBar: AppBar(
                 title: Text(
-                  controller.isEditMode ? 'Edit Return' : 'Sale Return',
+                  controller.isEditMode ? LangKeys.editReturn.tr : LangKeys.saleReturn.tr,
                 ),
               ),
 
@@ -46,7 +47,7 @@ class AddSaleReturnView extends StatelessWidget {
                       child: TextButton(
                         onPressed: () => Get.back(closeOverlays: true),
                         style: AcnooButtonStyle.kTertiaryButton,
-                        child: const Text('Cancel'),
+                        child:  Text(LangKeys.cancel.tr),
                       ),
                     ),
                     const RSizedBox(width: 20),
@@ -59,7 +60,7 @@ class AddSaleReturnView extends StatelessWidget {
                           if (!_hasSelectedQty) {
                             showScaffoldToast(
                               context: Get.context!,
-                              message: 'Return quantity cannot be 0',
+                              message: LangKeys.returnQuantityCannotBeZero.tr,
                             );
                             return;
                           }
@@ -73,7 +74,7 @@ class AddSaleReturnView extends StatelessWidget {
                           }
                         },
                         style: AcnooButtonStyle.kPrimaryTextButton,
-                        child: const Text('Save'),
+                        child:  Text(LangKeys.save.tr),
                       ),
                     ),
                   ],
@@ -101,9 +102,9 @@ class AddSaleReturnView extends StatelessWidget {
                                     controller:
                                         controller.invoiceNumberController,
                                     enabled: false,
-                                    decoration: const InputDecoration(
-                                      labelText: 'Invoice No',
-                                      hintText: 'Enter Invoice',
+                                    decoration:  InputDecoration(
+                                      labelText: LangKeys.invoiceNo.tr,
+                                      hintText: LangKeys.enterInvoice.tr,
                                     ),
                                   ),
                                 ),
@@ -114,9 +115,9 @@ class AddSaleReturnView extends StatelessWidget {
                                   child: TextFormField(
                                     controller: controller.dateController,
                                     readOnly: true,
-                                    decoration: const InputDecoration(
-                                      labelText: 'Date',
-                                      hintText: 'Select Date',
+                                    decoration:  InputDecoration(
+                                      labelText: LangKeys.enterCategoryName,
+                                      hintText:  LangKeys.selectDate.tr,
                                     ),
                                     onTap: () => showDatePicker(
                                       context: context,
@@ -142,7 +143,7 @@ class AddSaleReturnView extends StatelessWidget {
                               alignment: Alignment.centerRight,
                               child: Text.rich(
                                 TextSpan(
-                                  text: 'Party Balance: ',
+                                  text: '${LangKeys.partyBalance.tr}: ',
                                   children: [
                                     TextSpan(
                                       text:
@@ -177,8 +178,8 @@ class AddSaleReturnView extends StatelessWidget {
                               enabled: false,
                               controller: controller.partyNameController,
                               decoration: InputDecoration(
-                                labelText: 'Parties*',
-                                hintText: 'Enter Party Name',
+                                labelText: '${LangKeys.parties.tr}*',
+                                hintText: LangKeys.enterPartyName.tr,
                               ),
                             ),
                             const RSizedBox(height: 20),
@@ -216,7 +217,7 @@ class AddSaleReturnView extends StatelessWidget {
                                             : UniconsLine.angle_down),
                                         SizedBox(width: 16.w),
                                         Text(
-                                          'Item Added',
+                                          LangKeys.itemAdded.tr,
                                           style: AcnooTextStyle.kSubtitleText
                                               .copyWith(
                                             fontSize: 15.sp,
@@ -324,7 +325,7 @@ class AddSaleReturnView extends StatelessWidget {
                                 Flexible(
                                   child: Text.rich(
                                     TextSpan(
-                                      text: 'Total Qty: ',
+                                      text: '${LangKeys.totalQty.tr}: ',
                                       children: [
                                         TextSpan(
                                           text: controller
@@ -353,7 +354,7 @@ class AddSaleReturnView extends StatelessWidget {
                                 Flexible(
                                   child: Text.rich(
                                     TextSpan(
-                                      text: 'Subtotal: ',
+                                      text: '${LangKeys.subtotal.tr}: ',
                                       children: [
                                         TextSpan(
                                           text:
@@ -398,7 +399,7 @@ class AddSaleReturnView extends StatelessWidget {
                                     children: [
                                       Flexible(
                                         child: Text(
-                                          'Invoice Total',
+                                          LangKeys.invoiceTotal.tr,
                                           style: Theme.of(context)
                                               .textTheme
                                               .titleMedium
@@ -427,7 +428,7 @@ class AddSaleReturnView extends StatelessWidget {
                                     children: [
                                       Flexible(
                                         child: Text(
-                                          'Invoice Due',
+                                          LangKeys.invoiceDue.tr,
                                           style: Theme.of(context)
                                               .textTheme
                                               .titleMedium
@@ -456,7 +457,7 @@ class AddSaleReturnView extends StatelessWidget {
                                     children: [
                                       Flexible(
                                         child: Text(
-                                          'Invoice Paid',
+                                          LangKeys.invoicePaid.tr,
                                           style: Theme.of(context)
                                               .textTheme
                                               .titleMedium
@@ -500,7 +501,7 @@ class AddSaleReturnView extends StatelessWidget {
                             children: [
                               Text.rich(
                                 TextSpan(
-                                  text: 'Payment By ',
+                                  text: '${LangKeys.paymentBy.tr} ',
                                   children: [
                                     WidgetSpan(
                                       child: Icon(
@@ -562,8 +563,8 @@ class AddSaleReturnView extends StatelessWidget {
                                 controller: controller.descriptionController,
                                 maxLines: 2,
                                 decoration: InputDecoration(
-                                  labelText: 'Description',
-                                  hintText: 'Add Note',
+                                  labelText: LangKeys.description.tr,
+                                  hintText: LangKeys.addNote.tr,
                                 ),
                               ),
                             ),
