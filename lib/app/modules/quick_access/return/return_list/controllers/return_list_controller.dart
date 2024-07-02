@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+
 import 'package:get/get.dart';
 import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
 import 'package:intl/intl.dart';
@@ -129,8 +130,9 @@ class ReturnListController extends GetxController
     super.onInit();
   }
 
-  Future<String?> handleGeneratingInvoice(
-      prlm.PurchaseReturn purchaseReturn) async {
+  Future<String?> handleGeneratingPurchaseReturnInvoice(
+    prlm.PurchaseReturn purchaseReturn,
+  ) async {
     String? _path;
     await Get.showOverlay(
       asyncFunction: () async {
@@ -138,6 +140,25 @@ class ReturnListController extends GetxController
           invoiceModel: imh.convertToInvoiceModel(
             userInfo!,
             purchaseReturn: purchaseReturn,
+          ),
+          settingsModel: businessSettings.invoicePrintSettingsModel(),
+        );
+      },
+      loadingWidget: AcnooLoadingWidget(),
+    );
+
+    return _path;
+  }
+
+  Future<String?> handleGeneratingSaleReturnInvoice(
+    rsm.SaleReturnData saleReturn,
+  ) async {
+    final _path = await Get.showOverlay(
+      asyncFunction: () async {
+        return await InvoicePDFGenerator.generateInvoicePDF(
+          invoiceModel: imh.convertToInvoiceModel(
+            userInfo!,
+            saleReturn: saleReturn,
           ),
           settingsModel: businessSettings.invoicePrintSettingsModel(),
         );

@@ -1,10 +1,12 @@
-import 'package:electronics_pos/services/language/lang_keys.dart';
-import 'package:feather_icons/feather_icons.dart';
 import 'package:flutter/material.dart';
+
+import 'package:feather_icons/feather_icons.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
 import 'package:share_plus/share_plus.dart';
+
+import 'package:electronics_pos/services/language/lang_keys.dart';
 
 import '../../../../../data/business/sales/sale/return_sales_model.dart' as rSm;
 import '../../../../../data/products/purchase/purchase_return_list_model.dart'
@@ -25,7 +27,7 @@ class ReturnListView extends StatelessWidget {
       init: ReturnListController(),
       builder: (controller) => Scaffold(
         appBar: AppBar(
-          title:  Text(LangKeys.returnList.tr),
+          title: Text(LangKeys.returnList.tr),
           actions: [
             Padding(
               padding: REdgeInsets.symmetric(vertical: 16, horizontal: 20),
@@ -154,7 +156,26 @@ class ReturnListView extends StatelessWidget {
                           '/invoice-print-setting',
                           arguments: {'invoiceData': item},
                         ),
-                        onShare: () {},
+                        onShare: () async {
+                          final _path = await controller
+                              .handleGeneratingSaleReturnInvoice(item);
+
+                          if (_path != null) {
+                            final result = await Share.shareXFiles(
+                              [XFile(_path)],
+                              text: 'Invoice',
+                            );
+
+                            if (result.status == ShareResultStatus.success) {
+                              print('Thank you for sharing the invoice!');
+                            }
+                          } else {
+                            return showScaffoldToast(
+                              context: context,
+                              message: 'Something went wrong, please try again',
+                            );
+                          }
+                        },
                       ),
                       InkResponse(
                         onTap: () async => await Get.toNamed(
@@ -237,8 +258,8 @@ class ReturnListView extends StatelessWidget {
                           arguments: {'invoiceData': item},
                         ),
                         onShare: () async {
-                          final _path =
-                              await controller.handleGeneratingInvoice(item);
+                          final _path = await controller
+                              .handleGeneratingPurchaseReturnInvoice(item);
 
                           if (_path != null) {
                             final result = await Share.shareXFiles(
@@ -252,7 +273,8 @@ class ReturnListView extends StatelessWidget {
                           } else {
                             return showScaffoldToast(
                               context: context,
-                              message: LangKeys.someThingWentWrongPleaseTryAgain.tr,
+                              message:
+                                  LangKeys.someThingWentWrongPleaseTryAgain.tr,
                             );
                           }
                         },
