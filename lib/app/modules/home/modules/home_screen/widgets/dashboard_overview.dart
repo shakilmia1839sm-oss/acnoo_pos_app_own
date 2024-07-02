@@ -1,8 +1,8 @@
 import 'package:dropdown_button2/dropdown_button2.dart';
-import 'package:electronics_pos/services/language/lang_keys.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:unicons/unicons.dart';
+import '../../../../../../services/language/lang_keys.dart';
 import '../../../../../../services/storage_service/local_storage_service.dart';
 import '../../../../../data/business/dashboard_overview/overview_repo.dart';
 import '../../../../../widgets/constants.dart';
@@ -372,7 +372,7 @@ class _AcnooDashboardOverviewState extends State<AcnooDashboardOverview> {
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   Text(
-                    LangKeys.lossOrProfitOverview.tr,
+                    LangKeys.profitAndLossOverview.tr,
                     style: AcnooTextStyle.kSubtitleText
                         .copyWith(fontSize: 18, fontWeight: FontWeight.w500),
                   ),
