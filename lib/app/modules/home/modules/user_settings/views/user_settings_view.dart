@@ -1,10 +1,13 @@
-import 'package:electronics_pos/services/language/lang_keys.dart';
-import 'package:feather_icons/feather_icons.dart';
 import 'package:flutter/material.dart';
+
+import 'package:feather_icons/feather_icons.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:iconly/iconly.dart';
 import 'package:unicons/unicons.dart';
+
+import 'package:electronics_pos/services/language/lang_keys.dart';
+
 import '../../../../../widgets/common_widgets.dart';
 import '../../../../../widgets/constants.dart';
 import '../controllers/user_settings_controller.dart';
@@ -118,49 +121,54 @@ class UserSettingsView extends StatelessWidget {
       init: UserSettingsController(),
       builder: (controller) => Scaffold(
         appBar: AppBar(
-          leading: Padding(
-            padding: REdgeInsets.only(left: 16),
-            child: Container(
-              height: 40.h,
-              width: 40.h,
-              decoration: BoxDecoration(
-                shape: BoxShape.circle,
-                border: Border.all(color: AcnooAppColors.kPrimary, width: 2),
-                image: controller.userInfoRepo.userInfo?.business?.image != null
-                    ? DecorationImage(
-                        fit: BoxFit.fitWidth,
-                        image: NetworkImage(
-                          controller.apiConfig.imageBaseUrl +
-                              (controller
-                                      .userInfoRepo.userInfo?.business?.image ??
-                                  ''),
-                        ),
-                      )
-                    : DecorationImage(
-                        fit: BoxFit.cover,
-                        image: AssetImage(
-                          'assets/images/acnoo_assets/blank_avatar.png',
-                        ),
-                      ),
+            leading: Padding(
+              padding: REdgeInsets.only(left: 16),
+              child: Container(
+                height: 40.h,
+                width: 40.h,
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  border: Border.all(color: AcnooAppColors.kPrimary, width: 2),
+                  image:
+                      controller.userInfoRepo.userInfo?.business?.image != null
+                          ? DecorationImage(
+                              fit: BoxFit.fitWidth,
+                              image: NetworkImage(
+                                controller.apiConfig.imageBaseUrl +
+                                    (controller.userInfoRepo.userInfo?.business
+                                            ?.image ??
+                                        ''),
+                              ),
+                            )
+                          : DecorationImage(
+                              fit: BoxFit.cover,
+                              image: AssetImage(
+                                'assets/images/acnoo_assets/blank_avatar.png',
+                              ),
+                            ),
+                ),
               ),
             ),
-          ),
-          titleSpacing: 16.w,
-          title: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                controller.userInfoRepo.userInfo?.business?.name ?? 'Shop Name',
-                style: AcnooTextStyle.kHeadingText
-                    .copyWith(fontSize: 20.sp, fontWeight: FontWeight.w500),
-              ),
-              Text(
-                LangKeys.freePlan.tr,
-                style: AcnooTextStyle.kSubtitleText,
-              )
-            ],
-          ),
-        ),
+            titleSpacing: 16.w,
+            title: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  controller.userInfoRepo.userInfo?.business?.name ?? '',
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: AcnooTextStyle.kHeadingText.copyWith(
+                    fontSize: 20.sp,
+                    fontWeight: FontWeight.w500,
+                  ),
+                ),
+                Text(
+                  controller.userInfoRepo.userInfo?.business?.plan?.name ??
+                      'N/A',
+                  style: AcnooTextStyle.kSubtitleText,
+                )
+              ],
+            )),
         body: AcnooScaffoldContainer(
           child: ListView(
             padding: REdgeInsets.symmetric(vertical: 16),
