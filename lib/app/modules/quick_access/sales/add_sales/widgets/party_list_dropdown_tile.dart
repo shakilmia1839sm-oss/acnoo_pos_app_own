@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:get/get.dart';
 
+import '../../../../../../services/language/lang_keys.dart';
 import '../../../../../widgets/constants.dart';
 
 class PartiesListDropdownTile extends StatelessWidget {
@@ -49,7 +51,7 @@ class PartiesListDropdownTile extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.end,
             children: [
               Text(
-                'Balance',
+                LangKeys.balance.tr,
                 style: AcnooTextStyle.kSubtitleText.copyWith(
                   fontSize: 13.sp,
                   color: AcnooAppColors.k03,
