@@ -113,8 +113,15 @@ class AddPurchaseController extends GetxController {
     if (_data == null || _data is! pLm.PurchaseData) return;
 
     // Assign Text Field's value
-    invoiceNoController.text = _data.invoice ?? '';
-    invoicePrefix(_data.prefix);
+    final _hasCustomInvoice = (_data.prefix?.isEmpty == true);
+    if (_hasCustomInvoice) {
+      invoiceNoController.text = _data.invoice ?? '';
+    } else {
+      _prefix = _data.prefix;
+      _nextInvoice = _data.invoice;
+      invoiceNoController.text = "${_prefix}${_nextInvoice}";
+    }
+
     if (_data.purchaseDate != null) {
       final _formattedDate =
           DateFormat('dd/MM/yyyy').format(_data.purchaseDate!);
@@ -266,7 +273,6 @@ class AddPurchaseController extends GetxController {
   final itemState = GlobalKey<FormFieldState<List<TransactionableProduct>>>();
 
   //------Basic Info------//
-  Rx<String?> invoicePrefix = Rx<String?>(null);
   late final invoiceNoController = TextEditingController();
   late final dateController = TextEditingController();
   late final timeController = TextEditingController();
@@ -522,11 +528,20 @@ class AddPurchaseController extends GetxController {
   //---------Amount Calculations----------//
 
   //---------Add Purchase Function----------//
-  void handleAddPurchase() {
-    Get.showOverlay(
+  void handleAddPurchase() async {
+    final _systemInvoice = ((_prefix == null || (_prefix?.isEmpty == true)) &&
+            (_nextInvoice == null || (_nextInvoice?.isEmpty == true)))
+        ? ''
+        : '${_prefix}${_nextInvoice}';
+    final _hasCustomInvoice = invoiceNoController.text != _systemInvoice;
+
+    await Get.showOverlay(
       asyncFunction: () async {
         Map<String, dynamic>? result = await purchaseRepo.addPurchase(
-          invoiceNumber: invoiceNoController.text,
+          prefix: _hasCustomInvoice ? '' : (_prefix ?? ''),
+          invoiceNumber: _hasCustomInvoice
+              ? invoiceNoController.text
+              : (_nextInvoice ?? ''),
           partyID: selectedParty.value!.id!,
           userID: userInfoRepo.userInfo!.id!,
           purchaseDate:
@@ -574,12 +589,21 @@ class AddPurchaseController extends GetxController {
   //---------Add Purchase Function----------//
 
   //---------Edit Purchase Function----------//
-  void handleEditPurchase() {
-    Get.showOverlay(
+  void handleEditPurchase() async {
+    final _systemInvoice = ((_prefix == null || (_prefix?.isEmpty == true)) &&
+            (_nextInvoice == null || (_nextInvoice?.isEmpty == true)))
+        ? ''
+        : '${_prefix}${_nextInvoice}';
+    final _hasCustomInvoice = invoiceNoController.text != _systemInvoice;
+
+    await Get.showOverlay(
       asyncFunction: () async {
         Map<String, dynamic>? result = await purchaseRepo.updatePurchase(
           purchaseID: editPurchaseValue!.id!,
-          invoiceNumber: invoiceNoController.text,
+          prefix: _hasCustomInvoice ? '' : (_prefix ?? ''),
+          invoiceNumber: _hasCustomInvoice
+              ? invoiceNoController.text
+              : (_nextInvoice ?? ''),
           partyID: selectedParty.value!.id!,
           userID: userInfoRepo.userInfo!.id!,
           purchaseDate:
@@ -648,10 +672,19 @@ class AddPurchaseController extends GetxController {
   }
 
   //--------Set Invoice Prefix--------//
+  String? _prefix;
+  String? _nextInvoice;
   Future<void> setInvoicePrefix() async {
-    await userInfoRepo
-        .getNextInvoice()
-        .then((__) => invoiceNoController..text = __?.purchasePrefix ?? '');
+    await userInfoRepo.getNextInvoice().then((__) {
+      _prefix = __?.purchasePrefix;
+      _nextInvoice = __?.purchaseInvoice;
+
+      final _newInvoice = ((_prefix == null || (_prefix?.isEmpty == true)) &&
+              (_nextInvoice == null || (_nextInvoice?.isEmpty == true)))
+          ? ''
+          : '${_prefix}${_nextInvoice}';
+      invoiceNoController.text = _newInvoice;
+    });
   }
   //--------Set Invoice Prefix--------//
 

@@ -52,6 +52,7 @@ class _PurchaseRepository {
   dio.Dio _dioClient = dio.Dio();
 
   Future<Map<String, dynamic>?> addPurchase({
+    required String prefix,
     required String invoiceNumber,
     required int partyID,
     required int userID,
@@ -118,6 +119,7 @@ class _PurchaseRepository {
     });
 
     final newPurchase = {
+      "prefix": prefix,
       "invoice": invoiceNumber,
       "party_id": partyID,
       "user_id": userID,
@@ -163,6 +165,7 @@ class _PurchaseRepository {
   }
 
   Future<Map<String, dynamic>?> updatePurchase({
+    required String prefix,
     required int purchaseID,
     required String invoiceNumber,
     required int partyID,
@@ -233,6 +236,7 @@ class _PurchaseRepository {
     );
 
     final newPurchase = {
+      "prefix": prefix,
       "invoice": invoiceNumber,
       "party_id": partyID,
       "user_id": userID,

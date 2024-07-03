@@ -26,6 +26,7 @@ class InvoicePrefixModel {
 
 class Data {
   String? purchasePrefix;
+  String? purchaseInvoice;
   String? purchaseDuePrefix;
   String? purchaseDueInvoice;
   String? salePrefix;
@@ -38,6 +39,7 @@ class Data {
   String? stockTransferInvoice;
   Data({
     this.purchasePrefix,
+    this.purchaseInvoice,
     this.purchaseDuePrefix,
     this.purchaseDueInvoice,
     this.salePrefix,
@@ -52,6 +54,7 @@ class Data {
 
   factory Data.fromJson(Map<String, dynamic> json) => Data(
         purchasePrefix: json["purchase-prefix"],
+        purchaseInvoice: json["purchase-invoice"],
         purchaseDuePrefix: json["purchase-due-prefix"],
         purchaseDueInvoice: json["purchase-due-invoice"],
         salePrefix: json["sale-prefix"],
@@ -66,6 +69,7 @@ class Data {
 
   Map<String, dynamic> toJson() => {
         "purchase-prefix": purchasePrefix,
+        "purchase-invoice": purchaseInvoice,
         "purchase-due-prefix": purchaseDuePrefix,
         "purchase-due-invoice": purchaseDueInvoice,
         "sale-prefix": salePrefix,
