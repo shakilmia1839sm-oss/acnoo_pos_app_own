@@ -25,7 +25,7 @@ class SalesListView extends StatelessWidget {
         onTap: () => FocusManager.instance.primaryFocus?.unfocus(),
         child: Scaffold(
           appBar: AppBar(
-            title:  Text(LangKeys.salesList.tr),
+            title: Text(LangKeys.salesList.tr),
             actions: [
               Padding(
                 padding: REdgeInsets.symmetric(horizontal: 20, vertical: 16),
@@ -150,11 +150,14 @@ class SalesListView extends StatelessWidget {
                       item.returnStatus == ReturnStatus.FullReturn;
 
                   return TransactionOverviewCard(
-                    customerName: item.party?.name,
+                    customerName:
+                        item.party == null ? 'Cash' : item.party?.name,
                     showMultiStatus: true,
                     multiStatus: [
                       // Check if Paid or Due
-                      ((item.payableDueAmount ?? 0) <= 0) ? LangKeys.paid.tr : LangKeys.due.tr,
+                      ((item.payableDueAmount ?? 0) <= 0)
+                          ? LangKeys.paid.tr
+                          : LangKeys.due.tr,
 
                       // Check if has return
                       if (_hasReturn) item.returnStatus!.displayTag!,
@@ -175,10 +178,11 @@ class SalesListView extends StatelessWidget {
                       LangKeys.due.tr: item.payableDueAmount ?? 0,
                     },
                     calcValuesStyle: <String, TextStyle?>{
-                      LangKeys.due.tr: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                            color: AcnooAppColors.k05,
-                            fontWeight: FontWeight.w500,
-                          )
+                      LangKeys.due.tr:
+                          Theme.of(context).textTheme.bodyMedium?.copyWith(
+                                color: AcnooAppColors.k05,
+                                fontWeight: FontWeight.w500,
+                              )
                     },
                     customActionWidget: [
                       DefaultTransactionAction<String>(
@@ -201,7 +205,8 @@ class SalesListView extends StatelessWidget {
                           } else {
                             return showScaffoldToast(
                               context: context,
-                              message: LangKeys.someThingWentWrongPleaseTryAgain.tr,
+                              message:
+                                  LangKeys.someThingWentWrongPleaseTryAgain.tr,
                             );
                           }
                         },
@@ -233,7 +238,8 @@ class SalesListView extends StatelessWidget {
                             } else {
                               return showScaffoldToast(
                                 context: context,
-                                message: LangKeys.discountSaleCannotBeReturned.tr,
+                                message:
+                                    LangKeys.discountSaleCannotBeReturned.tr,
                               );
                             }
                           }
