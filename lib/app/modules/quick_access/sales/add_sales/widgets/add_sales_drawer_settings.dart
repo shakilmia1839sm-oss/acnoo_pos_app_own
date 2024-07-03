@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 
+import '../../../../../../services/language/lang_keys.dart';
 import '../../../../../data/business/business_settings/business_settings_repo.dart';
 import '../../../../../widgets/common_widgets.dart';
 import '../../../../../widgets/constants.dart';
@@ -38,7 +39,7 @@ class AddSalesSettingsDrawer extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.end,
                 children: [
                   Text(
-                    'Settings',
+                    LangKeys.setting.tr,
                     style: AcnooTextStyle.kSubtitleText.copyWith(
                         fontSize: 16.spMax, fontWeight: FontWeight.w500),
                   ),
@@ -68,7 +69,7 @@ class AddSalesSettingsDrawer extends StatelessWidget {
                                 color: const Color(0xffDFE7FF),
                                 padding: REdgeInsets.symmetric(horizontal: 4),
                                 child: Text(
-                                  'Transaction Header',
+                                  LangKeys.transactionHeader.tr,
                                   style: AcnooTextStyle.kSubtitleText.copyWith(
                                     fontWeight: FontWeight.w500,
                                   ),
@@ -110,7 +111,7 @@ class AddSalesSettingsDrawer extends StatelessWidget {
                                 color: const Color(0xffDFE7FF),
                                 padding: REdgeInsets.symmetric(horizontal: 4),
                                 child: Text(
-                                  'Items Section',
+                                  LangKeys.itemSection.tr,
                                   style: AcnooTextStyle.kSubtitleText.copyWith(
                                     fontWeight: FontWeight.w500,
                                   ),
@@ -149,7 +150,7 @@ class AddSalesSettingsDrawer extends StatelessWidget {
                                 color: const Color(0xffDFE7FF),
                                 padding: REdgeInsets.symmetric(horizontal: 4),
                                 child: Text(
-                                  'Taxes, Discount & Total',
+                                  LangKeys.taxDiscountTotal.tr,
                                   style: AcnooTextStyle.kSubtitleText.copyWith(
                                     fontWeight: FontWeight.w500,
                                   ),
@@ -193,7 +194,7 @@ class AddSalesSettingsDrawer extends StatelessWidget {
                                   color: const Color(0xffDFE7FF),
                                   padding: REdgeInsets.symmetric(horizontal: 4),
                                   child: Text(
-                                    'Loan',
+                                    LangKeys.loan.tr,
                                     style:
                                         AcnooTextStyle.kSubtitleText.copyWith(
                                       fontWeight: FontWeight.w500,
@@ -233,7 +234,7 @@ class AddSalesSettingsDrawer extends StatelessWidget {
                                 color: const Color(0xffDFE7FF),
                                 padding: REdgeInsets.symmetric(horizontal: 4),
                                 child: Text(
-                                  'Invoice Prefix',
+                                  LangKeys.invoicePrefix.tr,
                                   style: AcnooTextStyle.kSubtitleText.copyWith(
                                     fontWeight: FontWeight.w500,
                                   ),
@@ -270,7 +271,7 @@ class AddSalesSettingsDrawer extends StatelessWidget {
                                       Flexible(
                                         flex: 8,
                                         child: Text(
-                                          "Manage Invoice Prefix",
+                                          LangKeys.manageInvoicePrefix.tr,
                                           maxLines: 2,
                                           overflow: TextOverflow.ellipsis,
                                           style: AcnooTextStyle.kSubtitleText,

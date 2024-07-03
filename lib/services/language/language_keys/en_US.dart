@@ -631,4 +631,9 @@ Map<String, String> _en_US = {
   LangKeys.pleaseSelectInstallmentStartDate: "Please select installment start date",
   LangKeys.productNotFound: "Please select installment start date",
   LangKeys.productIsOutOfStock: "Product is out of stock",
+  LangKeys.transactionHeader: "Transaction Header",
+  LangKeys.itemSection: "Item Section",
+  LangKeys.taxDiscountTotal: "Taxes, Discount & Total",
+  LangKeys.loan: "Loan",
+  LangKeys.manageInvoicePrefix: "Manage Invoice Prefix",
 };

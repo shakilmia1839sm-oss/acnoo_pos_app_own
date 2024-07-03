@@ -653,4 +653,9 @@ abstract class LangKeys {
   static const pleaseSelectInstallmentStartDate = "Please select installment start date";
   static const productNotFound = "Product not found";
   static const productIsOutOfStock = "Product is out of stock";
+  static const transactionHeader = "Transaction Header";
+  static const itemSection = "Items Section";
+  static const taxDiscountTotal = "Taxes, Discount & Total";
+  static const loan = "Loan";
+  static const manageInvoicePrefix = "Manage Invoice Prefix";
 }
