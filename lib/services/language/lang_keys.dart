@@ -5,7 +5,7 @@ abstract class LangKeys {
   static const skip = "Skip";
   static const onboardTitle1 = appName;
   static const onboardSubTitle1 =
-      "Manage your product, Sales, Purchases, Stock, due, Loan, Loss/Profit, Ledger, Store.";
+      "Manage your product, Sales, Purchases, Stock, due, Loan, Profit & Loss, Ledger, Store.";
   static const onboardTitle2 = "Sales Online Store";
   static const onboardSubtitle2 =
       "Sale your product with online store also you can manage your order and store  by Mobile.";
@@ -288,13 +288,13 @@ abstract class LangKeys {
   static const to = "To";
   static const select = "Select";
   static const partyLedgerDetailsReport = "Party Ledger Details Report";
-  static const lossOrProfitDetails = "Profit & Loss Details";
+  static const profitAndLossDetails = "Profit & Loss Details";
   static const newSales = "New Sales";
   static const profit = "Profit";
   static const loss = "Loss";
   static const total = "Total";
   static const fullReturn = "Full Return";
-  static const lossOrProfitReports = "Loss/Profit Report";
+  static const profitAndLossReports = "Profit & Loss Report";
   static const totalQuantity = "Total Quantity";
   static const sendTo = "Send To";
   static const mobile = "Mobile";
@@ -634,4 +634,5 @@ abstract class LangKeys {
   static const allSales = "All Sales";
   static const dueSales = "Due Sales";
   static const returnSales = "Return Sales";
+  static const salesReport = "Sales Report";
 }

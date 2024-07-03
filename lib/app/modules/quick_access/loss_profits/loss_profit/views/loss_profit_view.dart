@@ -21,7 +21,7 @@ class LossProfitView extends StatelessWidget {
       init: LossProfitController(),
       builder: (controller) => Scaffold(
         appBar: AppBar(
-          title:  Text(LangKeys.lossOrProfitDetails.tr),
+          title:  Text(LangKeys.profitAndLossDetails.tr),
           actions: [
             Padding(
               padding: REdgeInsets.symmetric(horizontal: 20, vertical: 16),

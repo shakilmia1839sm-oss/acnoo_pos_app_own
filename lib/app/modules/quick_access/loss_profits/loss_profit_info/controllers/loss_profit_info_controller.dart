@@ -45,7 +45,7 @@ class LossProfitInfoController extends GetxController {
         message: LangKeys.unableToGeneratePdfPleaseTryAgain.tr,
       );
     }
-    await Share.shareXFiles([XFile(_data)], text: LangKeys.lossOrProfitReports.tr);
+    await Share.shareXFiles([XFile(_data)], text: LangKeys.profitAndLossReports.tr);
   }
 
   Future<void> getPdfReturnPurchaseReportExcel() async {
@@ -67,6 +67,6 @@ class LossProfitInfoController extends GetxController {
         message: LangKeys.unableToGeneratePdfPleaseTryAgain.tr,
       );
     }
-    await Share.shareXFiles([XFile(_data)], text: LangKeys.lossOrProfitReports.tr);
+    await Share.shareXFiles([XFile(_data)], text: LangKeys.profitAndLossReports.tr);
   }
 }
