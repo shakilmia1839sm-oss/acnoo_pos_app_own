@@ -1,4 +1,6 @@
 import 'dart:io';
+import '../../../../../../services/language/lang_keys.dart';
+
 import '../../../../../data/products/products/product_search_list_model.dart'
     as pslm;
 import 'package:flutter/material.dart';
@@ -476,7 +478,7 @@ class AddSalesController extends GetxController {
   //--------Get Customer's List---------//
 
   //---------Selected Options----------//
-  List<String> salesMode = ['Credit', 'Cash'];
+  List<String> salesMode = [LangKeys.credit.tr, LangKeys.cash.tr];
   RxString selectedSalesMode = RxString('');
 
   void handleSalesMode(String value) {
@@ -652,7 +654,7 @@ class AddSalesController extends GetxController {
         discountInPercentController.clear();
         showScaffoldToast(
           context: Get.context!,
-          message: "Enter valid discount amount",
+          message: LangKeys.enterValidDiscountAmount.tr,
         );
       } else {
         num _discountInPercent = (_cashDiscount / subtotal) * 100;
@@ -853,7 +855,7 @@ class AddSalesController extends GetxController {
     if (salesRepo.items.isEmpty) {
       showScaffoldToast(
         context: Get.context!,
-        message: "Please add an item first",
+        message: LangKeys.pleaseAddAnItemFirst.tr,
       );
       return;
     }
@@ -960,7 +962,7 @@ class AddSalesController extends GetxController {
           if (installmentStartDate.text.isEmpty) {
             showScaffoldToast(
               context: Get.context!,
-              message: "Please select installment start date",
+              message: LangKeys.pleaseSelectInstallmentStartDate.tr,
             );
             return;
           }
@@ -1015,7 +1017,7 @@ class AddSalesController extends GetxController {
     if (_result == null) {
       return showScaffoldToast(
         context: Get.context!,
-        message: 'Something went wrong!, please try again.',
+        message: LangKeys.someThingWentWrongPleaseTryAgain.tr,
       );
     }
 
@@ -1051,7 +1053,7 @@ class AddSalesController extends GetxController {
     if (salesRepo.items.isEmpty) {
       showScaffoldToast(
         context: Get.context!,
-        message: "Please add an item first",
+        message: LangKeys.pleaseAddAnItemFirst.tr,
       );
       return;
     }
@@ -1152,7 +1154,7 @@ class AddSalesController extends GetxController {
           if (installmentStartDate.text.isEmpty) {
             showScaffoldToast(
               context: Get.context!,
-              message: "Please select installment start date",
+              message: LangKeys.pleaseSelectInstallmentStartDate.tr,
             );
             return;
           }
@@ -1209,7 +1211,7 @@ class AddSalesController extends GetxController {
     if (_result == null) {
       return showScaffoldToast(
         context: Get.context!,
-        message: 'Something went wrong!, please try again.',
+        message: LangKeys.someThingWentWrongPleaseTryAgain.tr,
       );
     }
 
@@ -1247,14 +1249,14 @@ class AddSalesController extends GetxController {
         if (_saleItem.data == null) {
           showScaffoldToast(
             context: Get.context!,
-            message: "Product not found",
+            message: LangKeys.productNotFound.tr,
           );
           return;
         } else {
           if (_saleItem.data?.productStocks?.first.quantity == 0) {
             showScaffoldToast(
               context: Get.context!,
-              message: "Product is out of stock",
+              message: LangKeys.productIsOutOfStock.tr,
             );
             return;
           } else {

@@ -635,4 +635,22 @@ abstract class LangKeys {
   static const dueSales = "Due Sales";
   static const returnSales = "Return Sales";
   static const salesReport = "Sales Report";
+  static const editSales = "Edit Sales";
+  static const addSales = "Add Sales";
+  static const buyerName = "Buyer Name";
+  static const enterBuyerName = "Enter buyer's name";
+  static const buyerPhoneNumber = "Buyer Phone Number";
+  static const enterBuyerPhoneNumber = "Enter buyer\'s phone number";
+  static const interest = "Interest";
+  static const totalLoanAmount = "Total Loan Amount";
+  static const numberOfInstallment = "Number Of Installment";
+  static const amountOfInstallment = "Amount Of Installment";
+  static const selectCollectionDays = "Select collection days";
+  static const installmentStartDate = "Installment Start Date";
+  static const pleaseSelectInstallmentDate = "Please select installment date";
+  static const chequeNo = "Cheque No.";
+  static const pleaseAddAnItemFirst = "Please add an item first";
+  static const pleaseSelectInstallmentStartDate = "Please select installment start date";
+  static const productNotFound = "Product not found";
+  static const productIsOutOfStock = "Product is out of stock";
 }
