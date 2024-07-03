@@ -1533,7 +1533,7 @@ class AddSalesView extends StatelessWidget {
                                 .where((element) {
                                   if (controller.selectedSalesMode.value ==
                                       "Cash") {
-                                    return !(["Due", "Credit"]
+                                    return !(["Due", "Credit", "Wallet"]
                                         .contains(element.name));
                                   }
                                   return true;
