@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'package:get/get.dart';
+import 'package:share_plus/share_plus.dart';
 
 import 'package:electronics_pos/app/widgets/generate_pdf.dart';
 
@@ -131,7 +132,7 @@ class PartiesListController extends GetxController {
       );
     }
 
-    await Get.toNamed('/invoice-print-setting', arguments: {'pdfPath': _data});
-    // await Share.shareXFiles([XFile(_data)], text: LangKeys.ledgerListReport.tr);
+    // await Get.toNamed('/invoice-print-setting', arguments: {'pdfPath': _data});
+    await Share.shareXFiles([XFile(_data)], text: LangKeys.ledgerListReport.tr);
   }
 }
