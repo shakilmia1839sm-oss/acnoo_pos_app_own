@@ -111,18 +111,22 @@ class AcnooDropdownSearchItem<T> {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.end,
           children: [
-            Text(
-              'Balance',
-              style: AcnooDropdownStyle.textStyle.copyWith(
-                fontSize: 13.sp,
-                color: AcnooAppColors.kParagraphColor,
+            Flexible(
+              child: Text(
+                'Balance',
+                style: AcnooDropdownStyle.textStyle.copyWith(
+                  fontSize: 13.sp,
+                  color: AcnooAppColors.kParagraphColor,
+                ),
               ),
             ),
-            Text(
-              "${AcnooUtils.businessCurrency}${_balance.abs().addCommaSeparator}",
-              style: AcnooDropdownStyle.textStyle.copyWith(
-                fontSize: 14.sp,
-                color: _balance > 0 ? AcnooAppColors.k09 : AcnooAppColors.k05,
+            Flexible(
+              child: Text(
+                "${AcnooUtils.businessCurrency}${_balance.abs().addCommaSeparator}",
+                style: AcnooDropdownStyle.textStyle.copyWith(
+                  fontSize: 14.sp,
+                  color: _balance > 0 ? AcnooAppColors.k09 : AcnooAppColors.k05,
+                ),
               ),
             )
           ],
