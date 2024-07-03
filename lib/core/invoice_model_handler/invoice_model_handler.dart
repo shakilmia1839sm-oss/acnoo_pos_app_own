@@ -222,6 +222,10 @@ SalePurcahsePDFModel? convertToInvoiceModel(
       soldBy: userInfo.name,
       // saleBy: userInfo.name,
       invoiceFlag: _invoiceFlag(),
+      customerRemarks: saleData?.note ??
+          purchaseData?.note ??
+          saleReturn?.note ??
+          purchaseReturn?.note,
     ),
     invoiceOverViewPDFModel: InvoiceOverViewPDFModel(
       items:
