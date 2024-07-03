@@ -4699,7 +4699,7 @@ class __AllPartiesItem extends pw.StatelessWidget {
 
                 // Total Advance
                 pw.Text(
-                  "${totalAdvance.addCommaSeparator}",
+                  "${AcnooUtils.businessCurrency}${totalAdvance.addCommaSeparator}",
                   textAlign: pw.TextAlign.center,
                   style: pw.Theme.of(context).defaultTextStyle.copyWith(
                         fontSize: 12.pdfWidth(_size),
@@ -4710,7 +4710,7 @@ class __AllPartiesItem extends pw.StatelessWidget {
 
                 // Total Supplier's Due
                 pw.Text(
-                  "${totalSupplierDue.addCommaSeparator}",
+                  "${AcnooUtils.businessCurrency}${totalSupplierDue.addCommaSeparator}",
                   textAlign: pw.TextAlign.center,
                   style: pw.Theme.of(context).defaultTextStyle.copyWith(
                         fontSize: 12.pdfWidth(_size),
@@ -4721,7 +4721,7 @@ class __AllPartiesItem extends pw.StatelessWidget {
 
                 // Total Customer's Due
                 pw.Text(
-                  "${totalCustomerDue.addCommaSeparator}",
+                  "${AcnooUtils.businessCurrency}${totalCustomerDue.addCommaSeparator}",
                   textAlign: pw.TextAlign.center,
                   style: pw.Theme.of(context).defaultTextStyle.copyWith(
                         fontSize: 12.pdfWidth(_size),
@@ -4813,6 +4813,7 @@ class __AllPartiesCalculation extends pw.StatelessWidget {
                           mainAxisAlignment: pw.MainAxisAlignment.spaceBetween,
                           children: [
                             pw.Flexible(
+                              flex: 6,
                               child: pw.Text(
                                 e.key,
                                 style:
@@ -4824,6 +4825,7 @@ class __AllPartiesCalculation extends pw.StatelessWidget {
                             ),
                             pw.SizedBox(width: 8.pdfWidth(_size)),
                             pw.Expanded(
+                              flex: 5,
                               child: pw.Row(
                                 crossAxisAlignment: pw.CrossAxisAlignment.start,
                                 children: [
@@ -4863,6 +4865,7 @@ class __AllPartiesCalculation extends pw.StatelessWidget {
                           mainAxisAlignment: pw.MainAxisAlignment.spaceBetween,
                           children: [
                             pw.Flexible(
+                              flex: 6,
                               child: pw.Text(
                                 e.key,
                                 style:
@@ -4874,6 +4877,7 @@ class __AllPartiesCalculation extends pw.StatelessWidget {
                             ),
                             pw.SizedBox(width: 8.pdfWidth(_size)),
                             pw.Expanded(
+                              flex: 5,
                               child: pw.Row(
                                 crossAxisAlignment: pw.CrossAxisAlignment.start,
                                 children: [
