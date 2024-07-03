@@ -7,11 +7,11 @@ import 'package:get/get.dart';
 import 'package:iconly/iconly.dart';
 import 'package:searchfield/searchfield.dart';
 import 'package:unicons/unicons.dart';
-
 import '../../../../../../core/helpers/extensions.dart';
 import '../../../../../../core/helpers/number_formatter.dart';
 import '../../../../../data/products/products/product_search_list_model.dart'
     as pslm;
+import '../../../../../../services/language/lang_keys.dart';
 import '../../../../../widgets/common_widgets.dart';
 import '../../../../../widgets/constants.dart';
 import '../../../../../widgets/helper_widgets/acnoo_dropdown_search_item.dart';
@@ -30,7 +30,7 @@ class AddItemsView extends StatelessWidget {
         child: Scaffold(
           key: controller.scaffoldKey,
           appBar: AppBar(
-            title: Text(controller.isEditMode ? 'Edit Items' : 'Add Items'),
+            title: Text(controller.isEditMode ? LangKeys.editItems.tr : LangKeys.addItems.tr),
             actions: [
               IconButton(
                 onPressed: () =>
@@ -69,7 +69,7 @@ class AddItemsView extends StatelessWidget {
                       Get.back(closeOverlays: true);
                     },
                     style: AcnooButtonStyle.kTertiaryButton,
-                    child: Text(controller.isEditMode ? 'Delete' : 'Cancel'),
+                    child: Text(controller.isEditMode ? LangKeys.delete.tr : LangKeys.cancel.tr),
                   ),
                 ),
                 const Gap(20),
@@ -83,7 +83,7 @@ class AddItemsView extends StatelessWidget {
                       }
                     },
                     style: AcnooButtonStyle.kPrimaryTextButton,
-                    child: Text('Save'),
+                    child: Text(LangKeys.save.tr),
                   ),
                 )
               ],
@@ -107,7 +107,7 @@ class AddItemsView extends StatelessWidget {
                         dropdownStyleData: AcnooDropdownStyle.dropdownStyle,
                         menuItemStyleData: AcnooDropdownStyle.menuItemStyle,
                         decoration: InputDecoration(
-                          labelText: 'Warehouse',
+                          labelText: LangKeys.wareHouse.tr,
                         ),
                         value: controller.selectedWarehouse,
                         items: controller.warehouseRepo.warehouseList
@@ -121,7 +121,7 @@ class AddItemsView extends StatelessWidget {
                           ..insert(
                             0,
                             DropdownMenuItem(
-                              child: Text('In-house'),
+                              child: Text(LangKeys.inHouse.tr),
                               value: null,
                             ),
                           ),
@@ -147,11 +147,11 @@ class AddItemsView extends StatelessWidget {
                       (productList) => SearchField<pslm.Product?>(
                         controller: controller.itemNameController,
                         searchInputDecoration: InputDecoration(
-                          labelText: 'Item Name*',
-                          hintText: 'Enter Item Name',
+                          labelText: '${LangKeys.itemName.tr}*',
+                          hintText: LangKeys.enterItemName.tr,
                         ),
                         emptyWidget: AcnooDropdownSearchItem.emptyItem(
-                          notFoundText: 'Item Not Found!',
+                          notFoundText: '${LangKeys.itemNotFound.tr}!',
                           /*
                           onTrailingTap: () async {
                             FocusScope.of(context).unfocus();
@@ -200,7 +200,7 @@ class AddItemsView extends StatelessWidget {
                                 ),
                                 stockQuantity: Text.rich(
                                   TextSpan(
-                                    text: 'Stock: ',
+                                    text: '${LangKeys.stock.tr}: ',
                                     children: [
                                       TextSpan(
                                         text: '${_sProduct?.quantity}',
@@ -223,7 +223,7 @@ class AddItemsView extends StatelessWidget {
                                 color: _sProduct?.color,
                                 size: _sProduct?.size,
                                 weight: _sProduct?.weight,
-                                capacity: _sProduct?.capacity ?? "Not Found",
+                                capacity: _sProduct?.capacity ?? LangKeys.notFound.tr,
                                 productType: _sProduct?.type,
                               );
                             },
@@ -232,13 +232,13 @@ class AddItemsView extends StatelessWidget {
                         maxSuggestionsInViewPort: 4,
                         validator: (value) {
                           if (value == null || value.isEmpty) {
-                            return "Please select a product first";
+                            return LangKeys.pleaseSelectAProductFirst.tr;
                           }
                           final selectedProduct =
                               controller.selectedProduct.value;
 
                           if (selectedProduct?.productName != value) {
-                            return "Please select a valid product";
+                            return LangKeys.pleaseSelectAValidProduct.tr;
                           }
 
                           return null;
@@ -269,7 +269,7 @@ class AddItemsView extends StatelessWidget {
                                 ),
                                 stockQuantity: Text.rich(
                                   TextSpan(
-                                    text: 'Stock: ',
+                                    text: '${LangKeys.stock.tr}: ',
                                     children: [
                                       TextSpan(
                                         text: '${_sProduct?.quantity}',
@@ -319,7 +319,7 @@ class AddItemsView extends StatelessWidget {
                                     ?.isNotEmpty ??
                                 true,
                             decoration: InputDecoration(
-                              labelText: 'Quantity*',
+                              labelText: '${LangKeys.quantity}*',
                               hintText: 'EX: 5',
                               suffixIcon: Visibility(
                                 visible: controller.selectedProduct.value
@@ -338,13 +338,13 @@ class AddItemsView extends StatelessWidget {
                             ],
                             validator: (value) {
                               if (value == null || value.isEmpty) {
-                                return 'Quantity cannot be empty';
+                                return LangKeys.quantityCannotBeEmpty.tr;
                               }
                               final _enteredQty =
                                   num.tryParse(value.removeComma) ?? 0;
 
                               if (_enteredQty <= 0) {
-                                return 'Quantity cannot be 0';
+                                return LangKeys.quantityCannotBeZero.tr;
                               }
                               final _product = controller.selectedProduct.value;
 
@@ -399,7 +399,7 @@ class AddItemsView extends StatelessWidget {
                                       ?.serialNo?.isNotEmpty ??
                                   true,
                               decoration: InputDecoration(
-                                labelText: 'Free Quantity',
+                                labelText: LangKeys.freeQuantity.tr,
                                 hintText: 'EX: 2',
                                 suffixIcon: Visibility(
                                   visible: controller.selectedProduct.value
@@ -424,14 +424,14 @@ class AddItemsView extends StatelessWidget {
                                 final _fq =
                                     num.tryParse(value.removeComma) ?? 0;
                                 if (controller.fromPurchase && (_fq < 0)) {
-                                  return 'Invalid free quantity';
+                                  return LangKeys.invalidFreeQuantity.tr;
                                 }
 
                                 if (!controller.fromPurchase) {
                                   final _p = controller.selectedProduct.value;
                                   if (_p != null &&
                                       (_p.productFreeQuantity ?? 0) < _fq) {
-                                    return "Insufficient free quantity";
+                                    return LangKeys.insufficientFreeQuantity.tr;
                                   }
                                 }
                                 return null;
@@ -468,7 +468,7 @@ class AddItemsView extends StatelessWidget {
                                 controller.selectedPartyType != null &&
                                 controller.selectedPartyType != "1"),
                             decoration: InputDecoration(
-                              labelText: 'Purchase Price*',
+                              labelText: '${LangKeys.purchasePrice.tr}',
                               hintText: 'Ex. 10',
                             ),
                             validator: (value) {
@@ -495,13 +495,13 @@ class AddItemsView extends StatelessWidget {
                                 controller.selectedPartyType != null &&
                                 controller.selectedPartyType != "3"),
                             keyboardType: TextInputType.number,
-                            decoration: const InputDecoration(
-                              labelText: 'Sales Price*',
+                            decoration:  InputDecoration(
+                              labelText: LangKeys.salePrices.tr,
                               hintText: 'Ex. 10',
                             ),
                             validator: (value) {
                               if (value == null || value.isEmpty) {
-                                return "Please enter sales price";
+                                return LangKeys.pleaseEnterSalePrice.tr;
                               }
                               return null;
                             },
@@ -537,7 +537,7 @@ class AddItemsView extends StatelessWidget {
                                     controller.selectedPartyType != null &&
                                     controller.selectedPartyType != "2"),
                                 decoration: InputDecoration(
-                                  labelText: 'Dealer Price',
+                                  labelText: LangKeys.dealerPrice.tr,
                                   hintText: 'Ex. 1000',
                                 ),
                                 onChanged: (value) =>
@@ -569,7 +569,7 @@ class AddItemsView extends StatelessWidget {
                                     controller.selectedPartyType != null &&
                                     controller.selectedPartyType != "4"),
                                 decoration: InputDecoration(
-                                  labelText: 'Wholesale Price',
+                                  labelText: LangKeys.wholesalePrice.tr,
                                   hintText: 'Ex. 1000',
                                 ),
                                 inputFormatters: [
@@ -654,7 +654,7 @@ class AddItemsView extends StatelessWidget {
                             keyboardType: TextInputType.number,
                             enabled: controller.fromPurchase,
                             decoration: InputDecoration(
-                              labelText: 'Discount Sales Price',
+                              labelText: LangKeys.discountSalePrice.tr,
                               hintText: 'Ex 30',
                               suffixIcon: Container(
                                 margin: const EdgeInsets.all(8),
@@ -675,7 +675,7 @@ class AddItemsView extends StatelessWidget {
                                       children: [
                                         Text(
                                           controller.selectedDiscountType ??
-                                              'Percentage',
+                                              LangKeys.percentage.tr,
                                           style: AcnooTextStyle.kSubtitleText
                                               .copyWith(
                                             fontSize: 12,
@@ -690,11 +690,11 @@ class AddItemsView extends StatelessWidget {
                                   ),
                                   items: [
                                     DropdownMenuItem(
-                                      child: Text('Percentage'),
+                                      child: Text(LangKeys.percentage.tr),
                                       value: 'Percentage',
                                     ),
                                     DropdownMenuItem(
-                                      child: Text('Fixed'),
+                                      child: Text(LangKeys.fixed.tr),
                                       value: 'Fixed',
                                     ),
                                   ],
@@ -797,7 +797,7 @@ class AddItemsView extends StatelessWidget {
     if (controller.selectedProduct.value == null) {
       return showScaffoldToast(
         context: context,
-        message: "Please select a product first",
+        message: LangKeys.pleaseSelectAProductFirst.tr,
       );
     } else {
       var _slResult = await showDialog(

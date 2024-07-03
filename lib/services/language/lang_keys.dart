@@ -648,7 +648,6 @@ abstract class LangKeys {
   static const selectCollectionDays = "Select collection days";
   static const installmentStartDate = "Installment Start Date";
   static const pleaseSelectInstallmentDate = "Please select installment date";
-  static const chequeNo = "Cheque No.";
   static const pleaseAddAnItemFirst = "Please add an item first";
   static const pleaseSelectInstallmentStartDate = "Please select installment start date";
   static const productNotFound = "Product not found";
@@ -658,4 +657,19 @@ abstract class LangKeys {
   static const taxDiscountTotal = "Taxes, Discount & Total";
   static const loan = "Loan";
   static const manageInvoicePrefix = "Manage Invoice Prefix";
+  static const editItems = "Edit Items";
+  static const addItems = "Add Items";
+  static const itemName = "Item Name";
+  static const enterItemName = "Enter Item Name";
+  static const itemNotFound = "Item Not Found";
+  static const notFound = "Not Found";
+  static const pleaseSelectAProductFirst = "Please select a product first";
+  static const pleaseSelectAValidProduct = "Please select a valid product";
+  static const quantityCannotBeEmpty = "Quantity cannot be empty";
+  static const quantityCannotBeZero = "Quantity cannot be 0";
+  static const invalidFreeQuantity = "Invalid free quantity";
+  static const insufficientFreeQuantity = "Insufficient free quantity";
+  static const pleaseEnterSalePrice = "Please enter sales price";
+  static const discountSalePrice = "Discount Sales Price";
+  static const per = "Discount Sales Price";
 }

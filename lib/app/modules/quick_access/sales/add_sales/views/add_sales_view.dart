@@ -2225,7 +2225,7 @@ class AddSalesView extends StatelessWidget {
                           controller: controller.chequeNumberController,
                           keyboardType: TextInputType.text,
                           decoration: InputDecoration(
-                            labelText: LangKeys.chequeNo.tr,
+                            labelText: LangKeys.chequeNumber.tr,
                             hintText: LangKeys.enterChequeNumber.tr,
                           ),
                         ),
