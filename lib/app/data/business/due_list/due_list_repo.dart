@@ -7,10 +7,10 @@ import 'package:get_storage/get_storage.dart';
 import 'package:http/http.dart' as http;
 import 'package:pretty_dio_logger/pretty_dio_logger.dart';
 
-import 'package:electronics_pos/app/modules/quick_access/due/model/due_model.dart';
-
+import '../../../../core/exceptions/network_exeception.dart';
 import '../../../../services/api_services/api_const.dart';
 import '../../../../services/storage_service/local_storage_service.dart';
+import '../../../modules/quick_access/due/model/due_model.dart';
 
 import 'due_collection_list_model.dart';
 import 'due_list_model.dart';
@@ -231,27 +231,35 @@ class _DueListRepository {
       "page": nextPage,
     };
 
-    Uri _uri = Uri.parse(_apiConf.baseUrl + _apiConf.dueCollectionList).replace(
-      queryParameters: queryParam.map((key, value) {
-        if (value != null) {
-          return MapEntry(key, value);
-        }
-        return MapEntry("", "");
-      }),
-    );
+    final _cancelToken = dio.CancelToken();
     try {
-      http.Response response = await http.get(
-        _uri,
-        headers: {
-          "Authorization": "Bearer $_token",
-          "Accept": "application/json",
+      dio.Response response = await _dioClient
+          .get(
+        _apiConf.baseUrl + _apiConf.dueCollectionList,
+        options: dio.Options(
+          headers: {
+            "Authorization": "Bearer $_token",
+            "Accept": "application/json",
+          },
+        ),
+        queryParameters: queryParam,
+        cancelToken: _cancelToken,
+      )
+          .timeout(
+        const Duration(seconds: 20),
+        onTimeout: () {
+          final _reason = CustomTimeoutException(
+            requestOptions: dio.RequestOptions(),
+          );
+
+          _cancelToken.cancel(_reason);
+          throw _reason;
         },
       );
 
       if (response.statusCode == 200) {
-        DueCollectionReportModel _dueCollectionListModel =
-            DueCollectionReportModel.fromJson(jsonDecode(response.body));
-        return _dueCollectionListModel;
+        final _data = DueCollectionReportModel.fromJson(response.data);
+        return _data;
       }
       return null;
     } on http.ClientException catch (e) {

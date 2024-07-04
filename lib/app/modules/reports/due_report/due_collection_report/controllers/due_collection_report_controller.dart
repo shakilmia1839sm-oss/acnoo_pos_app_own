@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
+
 import 'package:get/get.dart';
+import 'package:intl/intl.dart';
 import 'package:share_plus/share_plus.dart';
 
 import '../../../../../../services/document_generator/excel_report_generator.dart';
@@ -104,6 +106,8 @@ class DueCollectionReportController extends GetxController {
 
   @override
   void onInit() async {
+    fromDate = DateFormat('dd/MM/yyyy').format(DateTime.now());
+    toDate = DateFormat('dd/MM/yyyy').format(DateTime.now());
     await getDueCollectionList();
     super.onInit();
   }
