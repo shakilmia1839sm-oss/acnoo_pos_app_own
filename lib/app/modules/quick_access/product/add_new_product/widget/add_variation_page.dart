@@ -1408,7 +1408,7 @@ class ___AddVariationModalState extends State<__AddVariationModal> {
   late final _dealerPriceController = TextEditingController();
   late final _wholeSalePriceController = TextEditingController();
   late final _discountController = TextEditingController();
-  String? _selectedDiscountType = 'Fixed';
+  String? _selectedDiscountType = 'Percentage';
   //------------------Pricing Controllers------------------//
 
   String? _handleVariationValidation(
