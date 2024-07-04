@@ -149,6 +149,7 @@ abstract class LangKeys {
   static const profitAndLoss = "Profit & Loss";
   static const dueReport = "Due Report";
   static const dueCollection = "Due Collection";
+  static const cashTransaction = "Cash Transaction";
   static const partyStatement = "Party Statement";
   static const expenseReport = "Expense Report";
   static const incomeReport = "Income Report";
@@ -649,7 +650,8 @@ abstract class LangKeys {
   static const installmentStartDate = "Installment Start Date";
   static const pleaseSelectInstallmentDate = "Please select installment date";
   static const pleaseAddAnItemFirst = "Please add an item first";
-  static const pleaseSelectInstallmentStartDate = "Please select installment start date";
+  static const pleaseSelectInstallmentStartDate =
+      "Please select installment start date";
   static const productNotFound = "Product not found";
   static const productIsOutOfStock = "Product is out of stock";
   static const transactionHeader = "Transaction Header";

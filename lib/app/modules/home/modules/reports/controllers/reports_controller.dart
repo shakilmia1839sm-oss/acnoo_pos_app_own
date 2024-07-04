@@ -1,5 +1,6 @@
-import 'package:electronics_pos/services/language/lang_keys.dart';
 import 'package:get/get.dart';
+
+import 'package:electronics_pos/services/language/lang_keys.dart';
 
 class ReportsController extends GetxController {
   List<Map<String, dynamic>> reportItems = [
@@ -72,12 +73,12 @@ class ReportsController extends GetxController {
     //   "navigation": "/daily-collection-report",
     //   "hasFeature": true,
     // },
-    /*{
-      "title": 'Cashflow',
+    {
+      "title": LangKeys.cashTransaction.tr,
       "icon": "assets/images/report_icons/cashflow.svg",
       "navigation": "/cashflow-report",
-      "hasFeature": false,
-    },*/
+      "hasFeature": true,
+    },
     {
       "title": LangKeys.partyStatement.tr,
       "icon": "assets/images/report_icons/party_statement.svg",
