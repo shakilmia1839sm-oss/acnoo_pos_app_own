@@ -1,16 +1,15 @@
-import 'package:calendar_date_picker2/calendar_date_picker2.dart';
-import 'package:dropdown_button2/dropdown_button2.dart';
-import 'package:electronics_pos/core/helpers/extensions.dart';
-import 'package:electronics_pos/services/language/lang_keys.dart';
-import 'package:feather_icons/feather_icons.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
+
+import 'package:dropdown_button2/dropdown_button2.dart';
 import 'package:gap/gap.dart';
 import 'package:get/get.dart';
 import 'package:iconly/iconly.dart';
 import 'package:intl/intl.dart';
 import 'package:unicons/unicons.dart';
 
+import '../../../core/helpers/extensions.dart';
+import '../../../services/language/lang_keys.dart';
 import '../constants.dart';
 
 class AcnooTopbarFilter extends StatefulWidget {
@@ -40,41 +39,23 @@ class _AcnooTopbarFilterState extends State<AcnooTopbarFilter> {
     LangKeys.custom.tr,
   ];
 
-  Future<void> selectDateRange(BuildContext context) async {
-    final _size = MediaQuery.of(context).size;
-
-    final _selectedRange = await showCalendarDatePicker2Dialog(
+  Future<void> selectDateRange(BuildContext context, bool isFromDate) async {
+    final _pickedDate = await showDatePicker(
       context: context,
-      config: CalendarDatePicker2WithActionButtonsConfig(
-        calendarType: CalendarDatePicker2Type.range,
-        customModePickerIcon: Icon(
-          FeatherIcons.chevronDown,
-          color: AcnooAppColors.kPrimary,
-          size: 18,
-        ).marginSymmetric(horizontal: 4),
-        lastMonthIcon: Icon(
-          FeatherIcons.chevronLeft,
-          color: AcnooAppColors.kPrimary,
-        ),
-        nextMonthIcon: Icon(
-          FeatherIcons.chevronRight,
-          color: AcnooAppColors.kPrimary,
-        ),
-      ),
-      dialogSize: Size(_size.width * 0.95, 380),
+      initialDate: DateTime.now(),
+      firstDate: DateTime(1999),
+      lastDate: DateTime.now().add(const Duration(days: 1460)),
+      helpText: '${isFromDate ? "From" : "To"} Date',
     );
-    if (_selectedRange == null) {
-      return;
-    }
 
-    _selectedFilter = LangKeys.custom.tr;
-    _fromDate = DateFormat('dd/MM/yyyy').format(_selectedRange.first!);
-    _toDate = DateFormat('dd/MM/yyyy').format(_selectedRange.last!);
+    if (_pickedDate == null) return;
+    final _formatedDate = DateFormat('dd/MM/yyyy').format(_pickedDate);
 
-    updateFilter(fromDate: _fromDate, toDate: _toDate);
-
-    widget.onSelectDate?.call(_fromDate, _toDate);
-    setState(() {});
+    setState(() {
+      isFromDate ? (_fromDate = _formatedDate) : (_toDate = _formatedDate);
+      updateFilter(fromDate: _fromDate, toDate: _toDate);
+      widget.onSelectDate?.call(_fromDate, _toDate);
+    });
   }
 
   void _setDateRange(DateTime start, DateTime end) {
@@ -111,7 +92,7 @@ class _AcnooTopbarFilterState extends State<AcnooTopbarFilter> {
           break;
 
         case LangKeys.custom:
-          await selectDateRange(context);
+          await selectDateRange(context, true);
           break;
 
         default:
@@ -190,8 +171,16 @@ class _AcnooTopbarFilterState extends State<AcnooTopbarFilter> {
                     Flexible(child: Gap(8.fWidth(_size))),
                     Text.rich(
                       TextSpan(
-                        text: _fromDate,
                         children: [
+                          TextSpan(
+                            text: _fromDate,
+                            style: AcnooTextStyle.kSubtitleText.copyWith(
+                              fontSize: 14.fWidth(_size),
+                              fontWeight: FontWeight.w500,
+                            ),
+                            recognizer: TapGestureRecognizer()
+                              ..onTap = () => selectDateRange(context, true),
+                          ),
                           TextSpan(
                             text: '  ${LangKeys.to.tr}  ',
                             style: AcnooTextStyle.kSubtitleText.copyWith(
@@ -202,11 +191,9 @@ class _AcnooTopbarFilterState extends State<AcnooTopbarFilter> {
                           TextSpan(
                             text: _toDate,
                             recognizer: TapGestureRecognizer()
-                              ..onTap = () => selectDateRange(context),
+                              ..onTap = () => selectDateRange(context, false),
                           )
                         ],
-                        recognizer: TapGestureRecognizer()
-                          ..onTap = () => selectDateRange(context),
                       ),
                       style: AcnooTextStyle.kSubtitleText.copyWith(
                         fontSize: 14.fWidth(_size),
