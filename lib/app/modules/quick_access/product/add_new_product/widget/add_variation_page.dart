@@ -1487,6 +1487,12 @@ class ___AddVariationModalState extends State<__AddVariationModal> {
     }
   }
 
+  void _closeDropdownOverlay(BuildContext context) {
+    final _overlay = Overlay.of(context);
+    if (!_overlay.mounted) return;
+    Navigator.pop(_overlay.context);
+  }
+
   @override
   void initState() {
     if (mounted) {
@@ -1595,24 +1601,25 @@ class ___AddVariationModalState extends State<__AddVariationModal> {
                                           value: null,
                                           onTap: () async {
                                             selectedColor = null;
-                                            await Get.offNamed(
+                                            _closeDropdownOverlay(context);
+
+                                            final _result =
+                                                await Navigator.pushNamed(
+                                              context,
                                               '/product-color-list',
-                                              //Sending blank object to trigger !=null condition on CategoryListView
                                               arguments: {},
-                                            )?.then((value) {
-                                              if (value != null &&
-                                                  value is int?) {
-                                                var _color = _controller
-                                                    .productColorRepo
-                                                    .productColor
-                                                    .firstWhere(
-                                                  (element) =>
-                                                      element.id == value,
-                                                );
-                                                selectedColor = _color;
-                                              }
-                                              setState(() {});
-                                            });
+                                            );
+                                            if (_result != null &&
+                                                _result is int?) {
+                                              final _color = _controller
+                                                  .productColorRepo.productColor
+                                                  .firstWhere(
+                                                (element) =>
+                                                    element.id == _result,
+                                              );
+                                              selectedColor = _color;
+                                            }
+                                            setState(() {});
                                           },
                                         ),
 
@@ -1666,23 +1673,25 @@ class ___AddVariationModalState extends State<__AddVariationModal> {
                                           value: null,
                                           onTap: () async {
                                             selectedSize = null;
-                                            await Get.offNamed(
+                                            _closeDropdownOverlay(context);
+
+                                            final _result =
+                                                await Navigator.pushNamed(
+                                              context,
                                               '/product-size-list',
-                                              //Sending blank object to trigger !=null condition on CategoryListView
                                               arguments: {},
-                                            )?.then((value) {
-                                              if (value != null &&
-                                                  value is int?) {
-                                                var _pSize = _controller
-                                                    .productSizeRepo.productSize
-                                                    .firstWhere(
-                                                  (element) =>
-                                                      element.id == value,
-                                                );
-                                                selectedSize = _pSize;
-                                              }
-                                              setState(() {});
-                                            });
+                                            );
+                                            if (_result != null &&
+                                                _result is int?) {
+                                              var _pSize = _controller
+                                                  .productSizeRepo.productSize
+                                                  .firstWhere(
+                                                (element) =>
+                                                    element.id == _result,
+                                              );
+                                              selectedSize = _pSize;
+                                            }
+                                            setState(() {});
                                           },
                                         ),
 
@@ -1736,24 +1745,27 @@ class ___AddVariationModalState extends State<__AddVariationModal> {
                                           value: null,
                                           onTap: () async {
                                             selectedWeight = null;
-                                            await Get.offNamed(
+
+                                            _closeDropdownOverlay(context);
+
+                                            final _result =
+                                                await Navigator.pushNamed(
+                                              context,
                                               '/product-weight-list',
-                                              //Sending blank object to trigger !=null condition on CategoryListView
                                               arguments: {},
-                                            )?.then((value) {
-                                              if (value != null &&
-                                                  value is int?) {
-                                                var _weight = _controller
-                                                    .productWeightRepo
-                                                    .productWeights
-                                                    .firstWhere(
-                                                  (element) =>
-                                                      element.id == value,
-                                                );
-                                                selectedWeight = _weight;
-                                              }
-                                              setState(() {});
-                                            });
+                                            );
+                                            if (_result != null &&
+                                                _result is int?) {
+                                              final _weight = _controller
+                                                  .productWeightRepo
+                                                  .productWeights
+                                                  .firstWhere(
+                                                (element) =>
+                                                    element.id == _result,
+                                              );
+                                              selectedWeight = _weight;
+                                            }
+                                            setState(() {});
                                           },
                                         ),
 
@@ -1807,24 +1819,27 @@ class ___AddVariationModalState extends State<__AddVariationModal> {
                                           value: null,
                                           onTap: () async {
                                             selectedCapacity = null;
-                                            await Get.offNamed(
+
+                                            _closeDropdownOverlay(context);
+
+                                            final _result =
+                                                await Navigator.pushNamed(
+                                              context,
                                               '/product-capacity-list',
-                                              //Sending blank object to trigger !=null condition on CategoryListView
                                               arguments: {},
-                                            )?.then((value) {
-                                              if (value != null &&
-                                                  value is int?) {
-                                                var _pCapacity = _controller
-                                                    .productCapacityRepo
-                                                    .productCapacitys
-                                                    .firstWhere(
-                                                  (element) =>
-                                                      element.id == value,
-                                                );
-                                                selectedCapacity = _pCapacity;
-                                              }
-                                              setState(() {});
-                                            });
+                                            );
+                                            if (_result != null &&
+                                                _result is int?) {
+                                              var _pCapacity = _controller
+                                                  .productCapacityRepo
+                                                  .productCapacitys
+                                                  .firstWhere(
+                                                (element) =>
+                                                    element.id == _result,
+                                              );
+                                              selectedCapacity = _pCapacity;
+                                            }
+                                            setState(() {});
                                           },
                                         ),
 
@@ -1879,24 +1894,26 @@ class ___AddVariationModalState extends State<__AddVariationModal> {
                                           value: null,
                                           onTap: () async {
                                             selectedType = null;
-                                            await Get.offNamed(
+
+                                            _closeDropdownOverlay(context);
+
+                                            final _result =
+                                                await Navigator.pushNamed(
+                                              context,
                                               '/product-type-list',
-                                              //Sending blank object to trigger !=null condition on CategoryListView
                                               arguments: {},
-                                            )?.then((value) {
-                                              if (value != null &&
-                                                  value is int?) {
-                                                var _pType = _controller
-                                                    .productTypeRepo
-                                                    .productTypes
-                                                    .firstWhere(
-                                                  (element) =>
-                                                      element.id == value,
-                                                );
-                                                selectedType = _pType;
-                                              }
-                                              setState(() {});
-                                            });
+                                            );
+                                            if (_result != null &&
+                                                _result is int?) {
+                                              var _pType = _controller
+                                                  .productTypeRepo.productTypes
+                                                  .firstWhere(
+                                                (element) =>
+                                                    element.id == _result,
+                                              );
+                                              selectedType = _pType;
+                                            }
+                                            setState(() {});
                                           },
                                         ),
 
@@ -2101,21 +2118,23 @@ class ___AddVariationModalState extends State<__AddVariationModal> {
                                     value: null,
                                     onTap: () async {
                                       selectedWarehouse = null;
-                                      await Get.offNamed(
+
+                                      _closeDropdownOverlay(context);
+
+                                      final _result = await Navigator.pushNamed(
+                                        context,
                                         '/warehouse-list',
-                                        //Sending blank object to trigger !=null condition on CategoryListView
                                         arguments: {},
-                                      )?.then((value) {
-                                        if (value != null && value is int?) {
-                                          var _warehouse = _controller
-                                              .warehouseRepo.warehouseList
-                                              .firstWhere(
-                                            (element) => element.id == value,
-                                          );
-                                          selectedWarehouse = _warehouse;
-                                        }
-                                        setState(() {});
-                                      });
+                                      );
+                                      if (_result != null && _result is int?) {
+                                        var _warehouse = _controller
+                                            .warehouseRepo.warehouseList
+                                            .firstWhere(
+                                          (element) => element.id == _result,
+                                        );
+                                        selectedWarehouse = _warehouse;
+                                      }
+                                      setState(() {});
                                     },
                                   ),
 
