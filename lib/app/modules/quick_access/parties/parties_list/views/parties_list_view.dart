@@ -27,7 +27,9 @@ class PartiesListView extends StatelessWidget {
               padding: REdgeInsets.symmetric(horizontal: 20, vertical: 16),
               child: Row(
                 children: [
-                  ReportGenBtn.excelIcon(),
+                  ReportGenBtn.excelIcon(
+                    onTap: controller.getAllPartiesReportExcel,
+                  ),
                   RSizedBox.horizontal(16),
                   ReportGenBtn.pdfIcon(
                     onTap: controller.getAllPartiesReportPdf,

@@ -4,26 +4,27 @@ import 'dart:io';
 import 'package:excel/excel.dart';
 import 'package:intl/intl.dart';
 
+import 'package:electronics_pos/app/widgets/constants.dart';
+
 import '../../../app/data/business/due_list/due_list_model.dart' as dlm;
 import '../../../app/data/business/sales/sale_loss_profit_model.dart' as slpm;
 import '../../app/data/business/due_list/due_collection_list_model.dart'
     as dclm;
 import '../../app/data/business/income_expense/expense_list_model.dart' as elrm;
 import '../../app/data/business/income_expense/income_list_model.dart' as ilrm;
-import '../../app/data/business/parties/party_ledger_list_model.dart' as pllm;
+import '../../app/data/business/parties/parties_model.dart' as partiesModel;
 import '../../app/data/business/parties/party_ledger_details_model.dart'
     as pldm;
 import '../../app/data/business/sales/sale/return_sales_model.dart' as rslm;
+import '../../app/data/business/parties/party_ledger_list_model.dart' as pllm;
+import '../../app/data/business/parties/party_statement_details_model.dart'
+    as psdm;
 import '../../app/data/business/sales/sale/sales_list_model.dart' as slm;
+import '../../app/data/products/products/products_model.dart' as productsModel;
 import '../../app/data/products/purchase/purchase_list_model.dart' as plm;
 import '../../app/data/products/purchase/purchase_return_list_model.dart'
     as prlm;
-import '../../app/data/business/parties/party_statement_details_model.dart'
-    as psdm;
-
-import '../../app/data/products/products/products_model.dart' as productsModel;
 import '../../app/data/products/warehouse/warehouse_model.dart' as wm;
-
 import '../../app/data/user_info/user_info_repo.dart';
 import '../../core/helpers/shared_directory.dart';
 
@@ -35,6 +36,259 @@ class AcnooExcelReportGenerator {
     fontFamily: getFontFamily(FontFamily.Microsoft_Sans_Serif),
     horizontalAlign: HorizontalAlign.Center,
   );
+
+  //------------------------All Parties Report------------------------//
+  static FutureOr<String?> generateAllPartiesReport(
+    List<partiesModel.Party> partyList,
+  ) async {
+    // Creating new excel and a sheet
+    final _excel = Excel.createExcel();
+    final _sheet1 = _excel['Sheet1'];
+    final _today = DateFormat('dd/MM/yyyy').format(DateTime.now());
+
+    final columnStyles = {
+      // S.L
+      0: _cellStyle.copyWith(horizontalAlignVal: HorizontalAlign.Center),
+
+      // Party Name
+      1: _cellStyle.copyWith(horizontalAlignVal: HorizontalAlign.Center),
+
+      // Party Type
+      2: _cellStyle.copyWith(horizontalAlignVal: HorizontalAlign.Center),
+
+      // Party Phone Number
+      3: _cellStyle.copyWith(horizontalAlignVal: HorizontalAlign.Center),
+
+      // Party Advance
+      4: _cellStyle.copyWith(
+        horizontalAlignVal: HorizontalAlign.Center,
+        numberFormat: CustomNumericNumFormat(formatCode: '###,###0.00'),
+      ),
+
+      // Supplier Due
+      5: _cellStyle.copyWith(
+        horizontalAlignVal: HorizontalAlign.Center,
+        numberFormat: CustomNumericNumFormat(formatCode: '###,###0.00'),
+      ),
+
+      // Customer Due
+      6: _cellStyle.copyWith(
+        horizontalAlignVal: HorizontalAlign.Center,
+        numberFormat: CustomNumericNumFormat(formatCode: '###,###0.00'),
+      ),
+    };
+
+    // Company Info
+    _sheet1.merge(
+      CellIndex.indexByString("A1"),
+      CellIndex.indexByString("G6"),
+      customValue: TextCellValue(
+        '${_userInfo?.business?.name ?? "N/A"}\nAll Parties Report\nDate: ${_today}',
+      ),
+    );
+
+    final _topCell = _sheet1.cell(CellIndex.indexByString('A1'));
+    _topCell.cellStyle = _cellStyle.copyWith(
+      verticalAlignVal: VerticalAlign.Center,
+      horizontalAlignVal: HorizontalAlign.Center,
+      fontSizeVal: 16,
+      boldVal: true,
+    );
+
+    // Inserting Table Header Row
+    final _headerRow = [
+      "S.L",
+      "Party Name",
+      "Party Type",
+      "Mobile",
+      "Advance",
+      "Supplier Due",
+      "Customer Due",
+    ].map((columnName) => TextCellValue(columnName)).toList();
+    _sheet1.insertRowIterables(_headerRow, 7);
+
+    // [Header] Row Style
+    _sheet1.row(7).forEach(
+          (cell) => cell?.cellStyle = columnStyles[cell.columnIndex]?.copyWith(
+            boldVal: true,
+          ),
+        );
+
+    num supplierTotalDue = 0;
+    num supplierTotalAdvance = 0;
+
+    num dealerTotalDue = 0;
+    num dealerTotalAdvance = 0;
+
+    num retailerTotalDue = 0;
+    num retailerTotalAdvance = 0;
+
+    num wholesalerTotalDue = 0;
+    num wholesalerTotalAdvance = 0;
+
+    (num advance, num supplierDue, num customerDue) _handleCalculation(
+      partiesModel.Party party,
+    ) {
+      final _openingAdvance = (party.balanceInfo?.openingBalance == 'Due'
+              ? 0
+              : num.tryParse(party.balanceInfo?.openingBalance ?? '0') ?? 0)
+          .abs();
+
+      num _supplierDue = 0;
+      num _customerDue = 0;
+
+      if (party.partyType == '1') {
+        _supplierDue = (party.closingBalance ?? 0).abs();
+        supplierTotalAdvance += _openingAdvance;
+        supplierTotalDue += _supplierDue.abs();
+      } else {
+        _customerDue = (party.closingBalance ?? 0).abs();
+
+        if (party.partyType == '2') {
+          dealerTotalDue += _customerDue;
+          dealerTotalAdvance += _openingAdvance;
+        } else if (party.partyType == '3') {
+          retailerTotalDue += _customerDue;
+          retailerTotalAdvance += _openingAdvance;
+        } else if (party.partyType == '4') {
+          wholesalerTotalDue += _customerDue;
+          wholesalerTotalAdvance += _openingAdvance;
+        }
+      }
+      return (_openingAdvance, _supplierDue, _customerDue);
+    }
+
+    // Parties List
+    List<List<CellValue>> _rows = [];
+    partyList.forEach((party) {
+      final _aSdCd = _handleCalculation(party);
+      final _cells = <CellValue>[
+        TextCellValue(party.name ?? 'N/A'),
+        TextCellValue(AcnooUtils.getPartyType(party.partyType)),
+        TextCellValue(party.phone ?? 'N/A'),
+        DoubleCellValue(_aSdCd.$1.toDouble()),
+        DoubleCellValue(_aSdCd.$2.toDouble()),
+        DoubleCellValue(_aSdCd.$3.toDouble()),
+      ];
+      _rows.add(_cells);
+    });
+    _rows.asMap().forEach((sl, row) {
+      row.insert(0, IntCellValue(sl + 1));
+      _sheet1.appendRow(row);
+    });
+
+    // [Other] Row Style
+    for (var i = 8; i <= _sheet1.rows.length - 1; i++) {
+      _sheet1.row(i).forEach(
+            (cell) => cell?.cellStyle = columnStyles[cell.columnIndex],
+          );
+    }
+
+    // [Total] Row
+    _sheet1.merge(
+      CellIndex.indexByColumnRow(
+        columnIndex: 0,
+        rowIndex: _sheet1.rows.length + 1,
+      ),
+      CellIndex.indexByColumnRow(
+        columnIndex: 3,
+        rowIndex: _sheet1.rows.length + 1,
+      ),
+      customValue: TextCellValue('Total : '),
+    );
+
+    final _totalAdvanceCell = _sheet1.cell(
+      CellIndex.indexByColumnRow(
+        columnIndex: 4,
+        rowIndex: _sheet1.rows.length - 1,
+      ),
+    );
+    _totalAdvanceCell.value = FormulaCellValue(
+      'SUM(E8:E${_sheet1.rows.length - 1})',
+    );
+
+    final _totalSupplierDue = _sheet1.cell(
+      CellIndex.indexByColumnRow(
+        columnIndex: 5,
+        rowIndex: _sheet1.rows.length - 1,
+      ),
+    );
+    _totalSupplierDue.value = FormulaCellValue(
+      'SUM(F8:F${_sheet1.rows.length - 1})',
+    );
+
+    final _totalCustomerDue = _sheet1.cell(
+      CellIndex.indexByColumnRow(
+        columnIndex: 6,
+        rowIndex: _sheet1.rows.length - 1,
+      ),
+    );
+    _totalCustomerDue.value = FormulaCellValue(
+      'SUM(G8:G${_sheet1.rows.length - 1})',
+    );
+
+    // [Total] Row Style
+    _sheet1.row(_sheet1.rows.length - 1).asMap().entries.forEach(
+          (totalRow) => totalRow.value?.cellStyle = _cellStyle.copyWith(
+            horizontalAlignVal: switch (totalRow.key) {
+              4 || 5 || 6 => HorizontalAlign.Center,
+              _ => HorizontalAlign.Right,
+            },
+            verticalAlignVal: VerticalAlign.Center,
+            boldVal: true,
+          ),
+        );
+
+    // [Overview] Row
+    final _overviewData = [
+      {
+        "Retailer Advance": retailerTotalAdvance,
+        "Retailer Due": retailerTotalDue
+      },
+      {
+        "Wholesaler Advance": wholesalerTotalAdvance,
+        "Wholesaler Due": wholesalerTotalDue
+      },
+      {
+        "Dealer Advance": dealerTotalAdvance,
+        "Dealer Due": dealerTotalDue,
+      },
+      {
+        "Supplier Advance": supplierTotalAdvance,
+        "Supplier Due": supplierTotalDue,
+      },
+    ];
+
+    _sheet1.appendRow(List.generate(7, (index) => TextCellValue('')));
+    _overviewData.forEach((ovData) {
+      List<CellValue> _row = [];
+      ovData.entries.forEach((element) {
+        _row.add(TextCellValue(''));
+        _row.add(TextCellValue(element.key));
+        _row.add(DoubleCellValue(element.value.toDouble()));
+      });
+
+      _sheet1.appendRow(_row);
+    });
+
+    // _sheet1.row(_sheet1.rows.length - 5).asMap().entries.forEach(
+    //       (ovRow) => ovRow.value?.cellStyle = _cellStyle.copyWith(
+    //           boldVal: switch (ovRow.key) {
+    //         2 || 5 => true,
+    //         _ => false,
+    //       }),
+    //     );
+
+    //------------------------Generating File & Return Path------------------------//
+    final _dir = (await getDownloadDirectory())?.path;
+    final _file = File(
+      "$_dir/All Parties Report ${_today.split('/').join('-')}.xlsx",
+    );
+    await _file.writeAsBytes(_excel.encode() ?? []);
+    return _file.path;
+    //------------------------Generating File & Return Path------------------------//
+  }
+  //------------------------All Parties Report------------------------//
 
   //------------------------Sale Report------------------------//
   static FutureOr<String?> generateSaleReport(

@@ -3,12 +3,12 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:share_plus/share_plus.dart';
 
-import 'package:electronics_pos/app/widgets/generate_pdf.dart';
-
+import '../../../../../../services/document_generator/excel_report_generator.dart';
 import '../../../../../../services/language/lang_keys.dart';
 import '../../../../../data/business/parties/parties_model.dart' as pm;
 import '../../../../../data/business/parties/parties_repo.dart';
 import '../../../../../widgets/common_widgets.dart';
+import '../../../../../widgets/generate_pdf.dart';
 import '../../../../../widgets/helper_widgets/loading_widget.dart';
 
 class PartiesListController extends GetxController {
@@ -134,5 +134,23 @@ class PartiesListController extends GetxController {
 
     // await Get.toNamed('/invoice-print-setting', arguments: {'pdfPath': _data});
     await Share.shareXFiles([XFile(_data)], text: LangKeys.ledgerListReport.tr);
+  }
+
+  Future<void> getAllPartiesReportExcel() async {
+    final _data = await Get.showOverlay(
+      asyncFunction: () async =>
+          await AcnooExcelReportGenerator.generateAllPartiesReport(
+        List.from(partyList),
+      ),
+      loadingWidget: AcnooLoadingWidget(),
+    );
+
+    if (_data == null) {
+      return showScaffoldToast(
+        context: Get.context!,
+        message: "Unable to generate report! please try again.",
+      );
+    }
+    await Share.shareXFiles([XFile(_data)], text: 'All Parties Report');
   }
 }
