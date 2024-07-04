@@ -190,8 +190,8 @@ import '../modules/reports/all_parties_report/bindings/all_parties_report_bindin
 import '../modules/reports/all_parties_report/views/all_parties_report_view.dart';
 import '../modules/reports/all_transactions_report/bindings/all_transactions_report_binding.dart';
 import '../modules/reports/all_transactions_report/views/all_transactions_report_view.dart';
-import '../modules/reports/cashflow_report/bindings/cashflow_report_binding.dart';
-import '../modules/reports/cashflow_report/views/cashflow_report_view.dart';
+import '../modules/reports/cash_transaction_report/bindings/cash_transaction_report_binding.dart';
+import '../modules/reports/cash_transaction_report/views/cash_transaction_report_view.dart';
 import '../modules/reports/daily_collection_report/bindings/daily_collection_report_binding.dart';
 import '../modules/reports/daily_collection_report/views/daily_collection_report_view.dart';
 import '../modules/reports/due_report/due_collection_report/bindings/due_collection_report_binding.dart';
@@ -531,9 +531,9 @@ class AppPages {
       binding: LossProfitReportBinding(),
     ),
     GetPage(
-      name: _Paths.CASHFLOW_REPORT,
-      page: () => const CashflowReportView(),
-      binding: CashflowReportBinding(),
+      name: _Paths.CASH_TRANSACTION_REPORT,
+      page: () => const CashTransactionReportView(),
+      binding: CashTransactionReportBinding(),
     ),
     GetPage(
       name: _Paths.PARTY_STATEMENT_REPORT,

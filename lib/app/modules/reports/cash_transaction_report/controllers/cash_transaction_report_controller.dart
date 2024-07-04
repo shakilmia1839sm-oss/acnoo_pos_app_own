@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
+
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 
-class CashflowReportController extends GetxController
+class CashTransactionReportController extends GetxController
     with GetSingleTickerProviderStateMixin {
   final TextEditingController fromDateController = TextEditingController();
   final TextEditingController toDateController = TextEditingController();

@@ -46,7 +46,7 @@ abstract class Routes {
   static const RETURN_SALES_REPORT = _Paths.RETURN_SALES_REPORT;
   static const ALL_TRANSACTIONS_REPORT = _Paths.ALL_TRANSACTIONS_REPORT;
   static const LOSS_PROFIT_REPORT = _Paths.LOSS_PROFIT_REPORT;
-  static const CASHFLOW_REPORT = _Paths.CASHFLOW_REPORT;
+  static const CASH_TRANSACTION_REPORT = _Paths.CASH_TRANSACTION_REPORT;
   static const PARTY_STATEMENT_REPORT = _Paths.PARTY_STATEMENT_REPORT;
   static const ALL_PARTIES_REPORT = _Paths.ALL_PARTIES_REPORT;
   static const ITEM_DETAIL_REPORT = _Paths.ITEM_DETAIL_REPORT;
@@ -185,7 +185,7 @@ abstract class _Paths {
   static const RETURN_SALES_REPORT = '/return-sales-report';
   static const ALL_TRANSACTIONS_REPORT = '/all-transactions-report';
   static const LOSS_PROFIT_REPORT = '/loss-profit-report';
-  static const CASHFLOW_REPORT = '/cashflow-report';
+  static const CASH_TRANSACTION_REPORT = '/cashflow-report';
   static const PARTY_STATEMENT_REPORT = '/party-statement-report';
   static const ALL_PARTIES_REPORT = '/all-parties-report';
   static const ITEM_DETAIL_REPORT = '/item-detail-report';
