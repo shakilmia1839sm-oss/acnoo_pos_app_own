@@ -4,6 +4,7 @@ import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
 import 'package:intl/intl.dart';
 import 'package:share_plus/share_plus.dart';
 
+import '../../../../../services/language/lang_keys.dart';
 import '../../../../../services/document_generator/excel_report_generator.dart';
 import '../../../../data/business/income_expense/expense_list_model.dart'
     as expense;
@@ -100,10 +101,10 @@ class ExpenseReportController extends GetxController {
     if (_data == null) {
       return showScaffoldToast(
         context: Get.context!,
-        message: "Unable to generate report! please try again.",
+        message: LangKeys.unableToGeneratePdfPleaseTryAgain.tr,
       );
     }
-    await Share.shareXFiles([XFile(_data)], text: 'Loss/Profit Report');
+    await Share.shareXFiles([XFile(_data)], text: LangKeys.profitAndLossReports.tr);
   }
 
   Future<void> getExpenseListReport() async {
@@ -119,9 +120,9 @@ class ExpenseReportController extends GetxController {
     if (_data == null) {
       return showScaffoldToast(
         context: Get.context!,
-        message: "Unable to generate report! please try again.",
+        message: LangKeys.unableToGeneratePdfPleaseTryAgain.tr,
       );
     }
-    await Share.shareXFiles([XFile(_data)], text: 'Expense Report');
+    await Share.shareXFiles([XFile(_data)], text: LangKeys.expenseReport.tr);
   }
 }
