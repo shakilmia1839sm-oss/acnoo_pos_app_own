@@ -3,6 +3,7 @@ import 'package:get/get.dart';
 import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
 import 'package:intl/intl.dart';
 
+import '../../../../../services/language/lang_keys.dart';
 import '../../../../../core/helpers/extensions.dart';
 import '../../../../data/business/income_expense/income_list_model.dart'
     as income;
@@ -25,7 +26,7 @@ class IncomeReportView extends StatelessWidget {
 
           return Scaffold(
             appBar: AppBar(
-              title: const Text('Income Report'),
+              title:  Text(LangKeys.incomeReport.tr),
               actions: [
                 Padding(
                   padding: EdgeInsets.symmetric(
@@ -63,7 +64,7 @@ class IncomeReportView extends StatelessWidget {
                   ),
                   ObxValue(
                     (totalIncome) => __OverviewContainer2(
-                      title: 'Total Income',
+                      title: LangKeys.totalIncome.tr,
                       value:
                           "${AcnooUtils.businessCurrency}${totalIncome.value.addCommaSeparator}",
                     ),
