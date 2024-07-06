@@ -1,3 +1,4 @@
+import 'package:electronics_pos/services/language/lang_keys.dart';
 import 'package:flutter/material.dart';
 
 import 'package:get/get.dart';
@@ -23,13 +24,13 @@ class DueCollectionReportController extends GetxController {
   String? toDate;
   String? selectedFilter;
 
-  //Filter By Frequency
+  //Filter By Frequencyssss
   Map<String, dynamic> filters = <String, dynamic>{
-    "All Parties": null,
-    "Supplier": "1",
-    "Dealer": "2",
-    "Retailer": "3",
-    "Wholesaler": "4",
+    LangKeys.allParties.tr: null,
+    LangKeys.supplier.tr: "1",
+    LangKeys.dealer.tr: "2",
+    LangKeys.retailer.tr: "3",
+    LangKeys.wholeSeller.tr: "4",
   };
   //------------Sales List Filter Properties------------//
 
@@ -98,10 +99,10 @@ class DueCollectionReportController extends GetxController {
     if (_data == null) {
       return showScaffoldToast(
         context: Get.context!,
-        message: "Unable to generate report! please try again.",
+        message: LangKeys.unableToGeneratePdfPleaseTryAgain.tr,
       );
     }
-    await Share.shareXFiles([XFile(_data)], text: 'Loss/Profit Report');
+    await Share.shareXFiles([XFile(_data)], text: LangKeys.profitAndLossReports.tr);
   }
 
   @override

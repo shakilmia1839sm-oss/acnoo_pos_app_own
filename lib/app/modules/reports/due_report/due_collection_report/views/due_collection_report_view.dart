@@ -1,3 +1,4 @@
+import 'package:electronics_pos/services/language/lang_keys.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:gap/gap.dart';
@@ -22,7 +23,7 @@ class DueCollectionReportView extends StatelessWidget {
       init: DueCollectionReportController(),
       builder: (controller) => Scaffold(
         appBar: AppBar(
-          title: const Text('Due Collection Report'),
+          title: Text(LangKeys.dueCollectionReport.tr),
           actions: [
             Padding(
               padding: REdgeInsets.symmetric(horizontal: 20, vertical: 16),
@@ -41,13 +42,13 @@ class DueCollectionReportView extends StatelessWidget {
                       if (_path == null) {
                         return showScaffoldToast(
                           context: context,
-                          message: 'Unable to generate pdf! please try again.',
+                          message: LangKeys.unableToGeneratePdfPleaseTryAgain.tr,
                         );
                       }
 
                       await Share.shareXFiles(
                         [XFile(_path)],
-                        text: 'Due Collection Report',
+                        text: LangKeys.dueCollectionReport.tr,
                       );
                     },
                   ),
@@ -79,7 +80,7 @@ class DueCollectionReportView extends StatelessWidget {
                   Expanded(
                     child: OverviewContainer(
                       amount: controller.salesDue,
-                      title: 'Customer',
+                      title: LangKeys.customer.tr,
                       bgColor: Color(0xffFFD9D9),
                     ),
                   ),
@@ -87,7 +88,7 @@ class DueCollectionReportView extends StatelessWidget {
                   Expanded(
                     child: OverviewContainer(
                       amount: controller.purchaseDue,
-                      title: 'Supplier',
+                      title: LangKeys.supplier.tr,
                       bgColor: Color(0xffD7FFEE),
                     ),
                   ),
@@ -109,7 +110,7 @@ class DueCollectionReportView extends StatelessWidget {
                     builder: (context) => AcnooFilterBottomSheet<String?>(
                       filters: [
                         AcnooCustomFilters(
-                          title: 'Party Type',
+                          title: LangKeys.partyTypes.tr,
                           filterItems: controller.filters.entries
                               .map(
                                 (filter) => DropdownMenuItem<String?>(
@@ -136,7 +137,7 @@ class DueCollectionReportView extends StatelessWidget {
           child: controller.isLoading.value
               ? Center(child: CircularProgressIndicator())
               : controller.dueCollectionList.isEmpty
-                  ? AcnooEmptyScreen(yourMsg: 'No Data Found')
+                  ? AcnooEmptyScreen(yourMsg: LangKeys.noDataFound.tr)
                   : ListView.builder(
                       itemCount: controller.dueCollectionList.length,
                       itemBuilder: (context, index) {
@@ -148,8 +149,8 @@ class DueCollectionReportView extends StatelessWidget {
                               ? "Collection"
                               : "Payment",
                           status: <String, Color>{
-                            "Collection": AcnooAppColors.k09,
-                            "Payment": AcnooAppColors.k05,
+                            LangKeys.collection.tr: AcnooAppColors.k09,
+                            LangKeys.payment.tr: AcnooAppColors.k05,
                           },
                           invoiceNumber:
                               (item.prefix != null && item.invoice != null)
@@ -159,15 +160,15 @@ class DueCollectionReportView extends StatelessWidget {
                               item.purchaseDate ??
                               DateTime.now(),
                           calcValues: <String, num>{
-                            "Total": item.dueAmount ?? 0,
+                            LangKeys.total.tr: item.dueAmount ?? 0,
                             // if ((item.saleDetailsSumProfit ?? 0) > 0)
-                            "Paid": (item.dueAmount ?? 0) -
+                            LangKeys.paid.tr: (item.dueAmount ?? 0) -
                                 (item.payableDueAmount ?? 0),
                             // if ((item.saleDetailsSumLoss ?? 0) > 0)
-                            "Due": item.payableDueAmount ?? 0,
+                            LangKeys.due.tr: item.payableDueAmount ?? 0,
                           },
                           calcValuesStyle: <String, TextStyle?>{
-                            "Due": Theme.of(context)
+                            LangKeys.due.tr: Theme.of(context)
                                 .textTheme
                                 .bodyMedium
                                 ?.copyWith(
@@ -188,7 +189,7 @@ class DueCollectionReportView extends StatelessWidget {
                                   return showScaffoldToast(
                                     context: context,
                                     message:
-                                        'Unable to generate pdf! please try again.',
+                                        LangKeys.unableToGeneratePdfPleaseTryAgain.tr,
                                   );
                                 }
                                 await Get.toNamed(
@@ -206,13 +207,13 @@ class DueCollectionReportView extends StatelessWidget {
                                   return showScaffoldToast(
                                     context: context,
                                     message:
-                                        'Unable to generate pdf! please try again.',
+                                        LangKeys.unableToGeneratePdfPleaseTryAgain.tr,
                                   );
                                 }
 
                                 await Share.shareXFiles(
                                   [XFile(_path)],
-                                  text: 'Due Collection Report',
+                                  text: LangKeys.dueCollectionReport.tr,
                                 );
                               },
                             ),

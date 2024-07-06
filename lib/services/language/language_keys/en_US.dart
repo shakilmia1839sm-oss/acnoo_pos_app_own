@@ -659,4 +659,7 @@ Map<String, String> _en_US = {
   LangKeys.supplierDue: "Supplier Due",
   LangKeys.noDataFound: "No data found!",
   LangKeys.allParties: "All Parties",
+  LangKeys.dueCollectionReport: "Due Collection Report",
+  LangKeys.customer: "Customer",
+  LangKeys.collection: "Collection",
 };

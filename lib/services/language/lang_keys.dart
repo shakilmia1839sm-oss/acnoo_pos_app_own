@@ -684,4 +684,7 @@ abstract class LangKeys {
   static const supplierDue = "Supplier Due";
   static const noDataFound = "No data found!";
   static const allParties = "All Parties";
+  static const dueCollectionReport = "Due Collection Report";
+  static const customer = "Customer";
+  static const collection = "Collection";
 }
