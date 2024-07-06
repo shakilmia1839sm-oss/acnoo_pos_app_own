@@ -69,6 +69,7 @@ class InvoicePrintSettingController extends GetxController {
     }
   }
 
+  String? defaultPreview;
   //-----------Providers----------//
 
   bool fromTransaction = true;
@@ -188,6 +189,8 @@ class InvoicePrintSettingController extends GetxController {
         drawerSettings[key] = Map<String, dynamic>.from(value);
       }
     });
+    defaultPreview =
+        drawerSettings['printer_settings']?['default_preview'] ?? 'A4';
 
     if (fromTransaction) {
       final _pdfPath = Get.arguments?['pdfPath'];
@@ -195,7 +198,9 @@ class InvoicePrintSettingController extends GetxController {
         pdfPath = _pdfPath;
       } else {
         _getData(fromTransaction).then((_) async {
-          pdfPath = await handleGeneratingInvoice();
+          if (defaultPreview == 'A4') {
+            pdfPath = await handleGeneratingInvoice();
+          }
         }).then((_) {
           isLoading(false);
           update();
@@ -206,51 +211,60 @@ class InvoicePrintSettingController extends GetxController {
     super.onInit();
   }
 
-  void printPdf() async {
-    if (pdfPath != null) {
-      final file = File(pdfPath!);
-      final bytes = await file.readAsBytes();
-      await Printing.layoutPdf(
-        onLayout: (PdfPageFormat format) async => bytes,
-      );
+  void getPDF() async {
+    if (pdfPath == null) {
+      try {
+        final _newPath = await handleGeneratingInvoice();
+        if (_newPath == null) {
+          return showScaffoldToast(
+            context: Get.context!,
+            message: "Unable to generate pdf! please try again.",
+          );
+        } else {
+          return _printPdf(_newPath);
+        }
+      } catch (e) {
+        return showScaffoldToast(
+          context: Get.context!,
+          message: "Unable to generate pdf! please try again.",
+        );
+      }
     } else {
-      showScaffoldToast(
-          context: Get.context!, message: "No PDF found to print");
+      return _printPdf(pdfPath!);
     }
   }
 
+  Future<void> _printPdf(String filePath) async {
+    final file = File(filePath);
+    final bytes = await file.readAsBytes();
+    await Printing.layoutPdf(
+      onLayout: (PdfPageFormat format) async => bytes,
+    );
+  }
+
   getInvoiceData() {
-    switch (invoiceType) {
-      case AcnooInvoiceType.SALE:
-        return imh.convertToInvoiceModel(
+    return switch (invoiceType) {
+      AcnooInvoiceType.SALE => imh.convertToInvoiceModel(
           userInfo!,
           saleData: saleInvoice,
-        );
-        break;
-      case AcnooInvoiceType.SALERETURN:
-        return imh.convertToInvoiceModel(
+        ),
+      AcnooInvoiceType.SALERETURN => imh.convertToInvoiceModel(
           userInfo!,
           saleReturn: saleReturnInvoice,
-        );
-        break;
-      case AcnooInvoiceType.PURCHASE:
-        return imh.convertToInvoiceModel(
+        ),
+      AcnooInvoiceType.PURCHASE => imh.convertToInvoiceModel(
           userInfo!,
           purchaseData: purchaseInvoice,
-        );
-        break;
-      case AcnooInvoiceType.PURCHASERETURN:
-        return imh.convertToInvoiceModel(
+        ),
+      AcnooInvoiceType.PURCHASERETURN => imh.convertToInvoiceModel(
           userInfo!,
           purchaseReturn: purchaseReturnInvoice,
-        );
-        break;
-      case AcnooInvoiceType.DUE:
-        return imh.convertToReceiptModel(
+        ),
+      AcnooInvoiceType.DUE => imh.convertToReceiptModel(
           userInfo!,
           dueInvoice: multiDueInvoice,
-        );
-    }
+        ),
+    };
   }
 }
 

@@ -86,7 +86,7 @@ class InvoicePrintSettingView extends StatelessWidget {
                 child: Expanded(
                   child: InkWell(
                     onTap: () {
-                      controller.printPdf();
+                      controller.getPDF();
                       // Get.toNamed(
                       //   '/print-invoice',
                       //   arguments: {
@@ -235,8 +235,7 @@ class InvoicePrintSettingView extends StatelessWidget {
         body: AcnooScaffoldContainer(
           child: controller.isLoading.value
               ? SizedBox.shrink()
-              : switch (controller
-                  .drawerSettings['printer_settings']!['default_preview']) {
+              : switch (controller.defaultPreview) {
                   "A4" =>
                     _getA4Preview(controller, !controller.fromTransaction),
                   "THERMAL" => AcnooThermalPrintPreview(controller: controller),
