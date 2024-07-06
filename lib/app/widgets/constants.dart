@@ -2,16 +2,19 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
-import 'package:dropdown_button2/dropdown_button2.dart';
-import 'package:electronics_pos/services/storage_service/local_storage_service.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
+
+import 'package:dropdown_button2/dropdown_button2.dart';
 import 'package:flutter_keyboard_visibility/flutter_keyboard_visibility.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 import 'package:path/path.dart' as path;
 import 'package:unicons/unicons.dart';
+
+import '../../core/helpers/extensions.dart';
+import '../../services/storage_service/local_storage_service.dart';
 
 class AcnooAppColors {
   static const k01 = Color(0xff567DF4);
@@ -257,6 +260,20 @@ class AcnooUtils {
       "3" => "Retailer",
       "4" => "Wholesaler",
       _ => "N/A"
+    };
+  }
+
+  static String getPaymentType(dynamic id) {
+    return switch (id.toString().trim()) {
+      "1" => "Cash",
+      "2" => "Bank",
+      "3" => "Cheque",
+      "4" => "Mobile Banking",
+      "5" => "Loan",
+      "6" => "Due",
+      "7" => "Wallet",
+      "8" => "Credit",
+      _ => id.toString().trim().toTitleCase,
     };
   }
 }
