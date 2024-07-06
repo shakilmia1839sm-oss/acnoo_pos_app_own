@@ -679,7 +679,7 @@ abstract class LangKeys {
   static const stockList = "Stock List";
   static const itemQuantity = "Items Qty";
 
-  ///-------------Due Report--------------
+  ///-------------Report--------------
   static const customerDue = "Customer Due";
   static const supplierDue = "Supplier Due";
   static const noDataFound = "No data found!";
@@ -687,4 +687,9 @@ abstract class LangKeys {
   static const dueCollectionReport = "Due Collection Report";
   static const customer = "Customer";
   static const collection = "Collection";
+  static const saleAmount = "Sale Amount";
+  static const saleType = "Sale Type";
+  static const allSale = "All Sale";
+  static const paidSale = "Paid Sale";
+  static const returnSale = "Return Sale";
 }

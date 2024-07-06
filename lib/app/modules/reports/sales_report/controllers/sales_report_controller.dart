@@ -1,4 +1,5 @@
 import 'package:electronics_pos/app/widgets/common_widgets.dart';
+import 'package:electronics_pos/services/language/lang_keys.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
@@ -25,11 +26,11 @@ class SalesReportController extends GetxController {
   String? selectedSaleType;
 
   Map<String, dynamic> filters = <String, dynamic>{
-    'All Sale': null,
-    'Paid Sale': 'Paid',
-    'Due Sale': 'Due',
+    LangKeys.allSale.tr: null,
+    LangKeys.paidSale.tr: 'Paid',
+    LangKeys.dueSale.tr: 'Due',
     // 'Loan Sale': 'Loan',
-    'Return Sale': 'Return',
+    LangKeys.returnSale.tr: 'Return',
   };
 
   //------------Sales List Pagination Properties------------//
@@ -100,10 +101,10 @@ class SalesReportController extends GetxController {
     if (_data == null) {
       return showScaffoldToast(
         context: Get.context!,
-        message: "Unable to generate report! please try again.",
+        message: LangKeys.unableToGeneratePdfPleaseTryAgain.tr,
       );
     }
-    await Share.shareXFiles([XFile(_data)], text: 'Sales Report');
+    await Share.shareXFiles([XFile(_data)], text: LangKeys.saleReport.tr);
   }
 
   Future<void> getPdfSaleReportExcel() async {
@@ -120,10 +121,10 @@ class SalesReportController extends GetxController {
     if (_data == null) {
       return showScaffoldToast(
         context: Get.context!,
-        message: "Unable to generate report! please try again.",
+        message: LangKeys.unableToGeneratePdfPleaseTryAgain.tr,
       );
     }
-    await Share.shareXFiles([XFile(_data)], text: 'Purchase Report');
+    await Share.shareXFiles([XFile(_data)], text: LangKeys.saleReport.tr);
   }
   //------------Sales List Pagination Properties------------//
 

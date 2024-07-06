@@ -654,7 +654,7 @@ Map<String, String> _en_US = {
   LangKeys.stockList: "Stock List",
   LangKeys.itemQuantity: "Items Qty",
 
-  ///-----------due report---------------
+  ///-----------report---------------
   LangKeys.customerDue: "Customer Due",
   LangKeys.supplierDue: "Supplier Due",
   LangKeys.noDataFound: "No data found!",
@@ -662,4 +662,9 @@ Map<String, String> _en_US = {
   LangKeys.dueCollectionReport: "Due Collection Report",
   LangKeys.customer: "Customer",
   LangKeys.collection: "Collection",
+  LangKeys.saleAmount: "Sale Amount",
+  LangKeys.saleType: "Sale Type",
+  LangKeys.allSale: "All Sale",
+  LangKeys.paidSale: "Paid Sale",
+  LangKeys.returnSale: "Return Sale",
 };
