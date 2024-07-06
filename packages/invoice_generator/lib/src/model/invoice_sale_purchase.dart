@@ -87,6 +87,7 @@ class InvoiceItemPDFModel {
   final List<String>? serialNo;
   final String? warranty;
   final num? discount;
+  final bool isPercentDiscount;
   final int? quantity;
   final num? unitPrice;
   final num? subtotalAmount;
@@ -95,6 +96,7 @@ class InvoiceItemPDFModel {
     this.serialNo,
     this.warranty,
     this.discount,
+    required this.isPercentDiscount,
     this.quantity,
     this.unitPrice,
     this.subtotalAmount,

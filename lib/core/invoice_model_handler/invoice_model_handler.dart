@@ -241,6 +241,7 @@ SalePurcahsePDFModel? convertToInvoiceModel(
                   unitPrice: item.salePrice,
                   subtotalAmount: item.totalPrice,
                   discount: item.discount,
+                  isPercentDiscount: _checkIfPercentDiscount(item.discountType),
                   serialNo: [
                     ...(item.serialNo ?? []),
                     ...(item.saleFreeSerialNo ?? []),
@@ -260,6 +261,7 @@ SalePurcahsePDFModel? convertToInvoiceModel(
                   unitPrice: item.salePrice,
                   subtotalAmount: item.totalPrice,
                   discount: item.discount,
+                  isPercentDiscount: _checkIfPercentDiscount(item.discountType),
                   serialNo: item.serialNo,
                   warranty: item.warranty,
                 );
@@ -277,6 +279,7 @@ SalePurcahsePDFModel? convertToInvoiceModel(
                   unitPrice: item.purchasePrice,
                   subtotalAmount: item.totalPrice,
                   discount: item.discount,
+                  isPercentDiscount: _checkIfPercentDiscount(item.discountType),
                   serialNo: item.serialNo,
                   warranty: item.productStock?.product?.warranty?.name,
                 );
@@ -294,6 +297,7 @@ SalePurcahsePDFModel? convertToInvoiceModel(
                   unitPrice: item.purchasePrice,
                   subtotalAmount: item.totalPrice,
                   discount: item.discount,
+                  isPercentDiscount: _checkIfPercentDiscount(item.discountType),
                   serialNo: item.serialNo,
                   warranty: item.warranty,
                 );
@@ -363,6 +367,7 @@ StockTransferHeaderPDFModel? convertTransferInvoiceModel(
         subtotalAmount: (item.quantity ?? 0) * (item.purchasePrice ?? 0),
         serialNo: item.serialNo,
         discount: item.discount,
+        isPercentDiscount: _checkIfPercentDiscount(item.discountType),
         unitPrice: item.purchasePrice,
       );
     }).toList(),
@@ -443,4 +448,11 @@ List<String> getCollectedFrom(List<DueInvoice?>? dueInvoice) {
   });
 
   return _invoices;
+}
+
+bool _checkIfPercentDiscount(String? discountType) {
+  return switch (discountType?.trim().toLowerCase()) {
+    'fixed' => false,
+    _ => true,
+  };
 }

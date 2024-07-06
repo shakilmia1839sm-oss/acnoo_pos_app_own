@@ -2,6 +2,7 @@ import 'dart:typed_data' show Uint8List;
 import 'dart:ui';
 
 import 'package:flutter/material.dart';
+
 import 'package:http/http.dart' as http;
 import 'package:intl/intl.dart';
 import 'package:pdf/pdf.dart';
@@ -538,7 +539,7 @@ class __InvoiceItemsTable extends pw.StatelessWidget {
             (nfu.addCommaSeparator(_item?.quantity ?? 0)),
             "$currency ${(nfu.addCommaSeparator(_item?.unitPrice ?? 0))}",
             if (showItemDiscount)
-              "$currency ${(nfu.addCommaSeparator(_item?.discount ?? 0))}",
+              "${_item!.isPercentDiscount ? '' : "$currency "}${(nfu.addCommaSeparator(_item.discount ?? 0))}${_item.isPercentDiscount ? ' %' : ""}",
             "$currency ${(nfu.addCommaSeparator(_item?.subtotalAmount ?? 0))}",
           ];
         })
