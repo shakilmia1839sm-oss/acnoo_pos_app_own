@@ -1,17 +1,14 @@
 import 'package:flutter/material.dart';
-
 import 'package:get/get.dart';
 import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
 import 'package:intl/intl.dart';
 import 'package:invoice_generator/invoice_generator.dart';
-import '../../../../../../core/invoice_model_handler/invoice_model_handler.dart'
-    as imh;
+import '../../../../../../core/invoice_model_handler/invoice_model_handler.dart' as imh;
 import '../../../../../data/business/business_settings/business_settings_repo.dart';
 import '../../../../../data/business/sales/sale/return_sales_model.dart' as rsm;
 import '../../../../../data/business/sales/sale/sales_repo.dart';
 import '../../../../../data/products/purchase/purchase_repo.dart';
-import '../../../../../data/products/purchase/purchase_return_list_model.dart'
-    as prlm;
+import '../../../../../data/products/purchase/purchase_return_list_model.dart' as prlm;
 import '../../../../../data/user_info/user_info_repo.dart';
 import '../../../../../widgets/helper_widgets/loading_widget.dart';
 

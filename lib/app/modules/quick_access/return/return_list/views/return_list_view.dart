@@ -1,16 +1,13 @@
 import 'package:flutter/material.dart';
-
 import 'package:feather_icons/feather_icons.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
 import 'package:share_plus/share_plus.dart';
 
-import 'package:electronics_pos/services/language/lang_keys.dart';
-
+import '../../../../../../services/language/lang_keys.dart';
 import '../../../../../data/business/sales/sale/return_sales_model.dart' as rSm;
-import '../../../../../data/products/purchase/purchase_return_list_model.dart'
-    as prlm;
+import '../../../../../data/products/purchase/purchase_return_list_model.dart' as prlm;
 import '../../../../../widgets/common_widgets.dart';
 import '../../../../../widgets/constants.dart';
 import '../../../../../widgets/helper_widgets/acnoo_date_filter_dropdown.dart';
@@ -163,16 +160,16 @@ class ReturnListView extends StatelessWidget {
                           if (_path != null) {
                             final result = await Share.shareXFiles(
                               [XFile(_path)],
-                              text: 'Invoice',
+                              text: LangKeys.invoice.tr,
                             );
 
                             if (result.status == ShareResultStatus.success) {
-                              print('Thank you for sharing the invoice!');
+                              print(LangKeys.thankYouForSharingThisInvoice.tr);
                             }
                           } else {
                             return showScaffoldToast(
                               context: context,
-                              message: 'Something went wrong, please try again',
+                              message: LangKeys.someThingWentWrongPleaseTryAgain.tr,
                             );
                           }
                         },
@@ -268,7 +265,7 @@ class ReturnListView extends StatelessWidget {
                             );
 
                             if (result.status == ShareResultStatus.success) {
-                              print('Thank you for sharing the invoice!');
+                              print(LangKeys.thankYouForSharingThisInvoice.tr);
                             }
                           } else {
                             return showScaffoldToast(
