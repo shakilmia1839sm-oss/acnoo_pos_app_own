@@ -179,7 +179,7 @@ class DueListReportController extends GetxController {
         message: LangKeys.unableToGeneratePdfPleaseTryAgain.tr,
       );
     }
-    await Share.shareXFiles([XFile(_data)], text: LangKeys.profitAndLossReports.tr);
+    await Share.shareXFiles([XFile(_data)], text: LangKeys.dueReport.tr);
   }
 
   @override

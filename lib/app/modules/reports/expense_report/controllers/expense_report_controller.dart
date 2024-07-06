@@ -104,7 +104,7 @@ class ExpenseReportController extends GetxController {
         message: LangKeys.unableToGeneratePdfPleaseTryAgain.tr,
       );
     }
-    await Share.shareXFiles([XFile(_data)], text: LangKeys.profitAndLossReports.tr);
+    await Share.shareXFiles([XFile(_data)], text: LangKeys.expenseReport.tr);
   }
 
   Future<void> getExpenseListReport() async {
