@@ -649,4 +649,8 @@ Map<String, String> _en_US = {
   LangKeys.insufficientFreeQuantity: "Insufficient free quantity",
   LangKeys.pleaseEnterSalePrice: "Please enter sales price",
   LangKeys.discountSalePrice: "Discount Sales Price",
+
+  ///--------------------stock list---------------------------
+  LangKeys.stockList: "Stock List",
+  LangKeys.itemQuantity: "Items Qty",
 };

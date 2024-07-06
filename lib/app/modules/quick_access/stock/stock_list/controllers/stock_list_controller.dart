@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:share_plus/share_plus.dart';
 
+import '../../../../../../services/language/lang_keys.dart';
 import '../../../../../../services/document_generator/excel_report_generator.dart';
 import '../../../../../data/products/category/categories_repo.dart';
 import '../../../../../data/products/products/products_model.dart'
@@ -120,9 +121,9 @@ class StockListController extends GetxController {
     if (_data == null) {
       return showScaffoldToast(
         context: Get.context!,
-        message: "Unable to generate report! please try again.",
+        message: LangKeys.unableToGeneratePdfPleaseTryAgain.tr,
       );
     }
-    await Share.shareXFiles([XFile(_data)], text: 'Purchase Report');
+    await Share.shareXFiles([XFile(_data)], text: LangKeys.purchaseReport.tr);
   }
 }

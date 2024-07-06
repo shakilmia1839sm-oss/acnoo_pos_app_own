@@ -674,4 +674,8 @@ abstract class LangKeys {
   static const pleaseEnterSalePrice = "Please enter sales price";
   static const discountSalePrice = "Discount Sales Price";
   static const per = "Discount Sales Price";
+
+  ///-----------------stock list-------------------
+  static const stockList = "Stock List";
+  static const itemQuantity = "Items Qty";
 }

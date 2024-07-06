@@ -3,6 +3,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:share_plus/share_plus.dart';
 
+import '../../../../../../services/language/lang_keys.dart';
 import '../../../../../widgets/common_widgets.dart';
 import '../../../../../widgets/empty_view.dart';
 import '../../../../../widgets/helper_widgets/acnoo_filter_bottom_sheet.dart';
@@ -19,7 +20,7 @@ class StockListView extends StatelessWidget {
     return GetBuilder<StockListController>(
       builder: (controller) => Scaffold(
         appBar: AppBar(
-          title: Text(Get.arguments?['appbarTitle'] ?? 'Stock List'),
+          title: Text(Get.arguments?['appbarTitle'] ?? LangKeys.stockList.tr),
           actions: [
             Padding(
               padding: REdgeInsets.symmetric(horizontal: 20, vertical: 16),
@@ -35,14 +36,14 @@ class StockListView extends StatelessWidget {
                       if (_pdfPath == null) {
                         showScaffoldToast(
                           context: context,
-                          message: 'Something went wrong, please try again',
+                          message: LangKeys.someThingWentWrongPleaseTryAgain.tr,
                         );
                         return;
                       }
 
                       await Share.shareXFiles(
                         [XFile(_pdfPath)],
-                        text: 'Stock Report',
+                        text: LangKeys.stockReport.tr,
                       );
                     },
                   ),
@@ -93,7 +94,7 @@ class StockListView extends StatelessWidget {
                     Expanded(
                       child: OverviewContainer(
                         amount: controller.itemQty.value,
-                        title: "Items Qty",
+                        title: LangKeys.itemQuantity.tr,
                         bgColor: Color(0xffFFECD7),
                         showDollaSign: false,
                       ),
@@ -102,7 +103,7 @@ class StockListView extends StatelessWidget {
                     Expanded(
                       child: OverviewContainer(
                         amount: controller.stockValue.value,
-                        title: "Stock Value",
+                        title: LangKeys.stockValue.tr,
                         bgColor: Color(0xffD7FFEE),
                       ),
                     ),
@@ -110,7 +111,7 @@ class StockListView extends StatelessWidget {
                     Expanded(
                       child: OverviewContainer(
                         amount: controller.lowStock.value,
-                        title: "Low Stock",
+                        title: LangKeys.lowStock.tr,
                         bgColor: Color(0xffFFD9D9),
                         showDollaSign: false,
                       ),
@@ -132,9 +133,9 @@ class StockListView extends StatelessWidget {
                   builder: (context) => AcnooFilterBottomSheet(
                     filters: [
                       AcnooCustomFilters(
-                        title: 'Category',
+                        title: LangKeys.category.tr,
                         filterItems: [
-                          DropdownMenuItem(child: Text('All'), value: -1),
+                          DropdownMenuItem(child: Text(LangKeys.all.tr), value: -1),
                           ...controller.categoryRepo.categories.map(
                             (category) => DropdownMenuItem(
                               child: Text(category.name),
@@ -161,7 +162,7 @@ class StockListView extends StatelessWidget {
           ).marginSymmetric(horizontal: 20, vertical: 16),
           child: ObxValue(
             (productList) => productList.isEmpty
-                ? AcnooEmptyScreen(yourMsg: 'No Product Found')
+                ? AcnooEmptyScreen(yourMsg: LangKeys.noProductFound.tr)
                 : ListView.builder(
                     itemCount: productList.length,
                     itemBuilder: (context, index) {
