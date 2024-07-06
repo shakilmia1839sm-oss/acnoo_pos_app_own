@@ -678,4 +678,10 @@ abstract class LangKeys {
   ///-----------------stock list-------------------
   static const stockList = "Stock List";
   static const itemQuantity = "Items Qty";
+
+  ///-------------Due Report--------------
+  static const customerDue = "Customer Due";
+  static const supplierDue = "Supplier Due";
+  static const noDataFound = "No data found!";
+  static const allParties = "All Parties";
 }

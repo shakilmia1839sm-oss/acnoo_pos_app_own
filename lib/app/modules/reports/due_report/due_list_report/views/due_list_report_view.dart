@@ -3,6 +3,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:gap/gap.dart';
 import 'package:get/get.dart';
 
+import '../../../../../../services/language/lang_keys.dart';
 import '../../../../../../core/helpers/extensions.dart';
 import '../../../../../widgets/common_widgets.dart';
 import '../../../../../widgets/constants.dart';
@@ -20,7 +21,7 @@ class DueListReportView extends StatelessWidget {
       init: DueListReportController(),
       builder: (controller) => Scaffold(
         appBar: AppBar(
-          title: const Text('Due Report'),
+          title:  Text(LangKeys.dueReport.tr),
           actions: [
             Padding(
               padding: REdgeInsets.symmetric(horizontal: 20, vertical: 16),
@@ -52,7 +53,7 @@ class DueListReportView extends StatelessWidget {
                   Expanded(
                     child: OverviewContainer(
                       amount: controller.salesDue,
-                      title: 'Customer Due',
+                      title: LangKeys.customerDue.tr,
                       bgColor: Color(0xffFFD9D9),
                     ),
                   ),
@@ -60,7 +61,7 @@ class DueListReportView extends StatelessWidget {
                   Expanded(
                     child: OverviewContainer(
                       amount: controller.purchaseDue,
-                      title: 'Supplier Due',
+                      title: LangKeys.supplierDue.tr,
                       bgColor: Color(0xffD7FFEE),
                     ),
                   ),
@@ -106,7 +107,7 @@ class DueListReportView extends StatelessWidget {
           child: controller.isLoading.value
               ? Center(child: CircularProgressIndicator())
               : controller.duePartyList.isEmpty
-                  ? AcnooEmptyScreen(yourMsg: 'No data found!')
+                  ? AcnooEmptyScreen(yourMsg: LangKeys.noDataFound.tr)
                   : ListView.builder(
                       itemCount: controller.duePartyList.length,
                       itemBuilder: (context, index) {
@@ -162,11 +163,11 @@ class DueListReportView extends StatelessWidget {
             children: [
               Text(
                 switch (partyType) {
-                  1 => 'Supplier',
-                  2 => 'Dealer',
-                  3 => 'Retailer',
-                  4 => 'Wholesaler',
-                  _ => 'Retailer',
+                  1 => LangKeys.supplier.tr,
+                  2 => LangKeys.dealer.tr,
+                  3 => LangKeys.retailer.tr,
+                  4 => LangKeys.wholeSeller.tr,
+                  _ => LangKeys.retailer.tr,
                 },
                 style: Theme.of(context).textTheme.bodySmall?.copyWith(
                       color: switch (partyType) {
@@ -179,7 +180,7 @@ class DueListReportView extends StatelessWidget {
                     ),
               ),
               Text(
-                'Total Due',
+                LangKeys.totalDue.tr,
                 style: Theme.of(context).textTheme.bodySmall?.copyWith(
                       color: AcnooAppColors.k05,
                     ),

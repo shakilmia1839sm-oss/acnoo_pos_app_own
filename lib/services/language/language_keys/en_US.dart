@@ -653,4 +653,10 @@ Map<String, String> _en_US = {
   ///--------------------stock list---------------------------
   LangKeys.stockList: "Stock List",
   LangKeys.itemQuantity: "Items Qty",
+
+  ///-----------due report---------------
+  LangKeys.customerDue: "Customer Due",
+  LangKeys.supplierDue: "Supplier Due",
+  LangKeys.noDataFound: "No data found!",
+  LangKeys.allParties: "All Parties",
 };

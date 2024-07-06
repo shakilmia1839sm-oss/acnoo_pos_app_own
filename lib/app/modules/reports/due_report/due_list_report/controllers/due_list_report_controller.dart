@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:share_plus/share_plus.dart';
 
+import '../../../../../../services/language/lang_keys.dart';
 import '../../../../../../services/document_generator/excel_report_generator.dart';
 import '../../../../../data/business/due_list/due_list_model.dart';
 import '../../../../../data/business/due_list/due_list_repo.dart';
@@ -20,11 +21,11 @@ class DueListReportController extends GetxController {
   String? selectedFilter;
   //Filter By Frequency
   Map<String, dynamic> filters = <String, dynamic>{
-    "All Parties": null,
-    "Supplier": "1",
-    "Dealer": "2",
-    "Retailer": "3",
-    "Wholesaler": "4",
+    LangKeys.allParties.tr: null,
+    LangKeys.supplier.tr: "1",
+    LangKeys.dealer.tr: "2",
+    LangKeys.retailer.tr: "3",
+    LangKeys.wholeSeller.tr: "4",
   };
   //------------Sales List Filter Properties------------//
 
@@ -155,10 +156,10 @@ class DueListReportController extends GetxController {
     if (_data == null) {
       return showScaffoldToast(
         context: Get.context!,
-        message: "Unable to generate report! please try again.",
+        message: LangKeys.unableToGeneratePdfPleaseTryAgain.tr,
       );
     }
-    await Share.shareXFiles([XFile(_data)], text: 'Due Report');
+    await Share.shareXFiles([XFile(_data)], text: LangKeys.dueReport.tr);
   }
 
   Future<void> getDueListReportExcel() async {
@@ -175,10 +176,10 @@ class DueListReportController extends GetxController {
     if (_data == null) {
       return showScaffoldToast(
         context: Get.context!,
-        message: "Unable to generate report! please try again.",
+        message: LangKeys.unableToGeneratePdfPleaseTryAgain.tr,
       );
     }
-    await Share.shareXFiles([XFile(_data)], text: 'Loss/Profit Report');
+    await Share.shareXFiles([XFile(_data)], text: LangKeys.profitAndLossReports.tr);
   }
 
   @override
