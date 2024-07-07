@@ -1,7 +1,8 @@
+import 'package:flutter/material.dart';
+
 import 'package:atlas_icons/atlas_icons.dart';
 import 'package:dropdown_button2/dropdown_button2.dart';
 import 'package:feather_icons/feather_icons.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:iconly/iconly.dart';
@@ -107,92 +108,94 @@ class SettingsView extends StatelessWidget {
     };
     return GetBuilder<SettingsController>(
       init: SettingsController(),
-      builder: (controller) => LayoutBuilder(
-        builder: (context, constraints) {
-          // final _size = constraints.biggest;
+      builder: (controller) => Scaffold(
+        appBar: AppBar(title: const Text('Settings')),
+        body: AcnooScaffoldContainer(
+          child: SingleChildScrollView(
+            padding: const EdgeInsets.only(top: 8),
+            child: Column(
+              children: _settingsList.entries.map(
+                (navItem) {
+                  final _isUtil = (navItem.value['tileType'] as _TileType) ==
+                      _TileType.util;
 
-          return Scaffold(
-            appBar: AppBar(title: const Text('Settings')),
-            body: AcnooScaffoldContainer(
-              child: SingleChildScrollView(
-                padding: const EdgeInsets.only(top: 8),
-                child: Column(
-                  children: _settingsList.entries.map(
-                    (navItem) {
-                      final _isUtil =
-                          (navItem.value['tileType'] as _TileType) ==
-                              _TileType.util;
+                  final _leftFlex = _isUtil ? 5 : 12;
+                  final _rightFlex = _isUtil ? 6 : 1;
 
-                      final _leftFlex = _isUtil ? 5 : 12;
-                      final _rightFlex = _isUtil ? 6 : 1;
+                  return navItem.value['navigation'] == null
+                      ? const SizedBox.shrink()
+                      : InkWell(
+                          onTap: () async {
+                            if (_isUtil) return;
 
-                      return navItem.value['navigation'] == null
-                          ? SizedBox.shrink()
-                          : Container(
-                              decoration: BoxDecoration(
-                                border: Border(
-                                  bottom: BorderSide(
-                                    color: AcnooAppColors.kLine,
-                                  ),
+                            await Get.toNamed(
+                              navItem.value["navigation"],
+                              arguments: navItem.value["arguments"],
+                            );
+                          },
+                          child: Container(
+                            decoration: BoxDecoration(
+                              border: Border(
+                                bottom: BorderSide(
+                                  color: AcnooAppColors.kLine,
                                 ),
                               ),
-                              padding: REdgeInsets.symmetric(
-                                horizontal: 20,
-                                vertical: 10,
-                              ),
-                              child: Row(
-                                mainAxisAlignment:
-                                    MainAxisAlignment.spaceBetween,
-                                children: [
-                                  Expanded(
-                                    flex: _leftFlex,
-                                    child: Row(
-                                      children: [
-                                        RSizedBox.square(
-                                          child: CircleAvatar(
-                                            foregroundColor:
-                                                navItem.value['color'],
-                                            backgroundColor: navItem
-                                                .value['color']
-                                                ?.withOpacity(0.15),
-                                            child: Icon(navItem.value['icon']),
-                                          ),
+                            ),
+                            padding: REdgeInsets.symmetric(
+                              horizontal: 20,
+                              vertical: 10,
+                            ),
+                            child: Row(
+                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                              children: [
+                                Expanded(
+                                  flex: _leftFlex,
+                                  child: Row(
+                                    children: [
+                                      RSizedBox.square(
+                                        child: CircleAvatar(
+                                          foregroundColor:
+                                              navItem.value['color'],
+                                          backgroundColor: navItem
+                                              .value['color']
+                                              ?.withOpacity(0.15),
+                                          child: Icon(navItem.value['icon']),
                                         ),
-                                        const RSizedBox(width: 10),
-                                        Expanded(
-                                          child: Text(
-                                            navItem.key,
-                                            style: Theme.of(context)
-                                                .textTheme
-                                                .titleSmall
-                                                ?.copyWith(
-                                                  fontWeight: FontWeight.w500,
-                                                ),
-                                          ),
-                                        )
-                                      ],
-                                    ),
+                                      ),
+                                      const RSizedBox(width: 10),
+                                      Expanded(
+                                        child: Text(
+                                          navItem.key,
+                                          style: Theme.of(context)
+                                              .textTheme
+                                              .titleSmall
+                                              ?.copyWith(
+                                                fontWeight: FontWeight.w500,
+                                              ),
+                                        ),
+                                      )
+                                    ],
                                   ),
-                                  Flexible(
-                                    flex: _rightFlex,
-                                    child: !_isUtil
-                                        ? const Icon(FeatherIcons.chevronRight)
-                                        : _buildUtil(
-                                            context,
-                                            navItem.key,
-                                            controller,
-                                          ),
-                                  )
-                                ],
-                              ),
-                            );
-                    },
-                  ).toList(),
-                ),
-              ),
+                                ),
+                                Flexible(
+                                  flex: _rightFlex,
+                                  child: !_isUtil
+                                      ? const Icon(FeatherIcons.chevronRight)
+                                      : _buildUtil(
+                                          context,
+                                          navItem.key,
+                                          controller,
+                                        ),
+                                )
+                              ],
+                            ),
+                          ),
+                        );
+                },
+              ).toList(),
             ),
-          );
-        },
+          ),
+        ),
       ),
     );
   }
