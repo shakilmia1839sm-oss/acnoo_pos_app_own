@@ -175,6 +175,7 @@ class AcnooLogo {
   }
 }
 
+// Common Utils
 class AcnooUtils {
   static final _box = Get.find<AcnooLocalStorageService>();
   static final _storageKeys = AcnooLocalStorageKeys();
@@ -263,6 +264,16 @@ class AcnooUtils {
     };
   }
 
+  static Color getPartyRoleColor(String? role) {
+    return switch (role) {
+      'Supplier' || '1' => AcnooAppColors.kPrimary,
+      'Dealer' || '2' => AcnooAppColors.k07,
+      'Retailer' || '3' => AcnooAppColors.k09,
+      'Wholesaler' || '4' => AcnooAppColors.k06,
+      _ => Colors.black,
+    };
+  }
+
   static String getPaymentType(dynamic id) {
     return switch (id.toString().trim()) {
       "1" => "Cash",
@@ -276,6 +287,12 @@ class AcnooUtils {
       _ => id.toString().trim().toTitleCase,
     };
   }
+}
+
+// Global Spacing
+class AcnooGlobalSpacing {
+  static final double screeXPadding = 12.0;
+  static final double screeYPadding = 16.0;
 }
 
 // Dropdown Decoration
