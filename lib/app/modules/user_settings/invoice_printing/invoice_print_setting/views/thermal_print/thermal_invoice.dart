@@ -46,32 +46,13 @@ class AcnooThermalPrintPreview extends StatelessWidget {
 
               // Invoice Header
               __THInvoiceHeader(
-                customerName: controller.saleInvoice?.party?.name ??
-                    controller.purchaseInvoice?.party?.name ??
-                    (controller.dueInvoice?.party?.name ??
-                        controller.dueInvoice?.party?.name),
-                customerMobile: controller.saleInvoice?.party?.phone ??
-                    controller.purchaseInvoice?.party?.phone ??
-                    (controller.dueInvoice?.party?.phone ??
-                        controller.dueInvoice?.party?.phone),
-                invoiceNumber: controller.saleInvoice?.invoice ??
-                    controller.purchaseInvoice?.invoice ??
-                    controller.dueInvoice?.invoice,
-                invoiceDate: DateFormat('dd/MM/yyyy').format(
-                  controller.purchaseInvoice?.purchaseDate ??
-                      controller.saleInvoice?.saleDate ??
-                      DateTime.now(),
-                ),
-                paymentType: switch (controller.saleInvoice?.paymentTypeId ??
-                    controller.purchaseInvoice?.paymentTypeId) {
-                  1 => "Cash",
-                  2 => "Bank",
-                  3 => "Cheque",
-                  4 => "Mobile Banking",
-                  5 => "Loan",
-                  _ => "Cash"
-                },
-                salesBy: controller.userInfo?.name,
+                customerName: _getInvoiceInfo()['customerName'],
+                customerMobile: _getInvoiceInfo()['customerMobile'],
+                invoiceNumber: _getInvoiceInfo()['invoiceNumber'],
+                invoiceDate: _getInvoiceInfo()['invoiceDate'],
+                paymentType: _getInvoiceInfo()['paymentType'],
+                salesBy: _getInvoiceInfo()['salesBy'],
+                invoiceType: controller.invoiceType,
               ),
 
               // Invoice Items & Amount Calculations
@@ -92,59 +73,40 @@ class AcnooThermalPrintPreview extends StatelessWidget {
                 AcnooInvoiceType.SALERETURN ||
                 AcnooInvoiceType.PURCHASERETURN =>
                   __THInvoiceItems(
-                    itemNames: controller.saleInvoice?.saleDetails
-                            ?.map((sale) => sale.productStock?.product?.name)
-                            .toList() ??
-                        controller.purchaseInvoice?.purchaseDetails
-                            ?.map((purchase) =>
-                                purchase.productStock?.product?.name)
-                            .toList() ??
-                        [],
-                    itemPrices: controller.saleInvoice?.saleDetails
-                            ?.map((sale) => sale.salePrice ?? 0)
-                            .toList() ??
-                        controller.purchaseInvoice?.purchaseDetails
-                            ?.map((purchase) => purchase.purchasePrice ?? 0)
-                            .toList() ??
-                        [],
-                    itemQuantities: controller.saleInvoice?.saleDetails
-                            ?.map((sale) => sale.quantity ?? 0)
-                            .toList() ??
-                        controller.purchaseInvoice?.purchaseDetails
-                            ?.map((purchase) => purchase.quantity ?? 0)
-                            .toList() ??
-                        [],
-                    itemSubtotals: controller.saleInvoice?.saleDetails
-                            ?.map((sale) => sale.totalPrice ?? 0)
-                            .toList() ??
-                        controller.purchaseInvoice?.purchaseDetails
-                            ?.map((purchase) => purchase.totalPrice ?? 0)
-                            .toList() ??
-                        [],
+                    itemNames: _getItemInfo().$1,
+                    itemQuantities: _getItemInfo().$2,
+                    itemPrices: _getItemInfo().$3,
+                    itemSubtotals: _getItemInfo().$4,
                     invoiceSubtotal: controller.saleInvoice?.totalAmount ??
                         controller.purchaseInvoice?.totalAmount ??
+                        controller.saleReturnInvoice?.totalAmount ??
+                        controller.purchaseReturnInvoice?.totalAmount ??
                         0,
                     invoiceDiscount: controller.saleInvoice?.discount ??
                         controller.purchaseInvoice?.discount ??
+                        controller.saleReturnInvoice?.discount ??
+                        controller.purchaseReturnInvoice?.discount ??
                         0,
                     invoiceVAT: controller.saleInvoice?.vatAmount ??
                         controller.purchaseInvoice?.vat ??
                         0,
-
-                    // TODO: Fix Service Charge For Purchase Later
                     invoiceServiceCharge:
-                        controller.saleInvoice?.serviceCharge ?? 0,
+                        controller.saleInvoice?.serviceCharge ??
+                            controller.purchaseInvoice?.serviceCharge ??
+                            0,
                     invoiceGrandTotal: controller.saleInvoice?.grandTotal ??
                         controller.purchaseInvoice?.grandTotal ??
                         0,
                     invoicePaid: controller.saleInvoice?.paidAmount ??
                         controller.purchaseInvoice?.paidAmount ??
                         0,
-
-                    // TODO: Fix Previous Due For Purchase Later
-                    previousDue: controller.saleInvoice?.previousDue ?? 0,
+                    previousDue: controller.saleInvoice?.previousDue ??
+                        controller.purchaseInvoice?.previousDueAmount ??
+                        0,
                     invoiceDue: controller.saleInvoice?.dueAmount ??
                         controller.purchaseInvoice?.dueAmount ??
+                        controller.saleReturnInvoice?.paidDue ??
+                        controller.purchaseReturnInvoice?.paidDue ??
                         0,
                   ),
               },
@@ -166,6 +128,211 @@ class AcnooThermalPrintPreview extends StatelessWidget {
         );
       },
     );
+  }
+
+  Map<String, dynamic> _getInvoiceInfo() {
+    Map<String, dynamic> _info = {
+      'customerName': 'N/A',
+      'customerMobile': 'N/A',
+      'invoiceNumber': 'N/A',
+      'invoiceDate': 'N/A',
+      'paymentType': 'N/A',
+      'salesBy': 'N/A',
+    };
+
+    final _customerName = switch (controller.invoiceType) {
+      AcnooInvoiceType.SALE => controller.saleInvoice?.party?.name ?? 'N/A',
+      AcnooInvoiceType.SALERETURN =>
+        controller.saleReturnInvoice?.party?.name ?? 'N/A',
+      AcnooInvoiceType.PURCHASE =>
+        controller.purchaseInvoice?.party?.name ?? 'N/A',
+      AcnooInvoiceType.PURCHASERETURN =>
+        controller.purchaseReturnInvoice?.party?.name ?? 'N/A',
+      AcnooInvoiceType.DUE =>
+        controller.multiDueInvoice?.firstOrNull?.party?.name,
+    };
+    _info['customerName'] = _customerName;
+
+    final _customerMobile = switch (controller.invoiceType) {
+      AcnooInvoiceType.SALE => controller.saleInvoice?.party?.phone ?? 'N/A',
+      AcnooInvoiceType.SALERETURN =>
+        controller.saleReturnInvoice?.party?.phone ?? 'N/A',
+      AcnooInvoiceType.PURCHASE =>
+        controller.purchaseInvoice?.party?.phone ?? 'N/A',
+      AcnooInvoiceType.PURCHASERETURN =>
+        controller.purchaseReturnInvoice?.party?.phone ?? 'N/A',
+      AcnooInvoiceType.DUE =>
+        controller.multiDueInvoice?.firstOrNull?.party?.phone,
+    };
+    _info['customerMobile'] = _customerMobile;
+
+    final _invocieNumber = switch (controller.invoiceType) {
+      AcnooInvoiceType.SALE => _getInvoice(
+          controller.saleInvoice?.prefix,
+          controller.saleInvoice?.invoice,
+        ),
+      AcnooInvoiceType.SALERETURN => _getInvoice(
+          controller.saleReturnInvoice?.prefix,
+          controller.saleReturnInvoice?.invoice,
+        ),
+      AcnooInvoiceType.PURCHASE => _getInvoice(
+          controller.purchaseInvoice?.prefix,
+          controller.purchaseInvoice?.invoice,
+        ),
+      AcnooInvoiceType.PURCHASERETURN => _getInvoice(
+          controller.purchaseReturnInvoice?.prefix,
+          controller.purchaseReturnInvoice?.invoice,
+        ),
+      AcnooInvoiceType.DUE => _getInvoice(
+          controller.dueInvoice?.prefix,
+          controller.dueInvoice?.invoice,
+        ),
+    };
+    _info['invoiceNumber'] = _invocieNumber;
+
+    final _invoiceDate = DateFormat('dd/MM/yyyy').format(
+      switch (controller.invoiceType) {
+            AcnooInvoiceType.SALE => controller.saleInvoice?.saleDate,
+            AcnooInvoiceType.SALERETURN =>
+              controller.saleReturnInvoice?.returnDate,
+            AcnooInvoiceType.PURCHASE =>
+              controller.purchaseInvoice?.purchaseDate,
+            AcnooInvoiceType.PURCHASERETURN =>
+              controller.purchaseReturnInvoice?.returnDate,
+            AcnooInvoiceType.DUE =>
+              controller.multiDueInvoice?.firstOrNull?.collectDate,
+          } ??
+          DateTime.now(),
+    );
+    _info['invoiceDate'] = _invoiceDate;
+
+    final _paymentType = AcnooUtils.getPaymentType(
+      switch (controller.invoiceType) {
+        AcnooInvoiceType.SALE => controller.saleInvoice?.paymentTypeId,
+        AcnooInvoiceType.SALERETURN => controller.saleReturnInvoice?.paymentBy,
+        AcnooInvoiceType.PURCHASE => controller.purchaseInvoice?.paymentTypeId,
+        AcnooInvoiceType.PURCHASERETURN =>
+          controller.purchaseReturnInvoice?.paymentBy,
+        AcnooInvoiceType.DUE => controller.dueInvoice?.paymentTypeId,
+      },
+    );
+    _info['paymentType'] = _paymentType;
+
+    final _salesBy = switch (controller.invoiceType) {
+      AcnooInvoiceType.SALE => controller.saleInvoice?.user?.name ?? 'N/A',
+      AcnooInvoiceType.SALERETURN =>
+        controller.saleReturnInvoice?.user?.name ?? 'N/A',
+      AcnooInvoiceType.PURCHASE =>
+        controller.purchaseInvoice?.user?.name ?? 'N/A',
+      AcnooInvoiceType.PURCHASERETURN =>
+        controller.purchaseReturnInvoice?.user?.name ?? 'N/A',
+      AcnooInvoiceType.DUE =>
+        controller.multiDueInvoice?.firstOrNull?.user?.name,
+    };
+    _info['salesBy'] = _salesBy;
+
+    return _info;
+  }
+
+  String _getInvoice(String? prefix, String? invoice) {
+    if (prefix == null && invoice == null) return 'N/A';
+
+    return '${prefix}${invoice}';
+  }
+
+  _ThermalInvoiceItems _getItemInfo() {
+    List<String?> _names = [];
+    List<int> _quantities = [];
+    List<num> _prices = [];
+    List<num> _amounts = [];
+
+    [
+      _names,
+      _quantities,
+      _prices,
+      _amounts,
+    ].forEach((element) => element.clear());
+
+    switch (controller.invoiceType) {
+      case AcnooInvoiceType.SALE:
+        {
+          controller.saleInvoice?.saleDetails?.forEach((element) {
+            _names.add(element.productStock?.product?.name);
+            _quantities.add(element.quantity ?? 0);
+            _prices.add(element.salePrice ?? 0);
+            _amounts.add(element.totalPrice ?? 0);
+          });
+        }
+        break;
+
+      case AcnooInvoiceType.SALERETURN:
+        {
+          controller.saleReturnInvoice?.sale?.saleDetails?.forEach((saleItem) {
+            controller.saleReturnInvoice?.saleReturnDetails
+                ?.forEach((returnedItem) {
+              if (saleItem.stockCode == returnedItem.stockCode) {
+                final _newItem = saleItem.copyWith(
+                  quantity: (returnedItem.quantity ?? 0) +
+                      (returnedItem.saleFreeQuantity ?? 0),
+                  freeQuantity: returnedItem.freeQuantity,
+                  serialNo: [
+                    ...(returnedItem.serialNo ?? []),
+                    ...(returnedItem.saleFreeSerialNo ?? [])
+                  ],
+                  freeSerialNo: returnedItem.freeSerialNo,
+                  totalPrice: returnedItem.totalPrice,
+                );
+
+                _names.add(_newItem.productStock?.product?.name);
+                _quantities.add(_newItem.quantity ?? 0);
+                _prices.add(_newItem.salePrice ?? 0);
+                _amounts.add(_newItem.totalPrice ?? 0);
+              }
+            });
+          });
+        }
+        break;
+
+      case AcnooInvoiceType.PURCHASE:
+        {
+          controller.purchaseInvoice?.purchaseDetails?.forEach((element) {
+            _names.add(element.productStock?.product?.name);
+            _quantities.add(element.quantity ?? 0);
+            _prices.add(element.purchasePrice ?? 0);
+            _amounts.add(element.totalPrice ?? 0);
+          });
+        }
+        break;
+
+      case AcnooInvoiceType.PURCHASERETURN:
+        {
+          controller.purchaseReturnInvoice?.purchase?.purchaseDetails
+              ?.forEach((purchaseItem) {
+            controller.purchaseReturnInvoice?.purchaseReturnDetails
+                ?.forEach((returnedItem) {
+              if (purchaseItem.stockCode == returnedItem.stockCode) {
+                final _newItem = purchaseItem.copyWith(
+                  purchasePrice: returnedItem.purchasePrice,
+                  quantity: returnedItem.quantity,
+                  freeQuantity: returnedItem.freeQuantity,
+                  serialNo: returnedItem.serialNo,
+                  freeSerialNo: returnedItem.freeSerialNo,
+                  totalPrice: returnedItem.totalPrice,
+                );
+                _names.add(_newItem.productStock?.product?.name);
+                _quantities.add(_newItem.quantity ?? 0);
+                _prices.add(_newItem.purchasePrice ?? 0);
+                _amounts.add(_newItem.totalPrice ?? 0);
+              }
+            });
+          });
+        }
+        break;
+
+      default:
+    }
+
+    return (_names, _quantities, _prices, _amounts);
   }
 }
 
@@ -322,6 +489,7 @@ class __THInvoiceHeader extends StatelessWidget {
     this.customerMobile,
     this.paymentType,
     this.salesBy,
+    this.invoiceType,
   });
 
   final String? invoiceNumber;
@@ -331,6 +499,7 @@ class __THInvoiceHeader extends StatelessWidget {
   final String? customerMobile;
   final String? paymentType;
   final String? salesBy;
+  final AcnooInvoiceType? invoiceType;
 
   @override
   Widget build(BuildContext context) {
@@ -341,7 +510,13 @@ class __THInvoiceHeader extends StatelessWidget {
       'Customer': customerName,
       'Mobile': customerMobile,
       'Payment Type': paymentType,
-      'Sales By': salesBy,
+      switch (invoiceType) {
+        AcnooInvoiceType.PURCHASERETURN ||
+        AcnooInvoiceType.SALERETURN =>
+          'Return By',
+        AcnooInvoiceType.DUE => 'Collected By',
+        _ => 'Sales By',
+      }: salesBy,
     };
     return LayoutBuilder(
       builder: (context, constraints) {
@@ -813,3 +988,10 @@ class __THCopyrightMessage extends StatelessWidget {
     );
   }
 }
+
+typedef _ThermalInvoiceItems = (
+  List<String?> name,
+  List<int> qty,
+  List<num> price,
+  List<num> amount
+);

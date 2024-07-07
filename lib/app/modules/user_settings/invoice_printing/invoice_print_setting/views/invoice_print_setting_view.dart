@@ -15,6 +15,7 @@ import '../../../../../../core/helpers/extensions.dart';
 import '../../../../../../core/invoice_model_handler/invoice_model_handler.dart'
     as imh;
 import '../../../../../../services/printing_templates/thermal_printing_samples.dart';
+import '../../../../../data/business/sales/sale/return_sales_model.dart' as rsm;
 import '../../../../../data/user_info/user_info_model.dart';
 import '../../../../../widgets/common_widgets.dart';
 import '../../../../../widgets/constants.dart';
