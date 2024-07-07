@@ -1,15 +1,17 @@
-import 'package:bootstrap_icons/bootstrap_icons.dart';
-import 'package:electronics_pos/services/language/lang_keys.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+
+import 'package:bootstrap_icons/bootstrap_icons.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 
 import '../../core/helpers/extensions.dart';
+import '../../services/language/lang_keys.dart';
 import '../data/business/parties/parties_model.dart';
 import '../shared_controller/image_picker_controller.dart';
+
 import 'constants.dart';
 
 //Rounded Scaffold Container
@@ -440,7 +442,7 @@ class AcnooDiscountChip extends StatelessWidget {
       child: Row(children: [
         Container(
           alignment: Alignment.center,
-          height: height ?? 30.h,
+          height: (height ?? 30).h,
           // width: 26.w,
           padding: REdgeInsets.symmetric(horizontal: 8),
           color: chipColor ?? AcnooAppColors.kPrimary,
@@ -716,6 +718,9 @@ class CustomerTile extends StatelessWidget {
   Widget build(BuildContext context) {
     return ListTile(
       onTap: onTap,
+      contentPadding: REdgeInsets.symmetric(
+        horizontal: AcnooGlobalSpacing.screeXPadding,
+      ),
       leading: AcnooInitialsAvatar(fullName: party.name ?? ''),
       title: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -750,10 +755,10 @@ class CustomerTile extends StatelessWidget {
         children: [
           Flexible(
             child: Text(
-              _getPartyTypeText(party.partyType ?? ''),
+              AcnooUtils.getPartyType(party.partyType),
               style: AcnooTextStyle.kSubtitleText.copyWith(
                 fontSize: 12.spMax,
-                color: _getRoleColor(_getPartyTypeText(party.partyType ?? '')),
+                color: AcnooUtils.getPartyRoleColor(party.partyType),
               ),
             ),
           ),
@@ -774,28 +779,6 @@ class CustomerTile extends StatelessWidget {
       ),
       trailing: dotAction,
     );
-  }
-
-  String _getPartyTypeText(String partyType) {
-    switch (partyType) {
-      case "1":
-        return "Supplier";
-      case "2":
-        return "Dealer";
-      case "3":
-        return "Retailer";
-      case "4":
-        return "Wholesaler";
-      default:
-        return '';
-    }
-  }
-
-  Color _getRoleColor(String role) {
-    if (role == 'Retailer') return AcnooAppColors.k09;
-    if (role == 'Wholesaler') return AcnooAppColors.k06;
-    if (role == 'Supplier') return AcnooAppColors.kPrimary;
-    return AcnooAppColors.k07;
   }
 
   Color _getBalanceColor(String status) {

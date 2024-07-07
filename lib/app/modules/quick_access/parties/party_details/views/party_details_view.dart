@@ -1,13 +1,13 @@
-import 'package:electronics_pos/core/helpers/extensions.dart';
-import 'package:feather_icons/feather_icons.dart';
 import 'package:flutter/material.dart';
+
+import 'package:feather_icons/feather_icons.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:gap/gap.dart';
 import 'package:get/get.dart';
 import 'package:material_design_icons_flutter/material_design_icons_flutter.dart';
 
-import '../../../../../widgets/common_widgets.dart';
+import '../../../../../../core/helpers/extensions.dart';
 import '../../../../../../services/language/lang_keys.dart';
+import '../../../../../widgets/common_widgets.dart';
 import '../../../../../widgets/constants.dart';
 import '../../../../../widgets/helper_widgets/loading_widget.dart';
 import '../controllers/party_details_controller.dart';
@@ -16,6 +16,8 @@ class PartyDetailsView extends StatelessWidget {
   const PartyDetailsView({super.key});
   @override
   Widget build(BuildContext context) {
+    final _screenXPadding = AcnooGlobalSpacing.screeXPadding;
+    final _screenYPadding = AcnooGlobalSpacing.screeYPadding;
     return GetBuilder<PartyDetailsController>(
       init: PartyDetailsController(),
       builder: (controller) => Scaffold(
@@ -65,16 +67,18 @@ class PartyDetailsView extends StatelessWidget {
 
         //Action Button
         bottomNavigationBar: Container(
-          padding: REdgeInsets.symmetric(horizontal: 20, vertical: 16),
+          padding: REdgeInsets.symmetric(
+            horizontal: _screenXPadding,
+            vertical: _screenYPadding,
+          ),
           color: AcnooAppColors.kWhite,
           child: TextButton(
-            // onPressed: () => Get.toNamed(
-            //   '/ledger-details',
-            //   arguments: {'party': controller.party},
-            // ),
-            onPressed: () => showScaffoldToast(
-              context: context,
-              message: LangKeys.comingSoon.tr,
+            onPressed: () => Get.toNamed(
+              '/ledger-details',
+              arguments: {
+                'partyId': controller.party?.id,
+                'partyName': controller.party?.name
+              },
             ),
             style: AcnooButtonStyle.kPrimaryTextButton,
             child: Text(LangKeys.viewLedger.tr),
@@ -87,7 +91,10 @@ class PartyDetailsView extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Padding(
-                  padding: REdgeInsets.fromLTRB(24, 28, 24, 31 - 16),
+                  padding: REdgeInsets.symmetric(
+                    horizontal: _screenXPadding,
+                    vertical: _screenYPadding,
+                  ),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
@@ -123,133 +130,42 @@ class PartyDetailsView extends StatelessWidget {
                       const RSizedBox(height: 12 * 2),
 
                       //CTA Button
-                      SizedBox(
-                        height:
-                            MediaQuery.of(context).size.height * (0.078 * 1.35),
+                      AspectRatio(
+                        aspectRatio: 16 / 3.25,
                         child: Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
-                            //Phone
                             Expanded(
-                              child: InkWell(
-                                onTap: () => controller
-                                    .handleCall(controller.party?.phone),
-                                child: AspectRatio(
-                                  aspectRatio: 110 / 78,
-                                  child: Container(
-                                    alignment: Alignment.center,
-                                    decoration: BoxDecoration(
-                                      shape: BoxShape.rectangle,
-                                      borderRadius: BorderRadius.circular(5),
-                                      color: AcnooAppColors.kbg,
-                                    ),
-                                    child: Column(
-                                      mainAxisAlignment:
-                                          MainAxisAlignment.center,
-                                      children: [
-                                        Flexible(
-                                          child: Icon(
-                                            FeatherIcons.phone,
-                                            size: 36.sp,
-                                          ),
-                                        ),
-                                        Gap(6),
-                                        Flexible(
-                                          child: Text(
-                                            LangKeys.call.tr,
-                                            style: AcnooTextStyle.kSubtitleText
-                                                .copyWith(
-                                                    fontSize: 14.sp,
-                                                    color: AcnooAppColors.k02),
-                                          ),
-                                        )
-                                      ],
-                                    ),
-                                  ),
+                              child: _buildCTAButton(
+                                context,
+                                icon: FeatherIcons.phone,
+                                label: LangKeys.call.tr,
+                                onTap: () => controller.handleCall(
+                                  controller.party?.phone,
                                 ),
                               ),
                             ),
-                            const Gap(10),
-
-                            //Message
+                            const RSizedBox(width: 10),
                             Expanded(
-                              child: InkWell(
-                                onTap: () => controller
-                                    .handleSMS(controller.party?.phone),
-                                child: AspectRatio(
-                                  aspectRatio: 110 / 78,
-                                  child: Container(
-                                    alignment: Alignment.center,
-                                    decoration: BoxDecoration(
-                                        shape: BoxShape.rectangle,
-                                        borderRadius: BorderRadius.circular(5),
-                                        color: AcnooAppColors.kbg),
-                                    child: Column(
-                                      mainAxisAlignment:
-                                          MainAxisAlignment.center,
-                                      children: [
-                                        Flexible(
-                                          child: Icon(
-                                            MdiIcons.messageTextOutline,
-                                            size: 36.sp,
-                                          ),
-                                        ),
-                                        const Gap(6),
-                                        Flexible(
-                                          child: Text(
-                                            LangKeys.message.tr,
-                                            style: AcnooTextStyle.kSubtitleText
-                                                .copyWith(
-                                                    fontSize: 14.sp,
-                                                    color: AcnooAppColors.k02),
-                                          ),
-                                        )
-                                      ],
-                                    ),
-                                  ),
+                              child: _buildCTAButton(
+                                context,
+                                icon: MdiIcons.messageTextOutline,
+                                label: LangKeys.message.tr,
+                                onTap: () => controller.handleSMS(
+                                  controller.party?.phone,
                                 ),
                               ),
                             ),
-                            const Gap(10),
+                            const RSizedBox(width: 10),
                             Expanded(
-                              child: //Email
-                                  InkWell(
-                                onTap: () => controller
-                                    .handleEmail(controller.party?.email),
-                                child: AspectRatio(
-                                  aspectRatio: 110 / 78,
-                                  child: Container(
-                                    alignment: Alignment.center,
-                                    decoration: BoxDecoration(
-                                        shape: BoxShape.rectangle,
-                                        borderRadius: BorderRadius.circular(5),
-                                        color: AcnooAppColors.kbg),
-                                    child: Column(
-                                      mainAxisAlignment:
-                                          MainAxisAlignment.center,
-                                      children: [
-                                        Flexible(
-                                          child: Icon(
-                                            Icons.email_outlined,
-                                            size: 36.sp,
-                                          ),
-                                        ),
-                                        const Gap(6),
-                                        Flexible(
-                                          child: Text(
-                                            LangKeys.email.tr,
-                                            style: AcnooTextStyle.kSubtitleText
-                                                .copyWith(
-                                                    fontSize: 14.sp,
-                                                    color: AcnooAppColors.k02),
-                                          ),
-                                        )
-                                      ],
-                                    ),
-                                  ),
+                              child: _buildCTAButton(
+                                context,
+                                icon: Icons.email_outlined,
+                                label: LangKeys.email.tr,
+                                onTap: () => controller.handleEmail(
+                                  controller.party?.email,
                                 ),
                               ),
-                            )
+                            ),
                           ],
                         ),
                       ),
@@ -263,13 +179,17 @@ class PartyDetailsView extends StatelessWidget {
                       ),
                       const RSizedBox(height: 8),
                       AcnooInfoRow(
-                          title: LangKeys.name.tr, value: controller.party?.name ?? ''),
+                        title: LangKeys.name.tr,
+                        value: controller.party?.name ?? '',
+                      ),
                       AcnooInfoRow(
-                          title: LangKeys.phoneNumber.tr,
-                          value: controller.party?.phone ?? ''),
+                        title: LangKeys.phoneNumber.tr,
+                        value: controller.party?.phone ?? '',
+                      ),
                       AcnooInfoRow(
-                          title: LangKeys.address.tr,
-                          value: controller.party?.address ?? 'N/A'),
+                        title: LangKeys.address.tr,
+                        value: controller.party?.address ?? 'N/A',
+                      ),
                       /*AcnooInfoRow(
                         title: 'Reward Point',
                         value: 0.toString(),
@@ -337,6 +257,38 @@ class PartyDetailsView extends StatelessWidget {
                 // )
               ],
             ),
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildCTAButton(
+    BuildContext context, {
+    required void Function() onTap,
+    String label = 'Label',
+    IconData icon = Icons.call,
+  }) {
+    final _theme = Theme.of(context);
+    return ClipRRect(
+      borderRadius: BorderRadius.circular(5.r),
+      child: Material(
+        color: AcnooAppColors.kbg,
+        child: InkWell(
+          splashColor: AcnooAppColors.kPrimary.withOpacity(
+            0.5,
+          ),
+          onTap: onTap,
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Flexible(child: Icon(icon, size: 24.sp)),
+              const RSizedBox(height: 8),
+              Text(
+                label,
+                style: _theme.textTheme.bodyMedium,
+              ),
+            ],
           ),
         ),
       ),

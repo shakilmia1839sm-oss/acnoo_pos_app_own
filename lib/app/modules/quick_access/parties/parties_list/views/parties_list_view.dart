@@ -17,6 +17,8 @@ class PartiesListView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final _screenXPadding = AcnooGlobalSpacing.screeXPadding;
+    final _screenYPadding = AcnooGlobalSpacing.screeYPadding;
     return GetX<PartiesListController>(
       init: PartiesListController(),
       builder: (controller) => Scaffold(
@@ -24,7 +26,10 @@ class PartiesListView extends StatelessWidget {
           title: Text(LangKeys.partyList.tr),
           actions: [
             Padding(
-              padding: REdgeInsets.symmetric(horizontal: 20, vertical: 16),
+              padding: REdgeInsets.symmetric(
+                horizontal: _screenXPadding,
+                vertical: _screenYPadding,
+              ),
               child: Row(
                 children: [
                   ReportGenBtn.excelIcon(
@@ -46,7 +51,10 @@ class PartiesListView extends StatelessWidget {
 
         //Action Button
         bottomNavigationBar: Container(
-          padding: REdgeInsets.symmetric(horizontal: 20, vertical: 16),
+          padding: REdgeInsets.symmetric(
+            horizontal: _screenXPadding,
+            vertical: _screenYPadding,
+          ),
           color: AcnooAppColors.kWhite,
           child: TextButton(
             onPressed: () async => await Get.toNamed(
@@ -67,7 +75,7 @@ class PartiesListView extends StatelessWidget {
               context: context,
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.vertical(
-                  top: Radius.circular(30),
+                  top: Radius.circular(30.r),
                 ),
               ),
               builder: (context) => AcnooFilterBottomSheet(
@@ -108,7 +116,10 @@ class PartiesListView extends StatelessWidget {
               ),
             ),
             onChanged: (value) => controller.handleSearch(query: value),
-          ).marginSymmetric(horizontal: 20, vertical: 16),
+          ).marginSymmetric(
+            horizontal: _screenXPadding.w,
+            vertical: _screenYPadding.h,
+          ),
           child: controller.isLoading.value
               ? Center(child: CircularProgressIndicator())
               : controller.partyList.isEmpty
@@ -131,7 +142,7 @@ class PartiesListView extends StatelessWidget {
                           }),
                           dotAction: PopupMenuButton<String>(
                             shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(4),
+                              borderRadius: BorderRadius.circular(4.r),
                             ),
                             child: Icon(MdiIcons.dotsVertical),
                             itemBuilder: (context) => [

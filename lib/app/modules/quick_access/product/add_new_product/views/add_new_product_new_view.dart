@@ -1,9 +1,9 @@
-import 'package:dropdown_button2/dropdown_button2.dart';
-import 'package:electronics_pos/services/language/lang_keys.dart';
-import 'package:expansion_widget/expansion_widget.dart';
-import 'package:feather_icons/feather_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+
+import 'package:dropdown_button2/dropdown_button2.dart';
+import 'package:expansion_widget/expansion_widget.dart';
+import 'package:feather_icons/feather_icons.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_slidable/flutter_slidable.dart';
 import 'package:gap/gap.dart';
@@ -14,6 +14,7 @@ import 'package:material_design_icons_flutter/material_design_icons_flutter.dart
 
 import '../../../../../../core/helpers/extensions.dart';
 import '../../../../../../core/helpers/number_formatter.dart';
+import '../../../../../../services/language/lang_keys.dart';
 import '../../../../../data/products/capacity/capacities_model.dart'
     as capacityModel;
 import '../../../../../data/products/colors/colors_model.dart' as colorModel;
@@ -41,8 +42,8 @@ class AddNewProductNewView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final _screenHP = 12.0;
-    final _screenVP = 16.0;
+    final _screenHP = AcnooGlobalSpacing.screeXPadding;
+    final _screenVP = AcnooGlobalSpacing.screeYPadding;
     return GetBuilder<AddNewProductController>(
       init: AddNewProductController(),
       builder: (controller) {
@@ -1244,8 +1245,10 @@ class AddNewProductNewView extends StatelessWidget {
       if (hasCapacity) LangKeys.capacity.tr: variation.capacity?.name,
       if (hasType) LangKeys.type.tr: variation.type?.name,
       LangKeys.quantity.tr: variation.quantity?.addCommaSeparator,
-      if (hasFreeQty) LangKeys.freeQty.tr: variation.freeQuantity?.addCommaSeparator,
-      if (hasLowQty) LangKeys.lowQuantity.tr: variation.lowQuantity?.addCommaSeparator,
+      if (hasFreeQty)
+        LangKeys.freeQty.tr: variation.freeQuantity?.addCommaSeparator,
+      if (hasLowQty)
+        LangKeys.lowQuantity.tr: variation.lowQuantity?.addCommaSeparator,
     };
     Map<String, String?> _priceData = {
       LangKeys.purchase.tr:

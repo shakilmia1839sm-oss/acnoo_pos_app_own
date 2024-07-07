@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+
 import 'package:dropdown_button2/dropdown_button2.dart';
 import 'package:expansion_widget/expansion_widget.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_slidable/flutter_slidable.dart';
-import 'package:gap/gap.dart';
 import 'package:get/get.dart';
 import 'package:iconly/iconly.dart';
 import 'package:intl/intl.dart';
@@ -12,9 +12,9 @@ import 'package:material_design_icons_flutter/material_design_icons_flutter.dart
 import 'package:searchfield/searchfield.dart';
 import 'package:unicons/unicons.dart';
 
-import '../../../../../../services/language/lang_keys.dart';
 import '../../../../../../core/helpers/extensions.dart';
 import '../../../../../../core/helpers/number_formatter.dart';
+import '../../../../../../services/language/lang_keys.dart';
 import '../../../../../data/business/parties/parties_model.dart'
     as partiesModel;
 import '../../../../../data/products/products/transactionable_product_model.dart';
@@ -30,6 +30,8 @@ class AddSalesView extends StatelessWidget {
   const AddSalesView({super.key});
   @override
   Widget build(BuildContext context) {
+    final _screenXPadding = AcnooGlobalSpacing.screeXPadding;
+    final _screenYPadding = AcnooGlobalSpacing.screeYPadding;
     return GetBuilder<AddSalesController>(
       init: AddSalesController(),
       builder: (controller) => GestureDetector(
@@ -37,14 +39,19 @@ class AddSalesView extends StatelessWidget {
         child: Scaffold(
           key: controller.scaffoldKey,
           appBar: AppBar(
-            title: Text(controller.isEditMode ? LangKeys.editSales.tr : LangKeys.addSales.tr),
+            title: Text(controller.isEditMode
+                ? LangKeys.editSales.tr
+                : LangKeys.addSales.tr),
             actions: [
               Padding(
-                padding: REdgeInsets.symmetric(horizontal: 20, vertical: 16),
+                padding: REdgeInsets.symmetric(
+                  horizontal: _screenXPadding,
+                  vertical: 16,
+                ),
                 child: Row(
                   children: [
                     AspectRatio(
-                      aspectRatio: 127 / 32,
+                      aspectRatio: 127.w / 32.h,
                       child: ObxValue(
                         (selected) => AcnooCustomToggle(
                           values: [LangKeys.credit.tr, LangKeys.cash.tr],
@@ -54,11 +61,11 @@ class AddSalesView extends StatelessWidget {
                         controller.selectedSalesMode,
                       ),
                     ),
-                    const Gap(16),
+                    const RSizedBox(width: 16),
                     InkResponse(
                       onTap: () =>
                           controller.scaffoldKey.currentState?.openEndDrawer(),
-                      child: Icon(IconlyLight.setting, size: 24),
+                      child: Icon(IconlyLight.setting, size: 24.sp),
                     )
                   ],
                 ),
@@ -69,7 +76,10 @@ class AddSalesView extends StatelessWidget {
           //Action Buttons
           bottomNavigationBar: Container(
             color: AcnooAppColors.kWhite,
-            padding: REdgeInsets.symmetric(horizontal: 20, vertical: 16),
+            padding: REdgeInsets.symmetric(
+              horizontal: _screenXPadding,
+              vertical: _screenYPadding,
+            ),
             child: Row(
               children: [
                 Expanded(
@@ -87,14 +97,14 @@ class AddSalesView extends StatelessWidget {
                         if (controller.paidAmount > 0) {
                           if (controller.selectedPaymentType == null) {
                             return showScaffoldToast(
-                              context: context,
-                              message: LangKeys.pleaseSelectAPaymentType.tr
-                            );
+                                context: context,
+                                message: LangKeys.pleaseSelectAPaymentType.tr);
                           } else if (controller.selectedPaymentType == 6) {
                             return showScaffoldToast(
                               context: context,
-                              message:
-                                  LangKeys.changePaymentTypeIfPaidAmountIsGreaterThanZero.tr,
+                              message: LangKeys
+                                  .changePaymentTypeIfPaidAmountIsGreaterThanZero
+                                  .tr,
                             );
                           }
                         }
@@ -130,7 +140,10 @@ class AddSalesView extends StatelessWidget {
                 child: Column(
                   children: [
                     Padding(
-                      padding: REdgeInsets.all(20),
+                      padding: REdgeInsets.symmetric(
+                        horizontal: _screenXPadding,
+                        vertical: _screenYPadding,
+                      ),
                       child: Column(
                         children: [
                           //Invoice - Date - Time
@@ -149,7 +162,7 @@ class AddSalesView extends StatelessWidget {
                                         labelText: LangKeys.invoiceNo.tr,
                                         hintText: LangKeys.enterInvoice.tr,
                                       ),
-                                    ).marginOnly(right: 10),
+                                    ).marginOnly(right: 10.w),
                                   ),
 
                                   //Date Field
@@ -211,7 +224,7 @@ class AddSalesView extends StatelessWidget {
                                               : controller.timeController.text =
                                                   selectedTime.format(context),
                                         ),
-                                      ).marginOnly(left: 10),
+                                      ).marginOnly(left: 10.w),
                                     ),
                                   )
                                 ],
@@ -246,7 +259,8 @@ class AddSalesView extends StatelessWidget {
                                       keyboardType: TextInputType.phone,
                                       decoration: InputDecoration(
                                         labelText: LangKeys.buyerPhoneNumber.tr,
-                                        hintText: LangKeys.enterBuyerPhoneNumber.tr,
+                                        hintText:
+                                            LangKeys.enterBuyerPhoneNumber.tr,
                                       ),
                                       // validator: (value) {
                                       //   if (value == null ||
@@ -266,7 +280,8 @@ class AddSalesView extends StatelessWidget {
                                       child: ObxValue(
                                         (party) => Text.rich(
                                           TextSpan(
-                                            text: '${LangKeys.partyBalance.tr}:  ',
+                                            text:
+                                                '${LangKeys.partyBalance.tr}:  ',
                                             children: [
                                               TextSpan(
                                                 text:
@@ -314,7 +329,8 @@ class AddSalesView extends StatelessWidget {
                                         ),
                                         emptyWidget:
                                             AcnooDropdownSearchItem.emptyItem(
-                                          notFoundText: LangKeys.partyNotFound.tr,
+                                          notFoundText:
+                                              LangKeys.partyNotFound.tr,
                                           onTrailingTap: () async {
                                             FocusScope.of(context).unfocus();
                                             await Get.toNamed(
@@ -331,7 +347,8 @@ class AddSalesView extends StatelessWidget {
                                           // First Item
                                           AcnooDropdownSearchItem.firstItem<
                                               partiesModel.Party>(
-                                            title: LangKeys.showingSaveParties.tr,
+                                            title:
+                                                LangKeys.showingSaveParties.tr,
                                             subTitle: LangKeys.addNew.tr,
                                             onTap: () async {
                                               FocusScope.of(context).unfocus();
@@ -455,7 +472,8 @@ class AddSalesView extends StatelessWidget {
                           //Warehouse
                           DropdownButtonFormField2<int?>(
                             hint: Text(LangKeys.selectWareHouse.tr),
-                            decoration: InputDecoration(labelText: LangKeys.wareHouse.tr),
+                            decoration: InputDecoration(
+                                labelText: LangKeys.wareHouse.tr),
                             style: AcnooDropdownStyle.textStyle,
                             iconStyleData: AcnooDropdownStyle.iconStyle,
                             buttonStyleData: AcnooDropdownStyle.buttonStyle,
@@ -583,8 +601,8 @@ class AddSalesView extends StatelessWidget {
                                               ? Container(
                                                   height: 100.h,
                                                   alignment: Alignment.center,
-                                                  child: Text(
-                                                      LangKeys.noItemAddedYet.tr),
+                                                  child: Text(LangKeys
+                                                      .noItemAddedYet.tr),
                                                 )
                                               : ListView.builder(
                                                   physics:
@@ -1459,7 +1477,9 @@ class AddSalesView extends StatelessWidget {
 
                     //Payment Type
                     Container(
-                      padding: REdgeInsets.symmetric(horizontal: 20),
+                      padding: REdgeInsets.symmetric(
+                        horizontal: _screenXPadding,
+                      ),
                       decoration: BoxDecoration(
                         border: Border.symmetric(
                           horizontal: BorderSide(color: AcnooAppColors.kLine),
@@ -1473,7 +1493,7 @@ class AddSalesView extends StatelessWidget {
                               Text(
                                 LangKeys.paymentType.tr,
                                 style: AcnooTextStyle.kSubtitleText.copyWith(
-                                  fontSize: 14,
+                                  fontSize: 14.sp,
                                   color: AcnooAppColors.k03,
                                 ),
                               ),
@@ -1490,12 +1510,14 @@ class AddSalesView extends StatelessWidget {
                             customButton: Container(
                               margin: REdgeInsets.symmetric(vertical: 14),
                               padding: REdgeInsets.symmetric(
-                                  horizontal: 10, vertical: 6),
+                                horizontal: 10,
+                                vertical: 6,
+                              ),
                               decoration: BoxDecoration(
                                 border: Border.all(
                                   color: AcnooAppColors.kLine,
                                 ),
-                                borderRadius: BorderRadius.circular(4),
+                                borderRadius: BorderRadius.circular(4.r),
                               ),
                               child: Row(
                                 children: [
@@ -1555,14 +1577,19 @@ class AddSalesView extends StatelessWidget {
                     Visibility(
                       visible: controller.selectedPaymentType == 5,
                       child: Container(
-                        margin: REdgeInsets.fromLTRB(20, 4, 20, 12),
+                        margin: REdgeInsets.fromLTRB(
+                          _screenXPadding,
+                          4,
+                          _screenXPadding,
+                          12,
+                        ),
                         clipBehavior: Clip.antiAlias,
                         decoration: BoxDecoration(
                           border: Border.all(
                             color: AcnooAppColors.kLine,
                             strokeAlign: BorderSide.strokeAlignOutside,
                           ),
-                          borderRadius: BorderRadius.circular(8),
+                          borderRadius: BorderRadius.circular(8.r),
                         ),
                         child: Column(
                           children: [
@@ -1582,7 +1609,7 @@ class AddSalesView extends StatelessWidget {
                                     ),
                                   ),
                                   Text(
-                                    '${AcnooUtils.businessCurrency}${controller.dueAmount.toStringAsFixed(2)}',
+                                    '${AcnooUtils.businessCurrency}${controller.dueAmount.addCommaSeparator}',
                                     style:
                                         AcnooTextStyle.kSubtitleText.copyWith(
                                       fontSize: 14.sp,
@@ -1602,7 +1629,9 @@ class AddSalesView extends StatelessWidget {
                                 children: [
                                   Container(
                                     margin: REdgeInsets.symmetric(
-                                        horizontal: 10, vertical: 16),
+                                      horizontal: 10,
+                                      vertical: 16,
+                                    ),
                                     child: Row(
                                       mainAxisAlignment:
                                           MainAxisAlignment.spaceBetween,
@@ -1719,6 +1748,9 @@ class AddSalesView extends StatelessWidget {
                                   ),
                                 ),
                                 child: Row(
+                                  mainAxisAlignment:
+                                      MainAxisAlignment.spaceBetween,
+                                  crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
                                     //Number Of Installment
                                     Visibility(
@@ -2041,8 +2073,8 @@ class AddSalesView extends StatelessWidget {
                                         if (value == null || value.isEmpty) {
                                           showScaffoldToast(
                                             context: context,
-                                            message:
-                                                LangKeys.pleaseSelectInstallmentDate.tr,
+                                            message: LangKeys
+                                                .pleaseSelectInstallmentDate.tr,
                                           );
                                         }
                                         return null;
@@ -2116,7 +2148,7 @@ class AddSalesView extends StatelessWidget {
                               return null;
                             },
                           ),
-                          const Gap(16),
+                          const RSizedBox(height: 16),
 
                           // Transaction ID
                           TextFormField(
@@ -2134,7 +2166,10 @@ class AddSalesView extends StatelessWidget {
                             },
                           ),
                         ],
-                      ).paddingSymmetric(horizontal: 20, vertical: 12),
+                      ).paddingSymmetric(
+                        horizontal: _screenXPadding.w,
+                        vertical: 12.h,
+                      ),
                     ),
 
                     //Bank
@@ -2144,7 +2179,7 @@ class AddSalesView extends StatelessWidget {
                         children: [
                           // Bank Accounts Dropdown
                           DropdownButtonFormField2<int?>(
-                            hint:  Text(LangKeys.selectBank.tr),
+                            hint: Text(LangKeys.selectBank.tr),
                             decoration: InputDecoration(
                               labelText: LangKeys.bankAccount.tr,
                             ),
@@ -2196,7 +2231,7 @@ class AddSalesView extends StatelessWidget {
                               return null;
                             },
                           ),
-                          const Gap(16),
+                          const RSizedBox(height: 16),
 
                           // Transaction ID
                           TextFormField(
@@ -2213,14 +2248,20 @@ class AddSalesView extends StatelessWidget {
                             },
                           ),
                         ],
-                      ).paddingSymmetric(horizontal: 20, vertical: 12),
+                      ).paddingSymmetric(
+                        horizontal: _screenXPadding.w,
+                        vertical: 12.h,
+                      ),
                     ),
 
                     //Cheque
                     Visibility(
                       visible: controller.selectedPaymentType == 3,
                       child: Padding(
-                        padding: REdgeInsets.fromLTRB(20, 12, 20, 12),
+                        padding: REdgeInsets.symmetric(
+                          horizontal: _screenXPadding,
+                          vertical: _screenYPadding,
+                        ),
                         child: TextFormField(
                           controller: controller.chequeNumberController,
                           keyboardType: TextInputType.text,
@@ -2234,7 +2275,12 @@ class AddSalesView extends StatelessWidget {
 
                     //Description & Image
                     Padding(
-                      padding: REdgeInsets.fromLTRB(20, 12, 20, 0),
+                      padding: REdgeInsets.fromLTRB(
+                        _screenXPadding,
+                        12,
+                        _screenXPadding,
+                        0,
+                      ),
                       child: Row(
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
