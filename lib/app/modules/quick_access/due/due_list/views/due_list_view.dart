@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import 'package:gap/gap.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 import 'package:share_plus/share_plus.dart';
@@ -21,6 +21,8 @@ class DueListView extends StatelessWidget {
   const DueListView({super.key});
   @override
   Widget build(BuildContext context) {
+    final _screenXPadding = AcnooGlobalSpacing.screeXPadding;
+    final _screenYPadding = AcnooGlobalSpacing.screeYPadding;
     return GetX<DueListController>(
       init: DueListController(),
       builder: (controller) => Scaffold(
@@ -54,7 +56,7 @@ class DueListView extends StatelessWidget {
                       bgColor: const Color(0xffD7FFEE),
                     ),
                   ),
-                  const Gap(10),
+                  const RSizedBox(width: 10),
                   Expanded(
                     child: OverviewContainer(
                       amount: controller.purchaseDue,
@@ -64,7 +66,7 @@ class DueListView extends StatelessWidget {
                   ),
                 ],
               ),
-              const Gap(16),
+              const RSizedBox(height: 16),
 
               //SearchField
               AcnooSearchInputField(
@@ -102,14 +104,18 @@ class DueListView extends StatelessWidget {
                 onChanged: (value) async => await controller.getDueList(),
               ),
             ],
-          ).paddingOnly(top: 20, left: 20, right: 20),
+          ).paddingOnly(
+            top: _screenYPadding.h,
+            left: _screenXPadding.w,
+            right: _screenXPadding.w,
+          ),
           child: controller.isLoading.value
               ? Center(child: CircularProgressIndicator())
               : controller.dueList.isEmpty
                   ? AcnooEmptyScreen(yourMsg: 'No Data Found')
                   : ListView.builder(
                       itemCount: controller.dueList.length,
-                      padding: EdgeInsets.only(
+                      padding: REdgeInsets.only(
                         bottom: controller.dueList.isEmpty ? 0 : 80,
                       ),
                       itemBuilder: (context, index) {
@@ -306,7 +312,7 @@ class _PaymentHistoryDialog extends StatelessWidget {
                           bgColor: Color(0xffFFD9D9),
                         ),
                       ),
-                      Gap(14),
+                      const RSizedBox(width: 14),
                       Expanded(
                         child: OverviewContainer(
                           amount: totalDue,
@@ -316,7 +322,7 @@ class _PaymentHistoryDialog extends StatelessWidget {
                       ),
                     ],
                   ),
-                  const Gap(16),
+                  const RSizedBox(height: 16),
 
                   // History
                   if (dueData?.isEmpty ?? false)
@@ -439,7 +445,7 @@ class _PaymentHistoryDialog extends StatelessWidget {
               ),
             ),
           ),
-          const Gap(16),
+          const RSizedBox(height: 16),
         ],
       ),
     );

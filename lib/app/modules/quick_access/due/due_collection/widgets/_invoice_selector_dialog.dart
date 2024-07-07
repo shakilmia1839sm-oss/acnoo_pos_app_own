@@ -80,6 +80,8 @@ class __InvoiceSelectorDialogState extends State<__InvoiceSelectorDialog> {
 
   @override
   Widget build(BuildContext context) {
+    final _screenXPadding = AcnooGlobalSpacing.screeXPadding;
+    final _screenYPadding = AcnooGlobalSpacing.screeYPadding;
     final _mq = MediaQuery.of(context);
     return GestureDetector(
       onTap: () => FocusScope.of(context).unfocus(),
@@ -87,10 +89,13 @@ class __InvoiceSelectorDialogState extends State<__InvoiceSelectorDialog> {
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(16.r),
         ),
-        insetPadding: REdgeInsets.all(20),
+        insetPadding: REdgeInsets.all(_screenXPadding),
         titlePadding: EdgeInsets.zero,
         title: Container(
-          padding: REdgeInsets.symmetric(horizontal: 20, vertical: 10),
+          padding: REdgeInsets.symmetric(
+            horizontal: _screenXPadding,
+            vertical: 10,
+          ),
           margin: REdgeInsets.only(bottom: 16),
           decoration: BoxDecoration(
             border: Border(
@@ -130,7 +135,12 @@ class __InvoiceSelectorDialogState extends State<__InvoiceSelectorDialog> {
             ],
           ),
         ),
-        contentPadding: REdgeInsets.fromLTRB(16, 0, 16, 20),
+        contentPadding: REdgeInsets.fromLTRB(
+          _screenXPadding,
+          0,
+          _screenXPadding,
+          _screenYPadding,
+        ),
         content: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
@@ -215,7 +225,7 @@ class __InvoiceSelectorDialogState extends State<__InvoiceSelectorDialog> {
                   child: Text('Close'),
                 ),
               ),
-              const Gap(20),
+              const RSizedBox(width: 16),
               Expanded(
                 child: TextButton(
                   onPressed: () {

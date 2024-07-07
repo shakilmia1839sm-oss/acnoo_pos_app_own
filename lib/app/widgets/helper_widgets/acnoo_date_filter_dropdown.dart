@@ -1,23 +1,23 @@
+import 'package:flutter/material.dart';
+
 import 'package:calendar_date_picker2/calendar_date_picker2.dart';
 import 'package:dropdown_button2/dropdown_button2.dart';
-import 'package:electronics_pos/services/language/lang_keys.dart';
 import 'package:feather_icons/feather_icons.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:gap/gap.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 import 'package:unicons/unicons.dart';
 
+import '../../../services/language/lang_keys.dart';
 import '../constants.dart';
 
 class AcnooDateFilterDropdown extends StatefulWidget {
-  const AcnooDateFilterDropdown({
-    super.key,
-    required this.onChanged,
-  });
+  const AcnooDateFilterDropdown({super.key, required this.onChanged});
 
-  final void Function({String? fromDate, String? toDate}) onChanged;
+  final void Function({
+    String? fromDate,
+    String? toDate,
+  }) onChanged;
 
   @override
   State<AcnooDateFilterDropdown> createState() =>
@@ -106,7 +106,7 @@ class _AcnooDateFilterDropdownState extends State<AcnooDateFilterDropdown> {
           border: Border.all(
             color: AcnooAppColors.kLine,
           ),
-          borderRadius: BorderRadius.circular(4),
+          borderRadius: BorderRadius.circular(4.r),
         ),
         child: Row(
           children: [
@@ -118,7 +118,7 @@ class _AcnooDateFilterDropdownState extends State<AcnooDateFilterDropdown> {
                 color: AcnooAppColors.kWhite,
               ),
             ),
-            const Gap(6),
+            const RSizedBox(width: 6),
             Icon(
               UniconsLine.angle_down,
               size: 16.sp,

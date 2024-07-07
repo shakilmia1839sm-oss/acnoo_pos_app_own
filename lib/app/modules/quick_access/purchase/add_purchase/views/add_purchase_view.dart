@@ -1,19 +1,19 @@
-import 'package:dropdown_button2/dropdown_button2.dart';
-import 'package:expansion_widget/expansion_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+
+import 'package:dropdown_button2/dropdown_button2.dart';
+import 'package:expansion_widget/expansion_widget.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_slidable/flutter_slidable.dart';
-import 'package:gap/gap.dart';
 import 'package:get/get.dart';
 import 'package:iconly/iconly.dart';
 import 'package:intl/intl.dart';
 import 'package:searchfield/searchfield.dart';
 import 'package:unicons/unicons.dart';
 
-import '../../../../../../services/language/lang_keys.dart';
 import '../../../../../../core/helpers/extensions.dart';
 import '../../../../../../core/helpers/number_formatter.dart';
+import '../../../../../../services/language/lang_keys.dart';
 import '../../../../../data/business/parties/parties_model.dart'
     as partiesModel;
 import '../../../../../data/products/products/transactionable_product_model.dart';
@@ -29,6 +29,8 @@ class AddPurchaseView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final _screenXPadding = AcnooGlobalSpacing.screeXPadding;
+    final _screenYPadding = AcnooGlobalSpacing.screeYPadding;
     return GetBuilder<AddPurchaseController>(
       init: AddPurchaseController(),
       builder: (controller) => GestureDetector(
@@ -36,11 +38,15 @@ class AddPurchaseView extends StatelessWidget {
         child: Scaffold(
           key: controller.scaffoldKey,
           appBar: AppBar(
-            title:
-                Text(controller.isEditMode ? LangKeys.editPurchase.tr : LangKeys.addPurchase.tr),
+            title: Text(controller.isEditMode
+                ? LangKeys.editPurchase.tr
+                : LangKeys.addPurchase.tr),
             actions: [
               Padding(
-                padding: REdgeInsets.symmetric(horizontal: 20, vertical: 16),
+                padding: REdgeInsets.symmetric(
+                  horizontal: _screenXPadding,
+                  vertical: _screenYPadding,
+                ),
                 child: Row(
                   children: [
                     // AcnooCustomToggle(
@@ -70,7 +76,10 @@ class AddPurchaseView extends StatelessWidget {
             visible: !controller.isLoading.value,
             child: Container(
               color: AcnooAppColors.kWhite,
-              padding: REdgeInsets.symmetric(horizontal: 20, vertical: 16),
+              padding: REdgeInsets.symmetric(
+                horizontal: _screenXPadding,
+                vertical: _screenYPadding,
+              ),
               child: Row(
                 children: [
                   Expanded(
@@ -103,8 +112,9 @@ class AddPurchaseView extends StatelessWidget {
                               6) {
                             return showScaffoldToast(
                               context: context,
-                              message:
-                                  LangKeys.changePaymentTypeIfPaidAmountIsGreaterThanZero.tr,
+                              message: LangKeys
+                                  .changePaymentTypeIfPaidAmountIsGreaterThanZero
+                                  .tr,
                             );
                           }
                         }
@@ -141,20 +151,20 @@ class AddPurchaseView extends StatelessWidget {
                     child: Column(
                       children: [
                         Padding(
-                          padding: REdgeInsets.all(20),
+                          padding: REdgeInsets.symmetric(
+                            horizontal: _screenXPadding,
+                            vertical: _screenYPadding,
+                          ),
                           child: Form(
                             key: controller.formKey,
                             child: Column(
                               children: [
                                 //Invoice - Date - Time
-                                Column(
+                                Row(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
-                                    Row(
-                                      crossAxisAlignment:
-                                          CrossAxisAlignment.start,
-                                      children: [
-                                        //Invoice Field
-                                        /*
+                                    //Invoice Field
+                                    /*
                                         Expanded(
                                           child: FormField(
                                             enabled: !controller.isEditMode,
@@ -267,90 +277,84 @@ class AddPurchaseView extends StatelessWidget {
                                           ),
                                         ),
                                         */
-                                        Expanded(
-                                          child: TextFormField(
-                                            controller:
-                                                controller.invoiceNoController,
-                                            keyboardType: TextInputType.text,
-                                            decoration: InputDecoration(
-                                              labelText: LangKeys.invoiceNo.tr,
-                                              hintText: LangKeys.enterInvoice.tr,
-                                            ),
-                                            validator: (value) {
-                                              if (value == null ||
-                                                  value.isEmpty) {
-                                                return LangKeys.pleaseEnterInvoiceNumber.tr;
-                                              }
-                                              return null;
-                                            },
-                                          ).marginOnly(right: 10),
+                                    Expanded(
+                                      child: TextFormField(
+                                        controller:
+                                            controller.invoiceNoController,
+                                        keyboardType: TextInputType.text,
+                                        decoration: InputDecoration(
+                                          labelText: LangKeys.invoiceNo.tr,
+                                          hintText: LangKeys.enterInvoice.tr,
                                         ),
-                                        //Date Field
-                                        Expanded(
-                                          child: TextFormField(
-                                            controller:
-                                                controller.dateController,
-                                            readOnly: true,
-                                            decoration: InputDecoration(
-                                              labelText: LangKeys.date.tr,
-                                              hintText: LangKeys.enterDate.tr,
-                                              // suffixIcon: Icon(
-                                              //   IconlyLight.calendar,
-                                              //   size: 18.sp,
-                                              // ),
-                                              // suffixIconConstraints:
-                                              //     BoxConstraints(minWidth: 16 * 1.5),
-                                            ),
-                                            onTap: () => showDatePicker(
-                                              context: context,
-                                              initialDate: DateTime.now(),
-                                              firstDate: DateTime(2000),
-                                              lastDate: DateTime(2030),
-                                            ).then(
-                                              (selectedDate) => controller
-                                                      .dateController.text =
+                                        validator: (value) {
+                                          if (value == null || value.isEmpty) {
+                                            return LangKeys
+                                                .pleaseEnterInvoiceNumber.tr;
+                                          }
+                                          return null;
+                                        },
+                                      ).marginOnly(right: 10.w),
+                                    ),
+                                    //Date Field
+                                    Expanded(
+                                      child: TextFormField(
+                                        controller: controller.dateController,
+                                        readOnly: true,
+                                        decoration: InputDecoration(
+                                          labelText: LangKeys.date.tr,
+                                          hintText: LangKeys.enterDate.tr,
+                                          // suffixIcon: Icon(
+                                          //   IconlyLight.calendar,
+                                          //   size: 18.sp,
+                                          // ),
+                                          // suffixIconConstraints:
+                                          //     BoxConstraints(minWidth: 16 * 1.5),
+                                        ),
+                                        onTap: () => showDatePicker(
+                                          context: context,
+                                          initialDate: DateTime.now(),
+                                          firstDate: DateTime(2000),
+                                          lastDate: DateTime(2030),
+                                        ).then(
+                                          (selectedDate) =>
+                                              controller.dateController.text =
                                                   DateFormat('dd/MM/yyyy')
                                                       .format(selectedDate!),
-                                            ),
-                                          ),
                                         ),
-
-                                        //Time Field
-                                        Visibility(
-                                          visible: controller.drawerSettings[
-                                              'transaction_header']!['time']!,
-                                          child: Expanded(
-                                            child: TextFormField(
-                                              controller:
-                                                  controller.timeController,
-                                              readOnly: true,
-                                              decoration: InputDecoration(
-                                                labelText: LangKeys.time.tr,
-                                                hintText: LangKeys.enterTime.tr,
-                                                // suffixIcon: Icon(
-                                                //   MdiIcons.clockOutline,
-                                                //   size: 18.sp,
-                                                // ),
-                                                // suffixIconConstraints:
-                                                //     BoxConstraints(minWidth: 16 * 1.5),
-                                              ),
-                                              onTap: () => showTimePicker(
-                                                context: context,
-                                                initialTime: TimeOfDay.now(),
-                                              ).then(
-                                                (selectedTime) => controller
-                                                        .timeController.text =
-                                                    selectedTime!
-                                                        .format(context),
-                                              ),
-                                            ).marginOnly(left: 10),
-                                          ),
-                                        )
-                                      ],
+                                      ),
                                     ),
-                                    const RSizedBox(height: 16),
+
+                                    //Time Field
+                                    Visibility(
+                                      visible: controller.drawerSettings[
+                                          'transaction_header']!['time']!,
+                                      child: Expanded(
+                                        child: TextFormField(
+                                          controller: controller.timeController,
+                                          readOnly: true,
+                                          decoration: InputDecoration(
+                                            labelText: LangKeys.time.tr,
+                                            hintText: LangKeys.enterTime.tr,
+                                            // suffixIcon: Icon(
+                                            //   MdiIcons.clockOutline,
+                                            //   size: 18.sp,
+                                            // ),
+                                            // suffixIconConstraints:
+                                            //     BoxConstraints(minWidth: 16 * 1.5),
+                                          ),
+                                          onTap: () => showTimePicker(
+                                            context: context,
+                                            initialTime: TimeOfDay.now(),
+                                          ).then(
+                                            (selectedTime) => controller
+                                                    .timeController.text =
+                                                selectedTime!.format(context),
+                                          ),
+                                        ).marginOnly(left: 10.w),
+                                      ),
+                                    )
                                   ],
-                                ),
+                                ).marginOnly(bottom: 16.h),
 
                                 //Party Selection
                                 Column(
@@ -361,7 +365,8 @@ class AddPurchaseView extends StatelessWidget {
                                       child: ObxValue(
                                         (party) => Text.rich(
                                           TextSpan(
-                                            text: '${LangKeys.partyBalance.tr}:  ',
+                                            text:
+                                                '${LangKeys.partyBalance.tr}:  ',
                                             children: [
                                               TextSpan(
                                                 text:
@@ -379,7 +384,7 @@ class AddPurchaseView extends StatelessWidget {
                                                     "Due" => AcnooAppColors.k05,
                                                     _ => AcnooAppColors.k05
                                                   },
-                                                  fontSize: 13,
+                                                  fontSize: 13.sp,
                                                   fontWeight: FontWeight.w500,
                                                 ),
                                               )
@@ -388,7 +393,7 @@ class AddPurchaseView extends StatelessWidget {
                                           style: AcnooTextStyle.kSubtitleText
                                               .copyWith(
                                             color: AcnooAppColors.k03,
-                                            fontSize: 13,
+                                            fontSize: 13.sp,
                                             fontWeight: FontWeight.w500,
                                           ),
                                         ),
@@ -410,7 +415,8 @@ class AddPurchaseView extends StatelessWidget {
                                         ),
                                         emptyWidget:
                                             AcnooDropdownSearchItem.emptyItem(
-                                          notFoundText: LangKeys.partiesNotFound.tr,
+                                          notFoundText:
+                                              LangKeys.partiesNotFound.tr,
                                           onTrailingTap: () async {
                                             FocusScope.of(context).unfocus();
                                             await Get.toNamed(
@@ -431,7 +437,8 @@ class AddPurchaseView extends StatelessWidget {
                                           // First Item
                                           AcnooDropdownSearchItem.firstItem<
                                               partiesModel.Party>(
-                                            title: LangKeys.showingSaveParties.tr,
+                                            title:
+                                                LangKeys.showingSaveParties.tr,
                                             subTitle: LangKeys.addNew.tr,
                                             onTap: () async {
                                               FocusScope.of(context).unfocus();
@@ -476,11 +483,13 @@ class AddPurchaseView extends StatelessWidget {
                                         maxSuggestionsInViewPort: 4,
                                         validator: (value) {
                                           if (value == null || value.isEmpty) {
-                                            return LangKeys.pleaseSelectAParty.tr;
+                                            return LangKeys
+                                                .pleaseSelectAParty.tr;
                                           } else if (controller
                                                   .selectedParty.value ==
                                               null) {
-                                            return LangKeys.pleaseSelectAValidParty.tr;
+                                            return LangKeys
+                                                .pleaseSelectAValidParty.tr;
                                           }
                                           return null;
                                         },
@@ -493,7 +502,8 @@ class AddPurchaseView extends StatelessWidget {
                                             // First Item
                                             AcnooDropdownSearchItem.firstItem<
                                                 partiesModel.Party>(
-                                              title: LangKeys.showingSaveParties.tr,
+                                              title: LangKeys
+                                                  .showingSaveParties.tr,
                                               subTitle: LangKeys.addNew.tr,
                                               onTap: () async {
                                                 FocusScope.of(context)
@@ -544,7 +554,7 @@ class AddPurchaseView extends StatelessWidget {
                                         },
                                       ),
                                       controller.supplierList,
-                                    ).marginOnly(bottom: 20),
+                                    ).marginOnly(bottom: 20.h),
                                   ],
                                 ),
 
@@ -665,7 +675,7 @@ class AddPurchaseView extends StatelessWidget {
                                             Container(
                                               decoration: BoxDecoration(
                                                 borderRadius:
-                                                    BorderRadius.circular(4),
+                                                    BorderRadius.circular(4.r),
                                                 border: Border.all(
                                                   color: field.hasError
                                                       ? AcnooAppColors.k06
@@ -685,8 +695,9 @@ class AddPurchaseView extends StatelessWidget {
                                                   child: Container(
                                                     padding:
                                                         REdgeInsets.symmetric(
-                                                            horizontal: 12,
-                                                            vertical: 10),
+                                                      horizontal: 12,
+                                                      vertical: 10,
+                                                    ),
                                                     margin: REdgeInsets.all(6),
                                                     decoration: ShapeDecoration(
                                                       color: Color(0xffEEF3FF),
@@ -694,7 +705,7 @@ class AddPurchaseView extends StatelessWidget {
                                                           RoundedRectangleBorder(
                                                         borderRadius:
                                                             BorderRadius
-                                                                .circular(4),
+                                                                .circular(4.r),
                                                       ),
                                                     ),
                                                     child: Row(
@@ -725,8 +736,9 @@ class AddPurchaseView extends StatelessWidget {
                                                             height: 100.h,
                                                             alignment: Alignment
                                                                 .center,
-                                                            child: Text(
-                                                                LangKeys.noItemAddedYet.tr),
+                                                            child: Text(LangKeys
+                                                                .noItemAddedYet
+                                                                .tr),
                                                           )
                                                         : ListView.builder(
                                                             physics:
@@ -930,7 +942,8 @@ class AddPurchaseView extends StatelessWidget {
                                               controller.discountAmount > 0,
                                           child: Text.rich(
                                             TextSpan(
-                                              text: '${LangKeys.totalDiscount.tr}: ',
+                                              text:
+                                                  '${LangKeys.totalDiscount.tr}: ',
                                               children: [
                                                 TextSpan(
                                                   text:
@@ -975,7 +988,8 @@ class AddPurchaseView extends StatelessWidget {
                                           Flexible(
                                             child: Text.rich(
                                               TextSpan(
-                                                text: '${LangKeys.totalQty.tr}: ',
+                                                text:
+                                                    '${LangKeys.totalQty.tr}: ',
                                                 children: [
                                                   TextSpan(
                                                     text:
@@ -1001,7 +1015,8 @@ class AddPurchaseView extends StatelessWidget {
                                           Flexible(
                                             child: Text.rich(
                                               TextSpan(
-                                                text: '${LangKeys.subtotal.tr}: ',
+                                                text:
+                                                    '${LangKeys.subtotal.tr}: ',
                                                 children: [
                                                   TextSpan(
                                                     text:
@@ -1114,12 +1129,14 @@ class AddPurchaseView extends StatelessWidget {
                                             //Title Section
                                             Container(
                                               padding: REdgeInsets.symmetric(
-                                                  horizontal: 12, vertical: 8),
+                                                horizontal: 12,
+                                                vertical: 8,
+                                              ),
                                               decoration: BoxDecoration(
                                                 color: AcnooAppColors.kbg,
                                                 borderRadius:
                                                     BorderRadius.vertical(
-                                                  top: Radius.circular(5),
+                                                  top: Radius.circular(5.r),
                                                 ),
                                               ),
                                               child: Row(
@@ -1572,7 +1589,8 @@ class AddPurchaseView extends StatelessWidget {
                                                 Expanded(
                                                   child: Text(
                                                     controller.dueAmount < 0
-                                                        ? LangKeys.changeAmount.tr
+                                                        ? LangKeys
+                                                            .changeAmount.tr
                                                         : LangKeys.dueAmount.tr,
                                                     style: AcnooTextStyle
                                                         .kSubtitleText
@@ -1728,14 +1746,18 @@ class AddPurchaseView extends StatelessWidget {
                             ],
                           ),
                         ),
-                        const RSizedBox(height: 12),
 
                         //Loan Facilities
                         Visibility(
-                          visible: controller.selectedPaymentType.value?.name ==
-                              'Loan',
+                          visible:
+                              controller.selectedPaymentType.value?.id == 5,
                           child: Container(
-                            margin: REdgeInsets.fromLTRB(20, 4, 20, 12),
+                            margin: REdgeInsets.fromLTRB(
+                              _screenXPadding,
+                              4,
+                              _screenXPadding,
+                              12,
+                            ),
                             clipBehavior: Clip.antiAlias,
                             decoration: BoxDecoration(
                               border: Border.all(
@@ -2213,7 +2235,7 @@ class AddPurchaseView extends StatelessWidget {
                                   return null;
                                 },
                               ),
-                              const Gap(16),
+                              const RSizedBox(height: 16),
 
                               // Transaction ID
                               TextFormField(
@@ -2231,7 +2253,10 @@ class AddPurchaseView extends StatelessWidget {
                                 },
                               ),
                             ],
-                          ).paddingSymmetric(horizontal: 20, vertical: 12),
+                          ).paddingSymmetric(
+                            horizontal: _screenXPadding.w,
+                            vertical: _screenYPadding.h,
+                          ),
                         ),
 
                         //Bank
@@ -2290,7 +2315,7 @@ class AddPurchaseView extends StatelessWidget {
                                   return null;
                                 },
                               ),
-                              const Gap(16),
+                              const RSizedBox(height: 16),
 
                               // Transaction ID
                               TextFormField(
@@ -2308,60 +2333,60 @@ class AddPurchaseView extends StatelessWidget {
                                 },
                               ),
                             ],
-                          ).paddingSymmetric(horizontal: 20, vertical: 12),
+                          ).paddingSymmetric(
+                            horizontal: _screenXPadding.w,
+                            vertical: _screenYPadding.h,
+                          ),
                         ),
 
                         //Description & Image
-                        Visibility(
-                          visible: controller.selectedPaymentType.value?.name ==
-                              'Cheque',
-                          child: Padding(
-                            padding: REdgeInsets.fromLTRB(20, 12, 20, 0),
-                            child: Row(
-                              mainAxisAlignment: MainAxisAlignment.center,
-                              children: [
-                                Visibility(
-                                  visible: controller.drawerSettings[
-                                      'transaction_header']!['description']!,
-                                  child: Expanded(
-                                    flex: 7,
-                                    child: RSizedBox(
-                                      height: 72,
-                                      child: TextFormField(
-                                        maxLines: 2,
-                                        decoration: InputDecoration(
-                                            labelText: LangKeys.description.tr,
-                                            hintText: LangKeys.addNote.tr),
-                                      ),
+                        Padding(
+                          padding: REdgeInsets.fromLTRB(
+                            _screenXPadding,
+                            16,
+                            _screenXPadding,
+                            0,
+                          ),
+                          child: Row(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              Visibility(
+                                visible: controller.drawerSettings[
+                                        'transaction_header']?['description'] ??
+                                    false,
+                                child: Expanded(
+                                  flex: 7,
+                                  child: RSizedBox(
+                                    height: 72,
+                                    child: TextFormField(
+                                      maxLines: 2,
+                                      decoration: InputDecoration(
+                                          labelText: LangKeys.description.tr,
+                                          hintText: LangKeys.addNote.tr),
                                     ),
                                   ),
                                 ),
-                                Visibility(
-                                  visible: controller.drawerSettings[
-                                      'transaction_header']!['image']!,
-                                  child: Row(
-                                    children: [
-                                      const RSizedBox(width: 10),
-                                      Container(
-                                        padding: REdgeInsets.all(22),
-                                        decoration: BoxDecoration(
-                                          borderRadius:
-                                              BorderRadius.circular(5),
-                                          border: Border.all(
-                                            color: AcnooAppColors.kLine,
-                                          ),
-                                        ),
-                                        child: Icon(
-                                          IconlyBold.camera,
-                                          size: 24.sp,
-                                          color: AcnooAppColors.k03,
-                                        ),
-                                      ),
-                                    ],
+                              ),
+                              Visibility(
+                                visible: controller.drawerSettings[
+                                        'transaction_header']?['image'] ??
+                                    false,
+                                child: Container(
+                                  padding: REdgeInsets.all(22),
+                                  decoration: BoxDecoration(
+                                    borderRadius: BorderRadius.circular(5),
+                                    border: Border.all(
+                                      color: AcnooAppColors.kLine,
+                                    ),
                                   ),
-                                )
-                              ],
-                            ),
+                                  child: Icon(
+                                    IconlyBold.camera,
+                                    size: 24.sp,
+                                    color: AcnooAppColors.k03,
+                                  ),
+                                ).marginOnly(left: 10.w),
+                              )
+                            ],
                           ),
                         )
                       ],

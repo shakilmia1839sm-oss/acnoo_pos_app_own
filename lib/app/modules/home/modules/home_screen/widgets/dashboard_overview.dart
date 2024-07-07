@@ -85,7 +85,7 @@ class _AcnooDashboardOverviewState extends State<AcnooDashboardOverview> {
                       bgColor: Color(0xffD6F1E0),
                       amount: totalItem,
                       title: LangKeys.totalItems.tr,
-                      showDollaSign: false,
+                      showCurrency: false,
                     ),
                   ),
                   SizedBox(width: 10),
@@ -94,7 +94,7 @@ class _AcnooDashboardOverviewState extends State<AcnooDashboardOverview> {
                       bgColor: Color(0xffFFE7CB),
                       amount: totalItemCategory,
                       title: LangKeys.itemCategory.tr,
-                      showDollaSign: false,
+                      showCurrency: false,
                     ),
                   ),
                 ],
@@ -180,7 +180,7 @@ class _AcnooDashboardOverviewState extends State<AcnooDashboardOverview> {
                     child: OverviewContainer(
                       bgColor: Color(0xffFFD6E2),
                       amount: lowStockItems,
-                      showDollaSign: false,
+                      showCurrency: false,
                       title: LangKeys.lowStock.tr,
                     ),
                   ),
@@ -558,9 +558,6 @@ class _AcnooDashboardOverviewState extends State<AcnooDashboardOverview> {
 
         print(itemData.data?.product);
       });
-
     });
-
-
   }
 }

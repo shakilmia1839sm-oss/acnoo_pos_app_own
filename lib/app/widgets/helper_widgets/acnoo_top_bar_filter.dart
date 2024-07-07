@@ -2,13 +2,12 @@ import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 
 import 'package:dropdown_button2/dropdown_button2.dart';
-import 'package:gap/gap.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:iconly/iconly.dart';
 import 'package:intl/intl.dart';
 import 'package:unicons/unicons.dart';
 
-import '../../../core/helpers/extensions.dart';
 import '../../../services/language/lang_keys.dart';
 import '../constants.dart';
 
@@ -142,104 +141,99 @@ class _AcnooTopbarFilterState extends State<AcnooTopbarFilter> {
 
   @override
   Widget build(BuildContext context) {
-    return LayoutBuilder(
-      builder: (context, constraints) {
-        final _size = constraints.biggest;
-
-        return Container(
-          height: 50.fWidth(_size),
-          padding: EdgeInsets.symmetric(horizontal: 20.fWidth(_size)),
-          decoration: BoxDecoration(
-            border: Border(
-              bottom: BorderSide(color: AcnooAppColors.kLine, width: 1.2),
+    final _screenXPadding = AcnooGlobalSpacing.screeXPadding;
+    // final _screenYPadding = AcnooGlobalSpacing.screeYPadding;
+    return Container(
+      height: 50.w,
+      padding: REdgeInsets.symmetric(horizontal: _screenXPadding),
+      decoration: BoxDecoration(
+        border: Border(
+          bottom: BorderSide(color: AcnooAppColors.kLine, width: 1.2),
+        ),
+      ),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        children: [
+          Flexible(
+            flex: 8,
+            child: Row(
+              children: [
+                Flexible(
+                  child: Icon(
+                    IconlyLight.calendar,
+                    size: 20.sp,
+                    color: AcnooAppColors.kPrimary,
+                  ),
+                ),
+                const RSizedBox(width: 8),
+                Text.rich(
+                  TextSpan(
+                    children: [
+                      TextSpan(
+                        text: _fromDate,
+                        style: AcnooTextStyle.kSubtitleText.copyWith(
+                          fontSize: 14.sp,
+                        ),
+                        recognizer: TapGestureRecognizer()
+                          ..onTap = () => selectDateRange(context, true),
+                      ),
+                      TextSpan(
+                        text: '  ${LangKeys.to.tr}  ',
+                        style: AcnooTextStyle.kSubtitleText.copyWith(
+                          fontSize: 14.sp,
+                          fontWeight: FontWeight.w500,
+                        ),
+                      ),
+                      TextSpan(
+                        text: _toDate,
+                        recognizer: TapGestureRecognizer()
+                          ..onTap = () => selectDateRange(context, false),
+                      )
+                    ],
+                  ),
+                  style: AcnooTextStyle.kSubtitleText.copyWith(
+                    fontSize: 14.sp,
+                  ),
+                )
+              ],
             ),
           ),
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Flexible(
-                flex: 8,
-                child: Row(
-                  children: [
-                    Flexible(
-                      child: Icon(
-                        IconlyLight.calendar,
-                        size: 20.fWidth(_size),
-                        color: AcnooAppColors.kPrimary,
-                      ),
-                    ),
-                    Flexible(child: Gap(8.fWidth(_size))),
-                    Text.rich(
-                      TextSpan(
-                        children: [
-                          TextSpan(
-                            text: _fromDate,
-                            style: AcnooTextStyle.kSubtitleText.copyWith(
-                              fontSize: 14.fWidth(_size),
-                              fontWeight: FontWeight.w500,
-                            ),
-                            recognizer: TapGestureRecognizer()
-                              ..onTap = () => selectDateRange(context, true),
-                          ),
-                          TextSpan(
-                            text: '  ${LangKeys.to.tr}  ',
-                            style: AcnooTextStyle.kSubtitleText.copyWith(
-                              fontSize: 14.fWidth(_size),
-                              fontWeight: FontWeight.w500,
-                            ),
-                          ),
-                          TextSpan(
-                            text: _toDate,
-                            recognizer: TapGestureRecognizer()
-                              ..onTap = () => selectDateRange(context, false),
-                          )
-                        ],
-                      ),
-                      style: AcnooTextStyle.kSubtitleText.copyWith(
-                        fontSize: 14.fWidth(_size),
-                      ),
-                    )
-                  ],
-                ),
-              ),
-              VerticalDivider(
-                color: AcnooAppColors.kParagraphColor,
-                width: 2.5,
-                indent: 50 / 5,
-                endIndent: 50 / 5,
-              ),
-              Flexible(
-                flex: 4,
-                child: DropdownButton2(
-                  underline: SizedBox.shrink(),
-                  style: AcnooDropdownStyle.textStyle.copyWith(
-                    fontSize: 14.fWidth(_size),
-                    color: AcnooAppColors.kParagraphColor,
-                  ),
-                  buttonStyleData: ButtonStyleData(
-                    height: 50.fWidth(_size),
-                    padding: EdgeInsets.zero,
-                  ),
-                  isDense: true,
-                  iconStyleData: IconStyleData(
-                    icon: Icon(UniconsLine.angle_down),
-                    iconEnabledColor: AcnooAppColors.kPrimary,
-                    iconSize: 20.fWidth(_size),
-                  ),
-                  value: _selectedFilter,
-                  items: _filters
-                      .map((filter) => DropdownMenuItem(
-                            child: Text(filter),
-                            value: filter,
-                          ))
-                      .toList(),
-                  onChanged: selectFilter,
-                ),
-              ),
-            ],
+          VerticalDivider(
+            color: AcnooAppColors.kParagraphColor,
+            width: 2.5,
+            indent: 50 / 5,
+            endIndent: 50 / 5,
           ),
-        );
-      },
+          Flexible(
+            flex: 4,
+            child: DropdownButton2(
+              underline: SizedBox.shrink(),
+              style: AcnooDropdownStyle.textStyle.copyWith(
+                fontSize: 14.sp,
+                color: AcnooAppColors.kParagraphColor,
+              ),
+              buttonStyleData: ButtonStyleData(
+                height: 50.h,
+                padding: EdgeInsets.zero,
+              ),
+              isDense: true,
+              iconStyleData: IconStyleData(
+                icon: Icon(UniconsLine.angle_down),
+                iconEnabledColor: AcnooAppColors.kPrimary,
+                iconSize: 20.sp,
+              ),
+              value: _selectedFilter,
+              items: _filters
+                  .map((filter) => DropdownMenuItem(
+                        child: Text(filter),
+                        value: filter,
+                      ))
+                  .toList(),
+              onChanged: selectFilter,
+            ),
+          ),
+        ],
+      ),
     );
   }
 }

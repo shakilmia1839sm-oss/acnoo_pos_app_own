@@ -253,7 +253,7 @@ class DashboardView extends StatelessWidget {
                                       .overviewModel.value.dataa?.product ??
                                   0,
                               title: 'Total Items',
-                              showDollaSign: false,
+                              showCurrency: false,
                             ),
                           ),
                           SizedBox(width: 10),
@@ -264,7 +264,7 @@ class DashboardView extends StatelessWidget {
                                       ?.productcategory ??
                                   0,
                               title: 'Item Category',
-                              showDollaSign: false,
+                              showCurrency: false,
                             ),
                           ),
                         ],
@@ -311,7 +311,7 @@ class DashboardView extends StatelessWidget {
                               amount: controller.overviewModel.value.dataa
                                       ?.lowstockitem ??
                                   0,
-                              showDollaSign: false,
+                              showCurrency: false,
                               title: 'Low stock',
                             ),
                           ),

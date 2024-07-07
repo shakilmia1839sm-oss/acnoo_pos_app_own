@@ -1,9 +1,10 @@
-import 'package:dropdown_button2/dropdown_button2.dart';
-import 'package:electronics_pos/services/language/lang_keys.dart';
 import 'package:flutter/material.dart';
-import 'package:gap/gap.dart';
+
+import 'package:dropdown_button2/dropdown_button2.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 
+import '../../../services/language/lang_keys.dart';
 import '../constants.dart';
 
 class AcnooFilterBottomSheet<T> extends StatefulWidget {
@@ -48,11 +49,16 @@ class _AcnooFilterBottomSheetState<T> extends State<AcnooFilterBottomSheet> {
 
   @override
   Widget build(BuildContext bsContext) {
+    final _screenXPadding = AcnooGlobalSpacing.screeXPadding;
+    final _screenYPadding = AcnooGlobalSpacing.screeYPadding;
     return Column(
       children: [
         // Bottom Sheet Header
         Container(
-          padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 6),
+          padding: REdgeInsets.symmetric(
+            horizontal: _screenXPadding,
+            vertical: 6,
+          ),
           decoration: BoxDecoration(
             border: Border(
               bottom: BorderSide(
@@ -73,7 +79,10 @@ class _AcnooFilterBottomSheetState<T> extends State<AcnooFilterBottomSheet> {
               IconButton(
                 onPressed: () => Navigator.pop(bsContext),
                 icon: Icon(Icons.close),
-                visualDensity: VisualDensity(horizontal: -4, vertical: -4),
+                visualDensity: const VisualDensity(
+                  horizontal: -4,
+                  vertical: -4,
+                ),
               )
             ],
           ),
@@ -82,13 +91,18 @@ class _AcnooFilterBottomSheetState<T> extends State<AcnooFilterBottomSheet> {
         // Filters
         Expanded(
           child: Padding(
-            padding: const EdgeInsets.fromLTRB(20, 20, 20, 12),
+            padding: REdgeInsets.fromLTRB(
+              _screenXPadding,
+              20,
+              _screenXPadding,
+              12,
+            ),
             child: widget.filters.isEmpty
                 ? Center(
                     child: Text(
                       LangKeys.noFilterAdded.tr,
                       style: AcnooTextStyle.kSubtitleText.copyWith(
-                        fontSize: 18,
+                        fontSize: 18.sp,
                       ),
                     ),
                   )
@@ -99,7 +113,7 @@ class _AcnooFilterBottomSheetState<T> extends State<AcnooFilterBottomSheet> {
                         final filters = widget.filters[filtersIndex];
 
                         return Padding(
-                          padding: EdgeInsets.only(
+                          padding: REdgeInsets.only(
                             bottom: filtersIndex + 1 == widget.filters.length
                                 ? 0
                                 : 16,
@@ -138,7 +152,10 @@ class _AcnooFilterBottomSheetState<T> extends State<AcnooFilterBottomSheet> {
 
         //Action Buttons
         Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
+          padding: REdgeInsets.symmetric(
+            horizontal: _screenXPadding,
+            vertical: _screenYPadding,
+          ),
           child: Row(
             children: [
               //Cancel Button
@@ -149,7 +166,7 @@ class _AcnooFilterBottomSheetState<T> extends State<AcnooFilterBottomSheet> {
                   child: Text(LangKeys.cancel.tr),
                 ),
               ),
-              const Gap(18),
+              const RSizedBox(width: 18),
 
               //Apply Button
               Expanded(

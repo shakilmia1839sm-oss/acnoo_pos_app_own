@@ -1,9 +1,10 @@
 import 'package:flutter/material.dart';
+
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:gap/gap.dart';
 import 'package:get/get.dart';
 import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
 import 'package:share_plus/share_plus.dart';
+
 import '../../../../../../services/language/lang_keys.dart';
 import '../../../../../data/business/sales/sale/sales_list_model.dart';
 import '../../../../../widgets/common_widgets.dart';
@@ -19,6 +20,8 @@ class SalesListView extends StatelessWidget {
   const SalesListView({super.key});
   @override
   Widget build(BuildContext context) {
+    final _screenXPadding = AcnooGlobalSpacing.screeXPadding;
+    final _screenYPadding = AcnooGlobalSpacing.screeYPadding;
     return GetBuilder<SalesListController>(
       init: SalesListController(),
       builder: (controller) => GestureDetector(
@@ -28,17 +31,20 @@ class SalesListView extends StatelessWidget {
             title: Text(LangKeys.salesList.tr),
             actions: [
               Padding(
-                padding: REdgeInsets.symmetric(horizontal: 20, vertical: 16),
+                padding: REdgeInsets.symmetric(
+                  horizontal: _screenXPadding,
+                  vertical: _screenYPadding,
+                ),
                 child: Row(
                   children: [
                     ReportGenBtn.excelIcon(
                       onTap: controller.getPdfSaleReportExcel,
                     ),
-                    RSizedBox(width: 16),
+                    const RSizedBox(width: 16),
                     ReportGenBtn.pdfIcon(
                       onTap: controller.getPdfSalesReport,
                     ),
-                    RSizedBox(width: 16),
+                    const RSizedBox(width: 16),
                     AcnooDateFilterDropdown(
                       onChanged: ({fromDate, toDate}) {
                         controller.fromDate = fromDate;
@@ -75,7 +81,7 @@ class SalesListView extends StatelessWidget {
                           bgColor: Color(0xffD7FFEE),
                         ),
                       ),
-                      const Gap(10),
+                      const RSizedBox(width: 10),
                       Expanded(
                         child: OverviewContainer(
                           amount: controller.totalDue.value,
@@ -83,7 +89,7 @@ class SalesListView extends StatelessWidget {
                           bgColor: Color(0xffFFD9D9),
                         ),
                       ),
-                      const Gap(10),
+                      const RSizedBox(width: 10),
                       Expanded(
                         child: OverviewContainer(
                           amount: controller.totalReturn.value,
@@ -94,14 +100,15 @@ class SalesListView extends StatelessWidget {
                     ],
                   ),
                 ),
-                const Gap(16),
+                const RSizedBox(height: 16),
+
                 //SearchField
                 AcnooSearchInputField(
                   controller: controller.searchController,
                   onFilterTap: () => showModalBottomSheet(
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.vertical(
-                        top: Radius.circular(30),
+                        top: Radius.circular(30.r),
                       ),
                     ),
                     context: context,
@@ -131,14 +138,18 @@ class SalesListView extends StatelessWidget {
                   onChanged: (_) => controller.pagingController.refresh(),
                 ),
               ],
-            ).paddingOnly(top: 20, left: 20, right: 20),
+            ).paddingOnly(
+              top: _screenYPadding.h,
+              left: _screenXPadding.w,
+              right: _screenXPadding.w,
+            ),
             child: RefreshIndicator.adaptive(
               onRefresh: () async => await Future.sync(
                 () => controller.pagingController.refresh(),
               ),
               child: PagedListView(
                 pagingController: controller.pagingController,
-                padding: const EdgeInsets.only(bottom: 80),
+                padding: REdgeInsets.only(bottom: 80),
                 keyboardDismissBehavior:
                     ScrollViewKeyboardDismissBehavior.onDrag,
                 builderDelegate: PagedChildBuilderDelegate<SaleData>(

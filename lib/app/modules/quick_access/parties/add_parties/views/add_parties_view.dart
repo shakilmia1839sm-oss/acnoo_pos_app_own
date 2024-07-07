@@ -1,143 +1,170 @@
+import 'package:flutter/material.dart';
+
 import 'package:bootstrap_icons/bootstrap_icons.dart';
 import 'package:dotted_border/dotted_border.dart';
 import 'package:dropdown_button2/dropdown_button2.dart';
-import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:iconly/iconly.dart';
 import 'package:intl/intl.dart';
+
 import '../../../../../../core/helpers/extensions.dart';
 import '../../../../../../core/helpers/number_formatter.dart';
+import '../../../../../../services/language/lang_keys.dart';
 import '../../../../../data/business/business_settings/business_settings_repo.dart';
 import '../../../../../widgets/common_widgets.dart';
 import '../../../../../widgets/constants.dart';
 import '../../../../../widgets/helper_widgets/loading_widget.dart';
 import '../controllers/add_parties_controller.dart';
-import '../../../../../../services/language/lang_keys.dart';
 part '../widgets/add_parties_drawer.dart';
+
 class AddPartiesView extends StatelessWidget {
   const AddPartiesView({super.key});
 
   @override
   Widget build(BuildContext context) {
+    final _screenXPadding = AcnooGlobalSpacing.screeXPadding;
+    final _screenYPadding = AcnooGlobalSpacing.screeYPadding;
     return GetBuilder<AddPartiesController>(
       init: AddPartiesController(),
-      builder: (controller) => Scaffold(
-        key: controller.scaffoldKey,
-        appBar: AppBar(
-          title: Text(controller.isEditMode ? LangKeys.editParty.tr : LangKeys.addParty.tr),
-          actions: [
-            // Settings Drawer Button
-            IconButton(
-              onPressed: () =>
-                  controller.scaffoldKey.currentState?.openEndDrawer(),
-              icon: Icon(
-                IconlyLight.setting,
-                size: 24,
+      builder: (controller) => GestureDetector(
+        onTap: () => FocusManager.instance.primaryFocus?.unfocus(),
+        child: Scaffold(
+          key: controller.scaffoldKey,
+          appBar: AppBar(
+            title: Text(
+              controller.isEditMode
+                  ? LangKeys.editParty.tr
+                  : LangKeys.addParty.tr,
+            ),
+            actions: [
+              // Settings Drawer Button
+              IconButton(
+                onPressed: () =>
+                    controller.scaffoldKey.currentState?.openEndDrawer(),
+                icon: Icon(
+                  IconlyLight.setting,
+                  size: 24,
+                ),
               ),
-            ),
-          ],
-        ),
-        bottomNavigationBar: Container(
-          color: AcnooAppColors.kWhite,
-          padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
-          child: TextButton(
-            onPressed: () async {
-              if (controller.formKey.currentState!.validate()) {
-                var _status = await (controller.isEditMode
-                    ? controller.handleUpdatingParty(
-                        loadingWidget: AcnooLoadingWidget(),
-                      )
-                    : controller.handleAddingParty(
-                        loadingWidget: AcnooLoadingWidget(),
-                      ));
-
-                if (_status != null) {
-                  return showScaffoldToast(
-                    context: context,
-                    message: _status,
-                  );
-                }
-
-                Get.back(result: {"updated": true});
-              }
-            },
-            style: AcnooButtonStyle.kPrimaryTextButton,
-            child: Text(controller.isEditMode ? LangKeys.update.tr : LangKeys.save.tr),
+            ],
           ),
-        ),
 
-        // Settings Drawer
-        endDrawer: __AddPartiesDrawerSettings(controller: controller),
-        onEndDrawerChanged: (isOpened) {
-          controller.handleSavingSettings(
-            isOpened: isOpened,
-            onError: (error) => showScaffoldToast(
-              context: context,
-              message: error,
+          bottomNavigationBar: Container(
+            color: AcnooAppColors.kWhite,
+            padding: REdgeInsets.symmetric(
+              horizontal: _screenXPadding,
+              vertical: _screenYPadding,
             ),
-          );
-        },
+            child: TextButton(
+              onPressed: () async {
+                if (controller.formKey.currentState!.validate()) {
+                  var _status = await (controller.isEditMode
+                      ? controller.handleUpdatingParty(
+                          loadingWidget: AcnooLoadingWidget(),
+                        )
+                      : controller.handleAddingParty(
+                          loadingWidget: AcnooLoadingWidget(),
+                        ));
 
-        body: AcnooScaffoldContainer(
-          child: Form(
-            key: controller.formKey,
-            child: SingleChildScrollView(
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  // Party Required Info Field
-                  __buildRequiredFields(context, controller),
-                  // Party Tabbar
-                  Visibility(
-                    visible: controller.selectedPartyType != null ||
-                        controller.partyPhoneController.text.isNotEmpty,
-                    child: DecoratedBox(
-                      decoration: BoxDecoration(
-                        color: AcnooAppColors.kbg2,
-                        border: Border(
-                          bottom: BorderSide(
-                            color: AcnooAppColors.kLine,
-                          ),
-                        ),
-                      ),
-                      child: TabBar(
-                        controller: controller.tabController,
-                        tabs: [
-                          LangKeys.balance.tr,
-                          LangKeys.address.tr,
-                          LangKeys.reference.tr,
-                        ].map((_tab) => Tab(child: Text(_tab))).toList(),
-                        labelColor: AcnooAppColors.kPrimary,
-                        indicator: BoxDecoration(
-                          color: AcnooAppColors.kPrimary.withOpacity(0.05),
+                  if (_status != null) {
+                    return showScaffoldToast(
+                      context: context,
+                      message: _status,
+                    );
+                  }
+
+                  Get.back(result: {"updated": true});
+                }
+              },
+              style: AcnooButtonStyle.kPrimaryTextButton,
+              child: Text(controller.isEditMode
+                  ? LangKeys.update.tr
+                  : LangKeys.save.tr),
+            ),
+          ),
+
+          // Settings Drawer
+          endDrawer: __AddPartiesDrawerSettings(controller: controller),
+          onEndDrawerChanged: (isOpened) {
+            controller.handleSavingSettings(
+              isOpened: isOpened,
+              onError: (error) => showScaffoldToast(
+                context: context,
+                message: error,
+              ),
+            );
+          },
+
+          body: AcnooScaffoldContainer(
+            child: Form(
+              key: controller.formKey,
+              child: SingleChildScrollView(
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    // Party Required Info Field
+                    __buildRequiredFields(context, controller).marginSymmetric(
+                      horizontal: _screenXPadding,
+                      vertical: _screenYPadding,
+                    ),
+
+                    // Party Tabbar
+                    Visibility(
+                      visible: controller.selectedPartyType != null ||
+                          controller.partyPhoneController.text.isNotEmpty,
+                      child: DecoratedBox(
+                        decoration: BoxDecoration(
+                          color: AcnooAppColors.kbg2,
                           border: Border(
                             bottom: BorderSide(
-                              color: AcnooAppColors.kPrimary,
-                              width: 1.2,
+                              color: AcnooAppColors.kLine,
                             ),
                           ),
                         ),
-                        onTap: (value) {
-                          controller.tabIndex = value;
-                          FocusManager.instance.primaryFocus?.unfocus();
-                          controller.update();
-                        },
-                        unselectedLabelColor: AcnooAppColors.kParagraphColor,
+                        child: TabBar(
+                          controller: controller.tabController,
+                          tabs: [
+                            LangKeys.balance.tr,
+                            LangKeys.address.tr,
+                            LangKeys.reference.tr,
+                          ].map((_tab) => Tab(child: Text(_tab))).toList(),
+                          labelColor: AcnooAppColors.kPrimary,
+                          indicator: BoxDecoration(
+                            color: AcnooAppColors.kPrimary.withOpacity(0.05),
+                            border: Border(
+                              bottom: BorderSide(
+                                color: AcnooAppColors.kPrimary,
+                                width: 1.2,
+                              ),
+                            ),
+                          ),
+                          onTap: (value) {
+                            controller.tabIndex = value;
+                            FocusManager.instance.primaryFocus?.unfocus();
+                            controller.update();
+                          },
+                          unselectedLabelColor: AcnooAppColors.kParagraphColor,
+                        ),
                       ),
                     ),
-                  ),
 
-                  // Party TabBarView
-                  Visibility(
-                    visible: controller.selectedPartyType != null ||
-                        controller.partyPhoneController.text.isNotEmpty,
-                    child: [
-                      __BalanceTab(controller: controller),
-                      __AddressTab(controller: controller),
-                      __ReferenceTab(controller: controller),
-                    ][controller.tabIndex],
-                  ),
-                ],
+                    // Party TabBarView
+                    Visibility(
+                      visible: controller.selectedPartyType != null ||
+                          controller.partyPhoneController.text.isNotEmpty,
+                      child: [
+                        __BalanceTab(controller: controller),
+                        __AddressTab(controller: controller),
+                        __ReferenceTab(controller: controller),
+                      ][controller.tabIndex]
+                          .marginSymmetric(
+                        horizontal: _screenXPadding,
+                        vertical: _screenYPadding,
+                      ),
+                    ),
+                  ],
+                ),
               ),
             ),
           ),
@@ -157,7 +184,7 @@ class AddPartiesView extends StatelessWidget {
         TextFormField(
           controller: controller.partyNameController,
           decoration: InputDecoration(
-            labelText:  LangKeys.partyNames.tr,
+            labelText: LangKeys.partyNames.tr,
             hintText: LangKeys.enterPartyName.tr,
           ),
           keyboardType: TextInputType.name,
@@ -170,7 +197,7 @@ class AddPartiesView extends StatelessWidget {
             return null;
           },
           onChanged: (value) => controller.update(),
-        ).marginOnly(bottom: 16),
+        ).marginOnly(bottom: 16.h),
 
         // Party Type
         Visibility(
@@ -223,7 +250,7 @@ class AddPartiesView extends StatelessWidget {
               }
               return null;
             },
-          ).marginOnly(bottom: 16),
+          ).marginOnly(bottom: 16.h),
         ),
 
         // Party Phone Number
@@ -244,10 +271,10 @@ class AddPartiesView extends StatelessWidget {
               }
               return null;
             },
-          ).marginOnly(bottom: 16),
+          ),
         ),
       ],
-    ).marginOnly(left: 20, right: 20, top: 20);
+    );
   }
 }
 
@@ -261,6 +288,10 @@ class __BalanceTab extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final _showCreditLimit =
+        (controller.drawerSettings["balance"]?["credit_limit"] ?? false);
+    final _showAsOfDate =
+        (controller.drawerSettings["balance"]?["date"] ?? false);
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: [
@@ -268,7 +299,7 @@ class __BalanceTab extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             // Opening Balance
-            Expanded(
+            Flexible(
               child: TextFormField(
                 controller: controller.openingBalanceController,
                 enabled: !controller.isEditMode &&
@@ -279,11 +310,11 @@ class __BalanceTab extends StatelessWidget {
                 ),
                 keyboardType: TextInputType.number,
                 inputFormatters: [AcnooInputNumberFormatter.commaSeparator],
-              ).marginOnly(right: 14),
+              ).marginOnly(right: 16.w),
             ),
 
             // Balance Type
-            Expanded(
+            Flexible(
               child: DropdownButtonFormField2<String?>(
                 style: AcnooDropdownStyle.textStyle,
                 iconStyleData: AcnooDropdownStyle.iconStyle,
@@ -310,72 +341,59 @@ class __BalanceTab extends StatelessWidget {
               ),
             )
           ],
-        ).marginOnly(bottom: 16),
+        ),
         Visibility(
-          visible: (controller.drawerSettings["balance"]?["credit_limit"] ??
-                  false) ||
-              (controller.drawerSettings["balance"]?["date"] ?? false),
+          visible: _showCreditLimit || _showAsOfDate,
           child: Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               // Credit Limit
               Visibility(
-                visible: (controller.drawerSettings["balance"]
-                        ?["credit_limit"] ??
-                    false),
-                child: Expanded(
+                visible: _showCreditLimit,
+                child: Flexible(
                   child: TextFormField(
-                      controller: controller.creditLimitController,
-                      decoration: InputDecoration(
-                        labelText: LangKeys.creditLimit.tr,
-                        hintText: LangKeys.enterCreditLimit.tr,
-                      ),
-                      keyboardType: TextInputType.number,
-                      inputFormatters: [
-                        AcnooInputNumberFormatter.commaSeparator,
-                      ],
-                      validator: (value) {
-                        if (value == null ||
-                            controller.openingBalanceController.text.isEmpty) {
-                          return null;
-                        }
-
-                        if (value.isNotEmpty &&
-                            controller.selectedBalanceType == 'Due') {
-                          final _creditLimit =
-                              num.tryParse(value.removeComma) ?? 0;
-
-                          final partyBalance = controller.isEditMode
-                              ? (controller.editPartyValue?.balance?.abs() ?? 0)
-                              : num.tryParse(controller.openingBalanceController
-                                      .text.removeComma) ??
-                                  0;
-
-                          if (_creditLimit < partyBalance) {
-                            final _dueBalanceType = controller.isEditMode
-                                ? "party due"
-                                : "opening due";
-                            return 'Credit limit must be greater than $_dueBalanceType balance';
-                          }
-                        }
-
+                    controller: controller.creditLimitController,
+                    decoration: InputDecoration(
+                      labelText: LangKeys.creditLimit.tr,
+                      hintText: LangKeys.enterCreditLimit.tr,
+                    ),
+                    keyboardType: TextInputType.number,
+                    inputFormatters: [
+                      AcnooInputNumberFormatter.commaSeparator,
+                    ],
+                    validator: (value) {
+                      if (value == null ||
+                          controller.openingBalanceController.text.isEmpty) {
                         return null;
-                      }),
+                      }
+
+                      if (value.isNotEmpty &&
+                          controller.selectedBalanceType == 'Due') {
+                        final _creditLimit =
+                            num.tryParse(value.removeComma) ?? 0;
+
+                        final partyBalance = controller.isEditMode
+                            ? (controller.editPartyValue?.balance?.abs() ?? 0)
+                            : num.tryParse(controller.openingBalanceController
+                                    .text.removeComma) ??
+                                0;
+
+                        if (_creditLimit < partyBalance) {
+                          final _dueBalanceType = controller.isEditMode
+                              ? "party due"
+                              : "opening due";
+                          return 'Credit limit must be greater than $_dueBalanceType balance';
+                        }
+                      }
+
+                      return null;
+                    },
+                  ).marginOnly(right: (_showAsOfDate ? 16 : 0).w),
                 ),
               ),
+
+              // As of Date
               Visibility(
-                visible: (controller.drawerSettings["balance"]
-                            ?["credit_limit"] ??
-                        false) &&
-                    (controller.drawerSettings["balance"]?["date"] ?? false),
-                child: SizedBox(
-                  width: 14,
-                ),
-              ),
-              // As Of Date
-              Visibility(
-                visible:
-                    (controller.drawerSettings["balance"]?["date"] ?? false),
+                visible: _showAsOfDate,
                 child: Expanded(
                   child: TextFormField(
                     readOnly: true,
@@ -399,10 +417,10 @@ class __BalanceTab extends StatelessWidget {
                 ),
               )
             ],
-          ),
-        ),
+          ).marginOnly(top: 16.h),
+        )
       ],
-    ).marginAll(20);
+    );
   }
 }
 
@@ -421,16 +439,22 @@ class __AddressTab extends StatelessWidget {
       return Text(
         '${LangKeys.addressSettingIsDisabled.tr}\n${LangKeys.fromDrawerSetting.tr}.',
         textAlign: TextAlign.center,
-      ).marginSymmetric(vertical: 24);
+      ).marginSymmetric(vertical: 24.h);
     } else {
+      final _showAddress =
+          (controller.drawerSettings["address"]?["address"] ?? false);
+      final _showEmail =
+          (controller.drawerSettings["address"]?["email"] ?? false);
+
+      final _showNID =
+          (controller.drawerSettings["address"]?["nid_passport"] ?? false);
       return Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           // Party Address
           Visibility(
-            visible:
-                (controller.drawerSettings["address"]?["address"] ?? false),
+            visible: _showAddress,
             child: TextFormField(
               controller: controller.partyAddressController,
               decoration: InputDecoration(
@@ -438,12 +462,12 @@ class __AddressTab extends StatelessWidget {
                 hintText: LangKeys.enterPartyAddress.tr,
               ),
               keyboardType: TextInputType.streetAddress,
-            ).marginOnly(bottom: 16),
+            ).marginOnly(bottom: 16.h),
           ),
 
           // Party Email Address
           Visibility(
-            visible: (controller.drawerSettings["address"]?["email"] ?? false),
+            visible: _showEmail,
             child: TextFormField(
               controller: controller.partyEmailController,
               decoration: InputDecoration(
@@ -451,32 +475,30 @@ class __AddressTab extends StatelessWidget {
                 hintText: LangKeys.enterPartyEmailAddress.tr,
               ),
               keyboardType: TextInputType.streetAddress,
-            ).marginOnly(bottom: 16),
+            ).marginOnly(bottom: 16.h),
           ),
 
           // Party NID Image
           Visibility(
-            visible: (controller.drawerSettings["address"]?["nid_passport"] ??
-                false),
+            visible: _showNID,
             child: Text(
               LangKeys.nidOrPassword.tr,
               style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                     fontWeight: FontWeight.w500,
                   ),
-            ).marginOnly(bottom: 8),
+            ).marginOnly(bottom: 8.h),
           ),
 
           Visibility(
-            visible: (controller.drawerSettings["address"]?["nid_passport"] ??
-                false),
+            visible: _showNID,
             child: DottedBorder(
               color: AcnooAppColors.k03,
-              radius: Radius.circular(4),
+              radius: Radius.circular(4.r),
               dashPattern: [5, 5, 5],
               strokeCap: StrokeCap.round,
               borderType: BorderType.RRect,
               child: AspectRatio(
-                aspectRatio: 322 / 204,
+                aspectRatio: 322.w / 204.h,
                 child: InkWell(
                   onTap: () => showDialog(
                     context: context,
@@ -516,15 +538,15 @@ class __AddressTab extends StatelessWidget {
                               : null,
                     ),
                     child: Container(
-                      height: 36,
-                      width: 36,
+                      height: 36.w,
+                      width: 36.w,
                       decoration: BoxDecoration(
                         shape: BoxShape.circle,
                         color: AcnooAppColors.kPrimary,
                       ),
                       child: Icon(
                         BootstrapIcons.camera,
-                        size: 20,
+                        size: 20.sp,
                         color: AcnooAppColors.kWhite,
                       ),
                     ),
@@ -534,7 +556,7 @@ class __AddressTab extends StatelessWidget {
             ),
           )
         ],
-      ).marginAll(20);
+      );
     }
   }
 }
@@ -551,7 +573,7 @@ class __ReferenceTab extends StatelessWidget {
       return Text(
         '${LangKeys.referenceSettingIsDisabled.tr}\n${LangKeys.fromDrawerSetting.tr}',
         textAlign: TextAlign.center,
-      ).marginSymmetric(vertical: 24);
+      ).marginSymmetric(vertical: 24.h);
     } else {
       return Form(
         key: controller.refFormKey,
@@ -570,22 +592,25 @@ class __ReferenceTab extends StatelessWidget {
                       TextSpan(
                         text: '(${controller.partyReferences.length} of 3)',
                         style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                              fontSize: 18,
+                              fontSize: 18.sp,
                               color: AcnooAppColors.kParagraphColor,
                             ),
                       ),
                     ],
                   ),
                   style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                        fontSize: 20,
+                        fontSize: 20.sp,
                       ),
                 ),
               ),
             ),
+            const RSizedBox(height: 12),
+
+            // Reference List
             ...List.generate(controller.partyReferences.length, (index) {
               final _reference = controller.partyReferences[index];
               return Padding(
-                padding: EdgeInsets.only(
+                padding: REdgeInsets.only(
                   top: index == 0 ? 10 : 0,
                   bottom: 10,
                 ),
@@ -612,9 +637,9 @@ class __ReferenceTab extends StatelessWidget {
                 child: Text(
                   LangKeys.addReference.tr,
                   style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                        fontSize: 18,
+                        fontSize: 18.sp,
                       ),
-                ).marginOnly(bottom: 8),
+                ).marginOnly(bottom: 10.h),
               ),
             ),
 
@@ -633,7 +658,7 @@ class __ReferenceTab extends StatelessWidget {
                 }
                 return null;
               },
-            ).marginOnly(bottom: 16),
+            ).marginOnly(bottom: 16.h),
 
             // Reference Mobile Number
             TextFormField(
@@ -650,7 +675,7 @@ class __ReferenceTab extends StatelessWidget {
                 }
                 return null;
               },
-            ).marginOnly(bottom: 16),
+            ).marginOnly(bottom: 16.h),
 
             // Reference Email
             TextFormField(
@@ -660,7 +685,7 @@ class __ReferenceTab extends StatelessWidget {
                 hintText: LangKeys.enterEmail.tr,
               ),
               keyboardType: TextInputType.emailAddress,
-            ).marginOnly(bottom: 16),
+            ).marginOnly(bottom: 16.h),
 
             // Reference Address
             TextFormField(
@@ -670,7 +695,7 @@ class __ReferenceTab extends StatelessWidget {
                 hintText: LangKeys.enterAddress.tr,
               ),
               keyboardType: TextInputType.streetAddress,
-            ).marginOnly(bottom: 16),
+            ).marginOnly(bottom: 16.h),
 
             // Reference NID
             Text(
@@ -678,16 +703,16 @@ class __ReferenceTab extends StatelessWidget {
               style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                     fontWeight: FontWeight.w500,
                   ),
-            ).marginOnly(bottom: 8),
+            ).marginOnly(bottom: 8.h),
 
             DottedBorder(
               color: AcnooAppColors.k03,
-              radius: Radius.circular(4),
+              radius: Radius.circular(4.r),
               dashPattern: [5, 5, 5],
               strokeCap: StrokeCap.round,
               borderType: BorderType.RRect,
               child: AspectRatio(
-                aspectRatio: 322 / 204,
+                aspectRatio: 322.w / 204.h,
                 child: InkWell(
                   onTap: () => showDialog(
                     context: context,
@@ -727,22 +752,22 @@ class __ReferenceTab extends StatelessWidget {
                               : null,
                     ),
                     child: Container(
-                      height: 36,
-                      width: 36,
+                      height: 36.w,
+                      width: 36.w,
                       decoration: BoxDecoration(
                         shape: BoxShape.circle,
                         color: AcnooAppColors.kPrimary,
                       ),
                       child: Icon(
                         BootstrapIcons.camera,
-                        size: 20,
+                        size: 20.sp,
                         color: AcnooAppColors.kWhite,
                       ),
                     ),
                   ),
                 ),
               ),
-            ).marginOnly(bottom: 16),
+            ).marginOnly(bottom: 16.h),
 
             // Add Reference
             InkWell(
@@ -782,7 +807,7 @@ class __ReferenceTab extends StatelessWidget {
                   Icon(
                     Icons.add_circle_outline,
                     color: AcnooAppColors.kPrimary,
-                  ).marginOnly(right: 6),
+                  ).marginOnly(right: 6.h),
                   Text(
                     controller.referenceEditModel == null
                         ? LangKeys.addReference.tr
@@ -793,7 +818,7 @@ class __ReferenceTab extends StatelessWidget {
               ),
             )
           ],
-        ).marginOnly(left: 20, right: 20, top: 16, bottom: 20),
+        ),
       );
     }
   }
@@ -807,12 +832,12 @@ class __ReferenceTab extends StatelessWidget {
     bool? isEditing,
   }) {
     return Container(
-      padding: EdgeInsets.symmetric(horizontal: 12, vertical: 4),
+      padding: REdgeInsets.symmetric(horizontal: 12, vertical: 4),
       decoration: BoxDecoration(
         border: Border.all(
           color: AcnooAppColors.kLine,
         ),
-        borderRadius: BorderRadius.circular(4),
+        borderRadius: BorderRadius.circular(4.r),
       ),
       child: Row(
         children: [
@@ -823,14 +848,14 @@ class __ReferenceTab extends StatelessWidget {
                 Text(
                   refName,
                   style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                        fontSize: 16,
+                        fontSize: 16.sp,
                         color: AcnooAppColors.k02,
                       ),
                 ),
                 Text(
                   refMobileNumber,
                   style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                        fontSize: 14,
+                        fontSize: 14.sp,
                         color: AcnooAppColors.kParagraphColor,
                       ),
                 ),
@@ -845,21 +870,25 @@ class __ReferenceTab extends StatelessWidget {
                       onPressed: onEdit,
                       icon: Icon(
                         IconlyLight.edit,
-                        size: 20,
+                        size: 20.sp,
                         color: AcnooAppColors.k09,
                       ),
-                      visualDensity:
-                          VisualDensity(horizontal: -4, vertical: -4),
+                      visualDensity: const VisualDensity(
+                        horizontal: -4,
+                        vertical: -4,
+                      ),
                     ),
                     IconButton(
                       onPressed: onDelete,
                       icon: Icon(
                         IconlyLight.delete,
-                        size: 20,
+                        size: 20.sp,
                         color: AcnooAppColors.k06,
                       ),
-                      visualDensity:
-                          VisualDensity(horizontal: -4, vertical: -4),
+                      visualDensity: const VisualDensity(
+                        horizontal: -4,
+                        vertical: -4,
+                      ),
                     )
                   ],
                 )

@@ -17,12 +17,12 @@ import 'constants.dart';
 //Rounded Scaffold Container
 class AcnooScaffoldContainer extends StatelessWidget {
   const AcnooScaffoldContainer({
-    Key? key,
+    super.key,
     required this.child,
     this.topBar,
     this.childBgColor,
     this.topBarBgColor,
-  }) : super(key: key);
+  });
   final Widget child;
   final Widget? topBar;
   final Color? topBarBgColor;
@@ -30,15 +30,16 @@ class AcnooScaffoldContainer extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final _size = MediaQuery.of(context).size;
     return Container(
       margin: REdgeInsets.only(top: 8),
       clipBehavior: Clip.antiAlias,
-      height: ScreenUtil().screenHeight,
-      width: ScreenUtil().screenWidth,
+      height: _size.height,
+      width: _size.width,
       decoration: BoxDecoration(
         color: AcnooAppColors.kWhite,
         borderRadius: BorderRadius.vertical(
-          top: Radius.circular(35.r),
+          top: Radius.circular((16 * 2).r),
         ),
       ),
       child: Column(

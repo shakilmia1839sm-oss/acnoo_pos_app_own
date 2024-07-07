@@ -3,7 +3,6 @@ import 'package:flutter/material.dart';
 import 'package:dropdown_button2/dropdown_button2.dart';
 import 'package:feather_icons/feather_icons.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:gap/gap.dart';
 import 'package:get/get.dart';
 import 'package:iconly/iconly.dart';
 import 'package:intl/intl.dart';
@@ -28,10 +27,12 @@ class DueCollectionView extends StatelessWidget {
   const DueCollectionView({super.key});
   @override
   Widget build(BuildContext context) {
+    final _screenXPadding = AcnooGlobalSpacing.screeXPadding;
+    final _screenYPadding = AcnooGlobalSpacing.screeYPadding;
     return GetBuilder<DueCollectionController>(
       init: DueCollectionController(),
       builder: (controller) => GestureDetector(
-        onTap: () => FocusScope.of(context).unfocus(),
+        onTap: () => FocusManager.instance.primaryFocus?.unfocus(),
         child: Scaffold(
           appBar: AppBar(title: Text(LangKeys.dueCollection.tr)),
 
@@ -39,18 +40,21 @@ class DueCollectionView extends StatelessWidget {
           bottomNavigationBar: Visibility(
             visible: !controller.isLoading.value,
             child: Container(
-              padding: REdgeInsets.symmetric(horizontal: 20, vertical: 16),
+              padding: REdgeInsets.symmetric(
+                horizontal: _screenXPadding,
+                vertical: _screenYPadding,
+              ),
               color: AcnooAppColors.kWhite,
               child: Row(
                 children: [
                   Expanded(
                     child: TextButton(
-                      onPressed: () => Get.back(),
+                      onPressed: () => Get.back(closeOverlays: true),
                       style: AcnooButtonStyle.kTertiaryButton,
                       child: Text(LangKeys.cancel.tr),
                     ),
                   ),
-                  RSizedBox.horizontal(20),
+                  const RSizedBox(width: 20),
                   Expanded(
                     child: TextButton(
                       onPressed: () {
@@ -67,7 +71,7 @@ class DueCollectionView extends StatelessWidget {
                                 ),
                               ],
                             ),
-                            loadingWidget: AcnooLoadingWidget(),
+                            loadingWidget: const AcnooLoadingWidget(),
                           );
                         }
                       },
@@ -89,7 +93,10 @@ class DueCollectionView extends StatelessWidget {
                       child: Column(
                         children: [
                           Padding(
-                            padding: REdgeInsets.all(24),
+                            padding: REdgeInsets.symmetric(
+                              horizontal: _screenXPadding,
+                              vertical: _screenYPadding,
+                            ),
                             child: Column(
                               children: [
                                 //Invoice & Date
@@ -173,7 +180,7 @@ class DueCollectionView extends StatelessWidget {
                                               ),
                                             ),
                                     ),
-                                    RSizedBox.horizontal(16),
+                                    const RSizedBox(width: 16),
 
                                     //Date
                                     Expanded(
@@ -187,9 +194,10 @@ class DueCollectionView extends StatelessWidget {
                                           labelText: LangKeys.date.tr,
                                           hintText: LangKeys.selectDate.tr,
                                           suffixIconConstraints: BoxConstraints(
-                                              minWidth: 16 * 1.5),
+                                            minWidth: (16 * 1.5).w,
+                                          ),
                                         ),
-                                        onTap: () => showDatePicker(
+                                        onTap: () async => await showDatePicker(
                                           context: context,
                                           initialDate: DateTime.now(),
                                           firstDate: DateTime.now().subtract(
@@ -207,7 +215,7 @@ class DueCollectionView extends StatelessWidget {
                                     ),
 
                                     //Time
-                                    RSizedBox.horizontal(16),
+                                    const RSizedBox(width: 16),
                                     Expanded(
                                       child: TextFormField(
                                         controller: controller.timeController,
@@ -235,7 +243,7 @@ class DueCollectionView extends StatelessWidget {
                                     ),
                                   ],
                                 ),
-                                RSizedBox.vertical(20),
+                                const RSizedBox(height: 20),
 
                                 Column(
                                   children: [
@@ -280,7 +288,7 @@ class DueCollectionView extends StatelessWidget {
                                         controller.selectedParty,
                                       ),
                                     ),
-                                    RSizedBox(height: 6),
+                                    const RSizedBox(height: 6),
 
                                     //Party List
                                     ObxValue(
@@ -424,7 +432,7 @@ class DueCollectionView extends StatelessWidget {
                                       ),
                                       controller.customerList,
                                     ),
-                                    RSizedBox(height: 20),
+                                    const RSizedBox(height: 20),
                                   ],
                                 ),
 
@@ -442,7 +450,7 @@ class DueCollectionView extends StatelessWidget {
 
                                 //Due Overview
                                 Container(
-                                  padding: REdgeInsets.fromLTRB(10, 10, 10, 22),
+                                  padding: REdgeInsets.all(12),
                                   clipBehavior: Clip.antiAlias,
                                   decoration: BoxDecoration(
                                     color: AcnooAppColors.kbg2,
@@ -495,7 +503,7 @@ class DueCollectionView extends StatelessWidget {
                                           ),
                                         ],
                                       ),
-                                      const Gap(12),
+                                      const RSizedBox(height: 12),
 
                                       //Received Amount
                                       Row(
@@ -608,7 +616,7 @@ class DueCollectionView extends StatelessWidget {
                                           )
                                         ],
                                       ),
-                                      RSizedBox.vertical(16),
+                                      const RSizedBox(height: 16),
 
                                       //Due Amount
                                       Row(
@@ -645,11 +653,14 @@ class DueCollectionView extends StatelessWidget {
 
                           //Payment Type
                           Container(
-                            padding: REdgeInsets.symmetric(horizontal: 20),
+                            padding: REdgeInsets.symmetric(
+                              horizontal: _screenXPadding,
+                            ),
                             decoration: BoxDecoration(
                               border: Border.symmetric(
-                                horizontal:
-                                    BorderSide(color: AcnooAppColors.kLine),
+                                horizontal: BorderSide(
+                                  color: AcnooAppColors.kLine,
+                                ),
                               ),
                             ),
                             child: Row(
@@ -665,7 +676,7 @@ class DueCollectionView extends StatelessWidget {
                                         color: AcnooAppColors.k03,
                                       ),
                                     ),
-                                    RSizedBox(width: 6),
+                                    const RSizedBox(width: 6),
                                     Icon(
                                       IconlyBold.wallet,
                                       size: 20.sp,
@@ -674,11 +685,13 @@ class DueCollectionView extends StatelessWidget {
                                   ],
                                 ),
                                 DropdownButton2(
-                                  underline: SizedBox(),
+                                  underline: const SizedBox.shrink(),
                                   customButton: Container(
                                     margin: REdgeInsets.symmetric(vertical: 14),
                                     padding: REdgeInsets.symmetric(
-                                        horizontal: 10, vertical: 6),
+                                      horizontal: 10,
+                                      vertical: 6,
+                                    ),
                                     decoration: BoxDecoration(
                                       border: Border.all(
                                         color: AcnooAppColors.kLine,
@@ -690,7 +703,7 @@ class DueCollectionView extends StatelessWidget {
                                         Text(controller.selectedPaymentType
                                                 .value?.name ??
                                             ''),
-                                        RSizedBox(width: 6),
+                                        const RSizedBox(width: 6),
                                         Icon(
                                           UniconsLine.angle_down,
                                           size: 16.sp,
@@ -788,7 +801,7 @@ class DueCollectionView extends StatelessWidget {
                                     return null;
                                   },
                                 ),
-                                const Gap(16),
+                                const RSizedBox(height: 16),
 
                                 // Transaction ID
                                 TextFormField(
@@ -807,7 +820,11 @@ class DueCollectionView extends StatelessWidget {
                                   },
                                 ),
                               ],
-                            ).paddingOnly(top: 16, left: 20, right: 20),
+                            ).paddingOnly(
+                              top: _screenYPadding.h,
+                              left: _screenXPadding.w,
+                              right: _screenXPadding.w,
+                            ),
                           ),
 
                           //Bank
@@ -868,7 +885,7 @@ class DueCollectionView extends StatelessWidget {
                                     return null;
                                   },
                                 ),
-                                const Gap(16),
+                                const RSizedBox(height: 16),
 
                                 // Transaction ID
                                 TextFormField(
@@ -887,7 +904,11 @@ class DueCollectionView extends StatelessWidget {
                                   },
                                 ),
                               ],
-                            ).paddingOnly(top: 16, left: 20, right: 20),
+                            ).paddingOnly(
+                              top: _screenYPadding.h,
+                              left: _screenXPadding.w,
+                              right: _screenXPadding.w,
+                            ),
                           ),
 
                           //Cheque
@@ -896,7 +917,12 @@ class DueCollectionView extends StatelessWidget {
                                 controller.selectedPaymentType.value?.name ==
                                     'Cheque',
                             child: Padding(
-                              padding: REdgeInsets.fromLTRB(24, 24, 24, 12),
+                              padding: REdgeInsets.fromLTRB(
+                                _screenXPadding,
+                                _screenYPadding,
+                                _screenXPadding,
+                                0,
+                              ),
                               child: TextFormField(
                                 controller:
                                     controller.bankTransactionIDController,
@@ -912,7 +938,9 @@ class DueCollectionView extends StatelessWidget {
                           //Description & Image
                           Padding(
                             padding: REdgeInsets.symmetric(
-                                vertical: 12, horizontal: 20),
+                              horizontal: _screenXPadding,
+                              vertical: _screenYPadding,
+                            ),
                             child: Row(
                               mainAxisAlignment: MainAxisAlignment.center,
                               children: [
@@ -933,7 +961,7 @@ class DueCollectionView extends StatelessWidget {
                                 ),
                                 Row(
                                   children: [
-                                    RSizedBox(width: 10),
+                                    const RSizedBox(width: 10),
                                     InkWell(
                                       onTap: () => showDialog(
                                         context: context,

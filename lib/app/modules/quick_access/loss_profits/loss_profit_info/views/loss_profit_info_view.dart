@@ -50,7 +50,7 @@ class LossProfitInfoView extends StatelessWidget {
                       0,
                   title: LangKeys.totalQuantity.tr,
                   bgColor: Color(0xffFFECD7),
-                  showDollaSign: false,
+                  showCurrency: false,
                 ),
               ),
               const Gap(8),

@@ -1,11 +1,12 @@
-import 'package:electronics_pos/services/language/lang_keys.dart';
 import 'package:flutter/material.dart';
+
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
 import 'package:share_plus/share_plus.dart';
 
 import '../../../../../../core/helpers/extensions.dart';
+import '../../../../../../services/language/lang_keys.dart';
 import '../../../../../data/business/parties/party_ledger_list_model.dart'
     as pllm;
 import '../../../../../widgets/common_widgets.dart';
@@ -19,134 +20,132 @@ class LedgerListView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final _screenXPadding = AcnooGlobalSpacing.screeXPadding;
+    final _screenYPadding = AcnooGlobalSpacing.screeYPadding;
     return GetBuilder<LedgerListController>(
       init: LedgerListController(),
-      builder: (controller) => LayoutBuilder(
-        builder: (context, constraints) {
-          final _size = constraints.biggest;
+      builder: (controller) => GestureDetector(
+        onTap: () => FocusManager.instance.primaryFocus?.unfocus(),
+        child: Scaffold(
+          appBar: AppBar(
+            title: Text(controller.appbarTitle ?? LangKeys.ledger.tr),
+            actions: !(controller.fromReport)
+                ? null
+                : [
+                    Padding(
+                      padding: REdgeInsets.symmetric(
+                        horizontal: _screenXPadding,
+                        vertical: _screenYPadding,
+                      ),
+                      child: Row(
+                        children: [
+                          ReportGenBtn.excelIcon(
+                            onTap: controller.getLedgerListReportExcel,
+                          ),
+                          const RSizedBox(width: 16),
+                          ReportGenBtn.pdfIcon(
+                            onTap: () async {
+                              final _path =
+                                  await controller.getPdfLedgerListReport();
+                              if (_path == null) {
+                                return showScaffoldToast(
+                                  context: context,
+                                  message: LangKeys
+                                      .unableToGeneratePdfPleaseTryAgain.tr,
+                                );
+                              }
+                              await Share.shareXFiles(
+                                [XFile(_path)],
+                                text: LangKeys.saleReturnReport.tr,
+                              );
+                            },
+                          )
 
-          return GestureDetector(
-            onTap: () => FocusManager.instance.primaryFocus?.unfocus(),
-            child: Scaffold(
-              appBar: AppBar(
-                title: Text(controller.appbarTitle ?? LangKeys.ledger.tr),
-                actions: !(controller.fromReport)
-                    ? null
-                    : [
-                        Padding(
-                          padding: REdgeInsets.symmetric(
-                              horizontal: 20, vertical: 16),
-                          child: Row(
-                            children: [
-                              ReportGenBtn.excelIcon(
-                                onTap: controller.getLedgerListReportExcel,
-                              ),
-                              RSizedBox.horizontal(16),
-                              ReportGenBtn.pdfIcon(
-                                onTap: () async {
-                                  final _path =
-                                      await controller.getPdfLedgerListReport();
-                                  if (_path == null) {
-                                    return showScaffoldToast(
-                                      context: context,
-                                      message:
-                                          LangKeys.unableToGeneratePdfPleaseTryAgain.tr,
-                                    );
-                                  }
-                                  await Share.shareXFiles(
-                                    [XFile(_path)],
-                                    text: LangKeys.saleReturnReport.tr,
-                                  );
-                                },
-                              )
-
-                              /*
+                          /*
                   RSizedBox.horizontal(16),
                   ReportGenBtn.printerIcon()
                   */
-                            ],
-                          ),
-                        )
-                      ],
-              ),
-              body: AcnooScaffoldContainer(
-                topBar: AcnooSearchInputField(
-                  controller: controller.searchController,
-                  onFilterTap: () => showModalBottomSheet(
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.vertical(
-                        top: Radius.circular(30),
+                        ],
                       ),
-                    ),
-                    context: context,
-                    builder: (context) => AcnooFilterBottomSheet<int?>(
-                      filters: [
-                        AcnooCustomFilters(
-                          title: LangKeys.partyType.tr,
-                          filterItems: {
-                            null: LangKeys.all.tr,
-                            1: LangKeys.supplier.tr,
-                            2: LangKeys.dealer.tr,
-                            3: LangKeys.retailer.tr,
-                            4: LangKeys.wholeSeller.tr,
-                          }
-                              .entries
-                              .map(
-                                (e) => DropdownMenuItem<int?>(
-                                  child: Text(e.value),
-                                  value: e.key,
-                                ),
-                              )
-                              .toList(),
-                        ),
-                      ],
-                      selectedValues: {
-                        '${LangKeys.partyType.tr}': controller.selectedPartyType,
-                      },
-                      onChanged: (value) {
-                        controller.selectedPartyType = value?[LangKeys.partyType.tr];
-                        controller.pagingController.refresh();
-                      },
-                    ),
+                    )
+                  ],
+          ),
+          body: AcnooScaffoldContainer(
+            topBar: AcnooSearchInputField(
+              controller: controller.searchController,
+              onFilterTap: () => showModalBottomSheet(
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.vertical(
+                    top: Radius.circular(30),
                   ),
-                  onChanged: (value) => controller.pagingController.refresh(),
-                ).marginAll(20.fHeight(_size)),
-                child: RefreshIndicator.adaptive(
-                  onRefresh: () => Future.sync(
-                    () => controller.pagingController.refresh(),
-                  ),
-                  child: PagedListView(
-                    pagingController: controller.pagingController,
-                    keyboardDismissBehavior:
-                        ScrollViewKeyboardDismissBehavior.onDrag,
-                    builderDelegate: PagedChildBuilderDelegate<pllm.Datum?>(
-                      itemBuilder: (context, item, index) {
-                        final num _closingBalance = item?.balance ?? 0;
+                ),
+                context: context,
+                builder: (context) => AcnooFilterBottomSheet<int?>(
+                  filters: [
+                    AcnooCustomFilters(
+                      title: LangKeys.partyType.tr,
+                      filterItems: {
+                        null: LangKeys.all.tr,
+                        1: LangKeys.supplier.tr,
+                        2: LangKeys.dealer.tr,
+                        3: LangKeys.retailer.tr,
+                        4: LangKeys.wholeSeller.tr,
+                      }
+                          .entries
+                          .map(
+                            (e) => DropdownMenuItem<int?>(
+                              child: Text(e.value),
+                              value: e.key,
+                            ),
+                          )
+                          .toList(),
+                    ),
+                  ],
+                  selectedValues: {
+                    'party_type': controller.selectedPartyType,
+                  },
+                  onChanged: (value) {
+                    controller.selectedPartyType = value?['party_type'];
+                    controller.pagingController.refresh();
+                  },
+                ),
+              ),
+              onChanged: (value) => controller.pagingController.refresh(),
+            ).marginAll(20.r),
+            child: RefreshIndicator.adaptive(
+              onRefresh: () => Future.sync(
+                () => controller.pagingController.refresh(),
+              ),
+              child: PagedListView(
+                pagingController: controller.pagingController,
+                keyboardDismissBehavior:
+                    ScrollViewKeyboardDismissBehavior.onDrag,
+                builderDelegate: PagedChildBuilderDelegate<pllm.Datum?>(
+                  itemBuilder: (context, item, index) {
+                    final num _closingBalance = item?.balance ?? 0;
 
-                        return __buildDuePartyTile(
-                          context,
-                          partyName: item?.name ?? 'N/A',
-                          partyType: int.tryParse(item?.partyType ?? '0'),
-                          closingBalance: _closingBalance,
-                          onTap: () async => await Get.toNamed(
-                            switch (controller.navId) {
-                              'statement' => '/party-statement-report',
-                              _ => '/ledger-details',
-                            },
-                            arguments: {
-                              LangKeys.partyId.tr: item?.id,
-                              LangKeys.partyName.tr: item?.name,
-                            },
-                          ),
-                        );
-                      },
-                    ),
-                  ),
+                    return __buildDuePartyTile(
+                      context,
+                      partyName: item?.name ?? 'N/A',
+                      partyType: int.tryParse(item?.partyType ?? '0'),
+                      closingBalance: _closingBalance,
+                      onTap: () async => await Get.toNamed(
+                        switch (controller.navId) {
+                          'statement' => '/party-statement-report',
+                          _ => '/ledger-details',
+                        },
+                        arguments: {
+                          LangKeys.partyId.tr: item?.id,
+                          LangKeys.partyName.tr: item?.name,
+                        },
+                      ),
+                    );
+                  },
                 ),
               ),
             ),
-          );
-        },
+          ),
+        ),
       ),
     );
   }
@@ -201,7 +200,7 @@ class LedgerListView extends StatelessWidget {
               Flexible(
                 child: Text(
                   switch (partyType) {
-                      1 => LangKeys.supplier.tr,
+                    1 => LangKeys.supplier.tr,
                     2 => LangKeys.dealer.tr,
                     3 => LangKeys.retailer.tr,
                     4 => LangKeys.wholeSeller.tr,

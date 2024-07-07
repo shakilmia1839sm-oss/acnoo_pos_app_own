@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
+
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:share_plus/share_plus.dart';
 
 import '../../../../../../services/language/lang_keys.dart';
 import '../../../../../widgets/common_widgets.dart';
+import '../../../../../widgets/constants.dart';
 import '../../../../../widgets/empty_view.dart';
 import '../../../../../widgets/helper_widgets/acnoo_filter_bottom_sheet.dart';
 import '../../../../../widgets/helper_widgets/acnoo_search_field.dart';
@@ -17,13 +19,18 @@ class StockListView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final _screenXPadding = AcnooGlobalSpacing.screeXPadding;
+    final _screenYPadding = AcnooGlobalSpacing.screeYPadding;
     return GetBuilder<StockListController>(
       builder: (controller) => Scaffold(
         appBar: AppBar(
           title: Text(Get.arguments?['appbarTitle'] ?? LangKeys.stockList.tr),
           actions: [
             Padding(
-              padding: REdgeInsets.symmetric(horizontal: 20, vertical: 16),
+              padding: REdgeInsets.symmetric(
+                horizontal: _screenXPadding,
+                vertical: _screenYPadding,
+              ),
               child: Row(
                 children: [
                   ReportGenBtn.excelIcon(
@@ -96,10 +103,10 @@ class StockListView extends StatelessWidget {
                         amount: controller.itemQty.value,
                         title: LangKeys.itemQuantity.tr,
                         bgColor: Color(0xffFFECD7),
-                        showDollaSign: false,
+                        showCurrency: false,
                       ),
                     ),
-                    const SizedBox(width: 8),
+                    const RSizedBox(width: 8),
                     Expanded(
                       child: OverviewContainer(
                         amount: controller.stockValue.value,
@@ -107,20 +114,21 @@ class StockListView extends StatelessWidget {
                         bgColor: Color(0xffD7FFEE),
                       ),
                     ),
-                    const SizedBox(width: 8),
+                    const RSizedBox(width: 8),
                     Expanded(
                       child: OverviewContainer(
                         amount: controller.lowStock.value,
                         title: LangKeys.lowStock.tr,
                         bgColor: Color(0xffFFD9D9),
-                        showDollaSign: false,
+                        showCurrency: false,
                       ),
                     ),
                   ],
                 ),
               ),
-              const SizedBox(height: 10),
+              const RSizedBox(height: 10),
 
+              // Search Field
               AcnooSearchInputField(
                 controller: controller.searchController,
                 onFilterTap: () => showModalBottomSheet(
@@ -159,7 +167,10 @@ class StockListView extends StatelessWidget {
                 onChanged: (value) => controller.handleSearch(query: value),
               )
             ],
-          ).marginSymmetric(horizontal: 20, vertical: 16),
+          ).marginSymmetric(
+            horizontal: _screenXPadding.w,
+            vertical: _screenYPadding.h,
+          ),
           child: ObxValue(
             (productList) => productList.isEmpty
                 ? AcnooEmptyScreen(yourMsg: LangKeys.noProductFound.tr)
@@ -205,7 +216,7 @@ class StockListView extends StatelessWidget {
                           '/product-details',
                           arguments: {"product": _product},
                         )?.then((value) => controller.update()),
-                      ).marginSymmetric(vertical: 6);
+                      ).marginSymmetric(vertical: 6.h);
                     },
                   ),
             controller.productList,

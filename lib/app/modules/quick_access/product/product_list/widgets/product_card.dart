@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 
@@ -31,10 +32,12 @@ class ProductCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final _screenXPadding = AcnooGlobalSpacing.screeXPadding;
+    // final _screenYPadding = AcnooGlobalSpacing.screeYPadding;
     return InkWell(
       onTap: onTap,
       child: Container(
-        padding: REdgeInsets.fromLTRB(24, 0, 24, 10),
+        padding: REdgeInsets.fromLTRB(_screenXPadding, 0, _screenXPadding, 10),
         decoration: BoxDecoration(
           color: AcnooAppColors.kWhite,
           // borderRadius: BorderRadius.circular(8),
@@ -67,7 +70,7 @@ class ProductCard extends StatelessWidget {
                   ),
                 ),
                 freeQty <= 0
-                    ? SizedBox()
+                    ? const SizedBox.shrink()
                     : Text(
                         LangKeys.free.tr,
                         style: AcnooTextStyle.kSubtitleText.copyWith(
@@ -78,7 +81,7 @@ class ProductCard extends StatelessWidget {
                       ),
               ],
             ),
-            RSizedBox(height: 2),
+            const RSizedBox(height: 2),
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
@@ -93,7 +96,7 @@ class ProductCard extends StatelessWidget {
                   ),
                 ),
                 freeQty <= 0
-                    ? SizedBox()
+                    ? const SizedBox.shrink()
                     : Text(
                         '$freeQty',
                         style: AcnooTextStyle.kSubtitleText.copyWith(
@@ -140,7 +143,8 @@ class ProductCard extends StatelessWidget {
                     ),
                     Text.rich(
                       TextSpan(
-                        text: '${AcnooUtils.businessCurrency}${(AcnooUtils.numberFormatter(
+                        text:
+                            '${AcnooUtils.businessCurrency}${(AcnooUtils.numberFormatter(
                           inputNumber: discountPrice ?? salesPrice,
                         ))} ',
                         style: AcnooTextStyle.kSubtitleText.copyWith(
@@ -150,7 +154,9 @@ class ProductCard extends StatelessWidget {
                         ),
                         children: [
                           TextSpan(
-                            text: discountPrice == null ? null : "${AcnooUtils.businessCurrency}${salesPrice.toStringAsFixed(2)}",
+                            text: discountPrice == null
+                                ? null
+                                : "${AcnooUtils.businessCurrency}${salesPrice.toStringAsFixed(2)}",
                             style: AcnooTextStyle.kSubtitleText.copyWith(
                               fontSize: 12.spMax,
                               color: AcnooAppColors.kParagraphColor,
@@ -180,7 +186,9 @@ class ProductCard extends StatelessWidget {
                       style: AcnooTextStyle.kSubtitleText.copyWith(
                         fontSize: 14.spMax,
                         fontWeight: FontWeight.w500,
-                        color: stockQty <= (lowStockQty ?? 0) ? AcnooAppColors.k05 : AcnooAppColors.k09,
+                        color: stockQty <= (lowStockQty ?? 0)
+                            ? AcnooAppColors.k05
+                            : AcnooAppColors.k09,
                       ),
                     )
                   ],

@@ -1,9 +1,10 @@
-import 'package:electronics_pos/core/helpers/extensions.dart';
 import 'package:flutter/material.dart';
+
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:intl/intl.dart';
 import 'package:material_design_icons_flutter/material_design_icons_flutter.dart';
 
+import '../../../../../../core/helpers/extensions.dart';
 import '../../../../../widgets/constants.dart';
 
 class TransactionInfoWidget extends StatelessWidget {
@@ -570,6 +571,8 @@ class TransactionOverviewCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final _screenXPadding = AcnooGlobalSpacing.screeXPadding;
+    // final _screenYPadding = AcnooGlobalSpacing.screeYPadding;
     return Material(
       child: InkWell(
         onTap: onTap,
@@ -580,7 +583,12 @@ class TransactionOverviewCard extends StatelessWidget {
               bottom: BorderSide(color: AcnooAppColors.kLine),
             ),
           ),
-          padding: const EdgeInsets.fromLTRB(16, 16, 16, 12),
+          padding: REdgeInsets.fromLTRB(
+            _screenXPadding,
+            12,
+            _screenXPadding,
+            12,
+          ),
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -597,7 +605,7 @@ class TransactionOverviewCard extends StatelessWidget {
                               fontWeight: FontWeight.w500,
                             ),
                       ),
-                    const SizedBox(height: 2),
+                    const RSizedBox(height: 2),
 
                     // Status
                     Wrap(
@@ -620,7 +628,7 @@ class TransactionOverviewCard extends StatelessWidget {
                       ),
                     ),
 
-                    const SizedBox(height: 8),
+                    const RSizedBox(height: 8),
 
                     // Calculation Values
                     ...calcValues.entries.map(
@@ -676,7 +684,7 @@ class TransactionOverviewCard extends StatelessWidget {
                             fontSize: 13,
                           ),
                     ),
-                    SizedBox(height: customerName == null ? 8 : 30),
+                    RSizedBox(height: customerName == null ? 8 : 30),
 
                     // Action Buttons
                     if (customActionWidget != null)
@@ -747,7 +755,7 @@ class DefaultTransactionAction<T> extends StatelessWidget {
             onTap: onPrint,
             child: Icon(Icons.print, color: _iconColor),
           ),
-        if (showPrinter) const SizedBox(width: 10),
+        if (showPrinter) const RSizedBox(width: 10),
 
         // Share Button
         if (showShare)
@@ -755,7 +763,7 @@ class DefaultTransactionAction<T> extends StatelessWidget {
             onTap: onShare,
             child: Icon(MdiIcons.share, color: _iconColor),
           ),
-        if (showShare) const SizedBox(width: 10),
+        if (showShare) const RSizedBox(width: 10),
 
         // 3 Dot Menus
         if (showDotMenu)
@@ -765,7 +773,7 @@ class DefaultTransactionAction<T> extends StatelessWidget {
               color: _iconColor,
             ),
             shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(4),
+              borderRadius: BorderRadius.circular(4.r),
             ),
             itemBuilder: (context) => dotActions ?? _defaultOptions(),
             onSelected: onSelected,

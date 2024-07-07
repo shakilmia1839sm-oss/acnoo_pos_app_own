@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
+
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:gap/gap.dart';
 import 'package:get/get.dart';
 import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
 import 'package:share_plus/share_plus.dart';
@@ -20,6 +20,8 @@ class PurchaseListView extends StatelessWidget {
   const PurchaseListView({super.key});
   @override
   Widget build(BuildContext context) {
+    final _screenXPadding = AcnooGlobalSpacing.screeXPadding;
+    final _screenYPadding = AcnooGlobalSpacing.screeYPadding;
     return GetBuilder<PurchaseListController>(
       init: PurchaseListController(),
       builder: (controller) => GestureDetector(
@@ -29,13 +31,16 @@ class PurchaseListView extends StatelessWidget {
             title: Text(LangKeys.purchaseList.tr),
             actions: [
               Padding(
-                padding: REdgeInsets.symmetric(horizontal: 20, vertical: 16),
+                padding: REdgeInsets.symmetric(
+                  horizontal: _screenXPadding,
+                  vertical: _screenYPadding,
+                ),
                 child: Row(
                   children: [
                     ReportGenBtn.excelIcon(
                       onTap: controller.getPdfPurchaseReportExcel,
                     ),
-                    RSizedBox(width: 16),
+                    const RSizedBox(width: 16),
                     ReportGenBtn.pdfIcon(
                       onTap: controller.getPdfPurchaseReport,
                     ),
@@ -45,7 +50,7 @@ class PurchaseListView extends StatelessWidget {
                     ReportGenBtn.printerIcon()
                     */
 
-                    RSizedBox(width: 16),
+                    const RSizedBox(width: 16),
                     AcnooDateFilterDropdown(
                       onChanged: ({fromDate, toDate}) {
                         controller.fromDate = fromDate;
@@ -72,26 +77,28 @@ class PurchaseListView extends StatelessWidget {
             topBar: Column(
               children: [
                 //Overview Containers
-                Obx(() => Row(
-                      children: [
-                        Expanded(
-                          child: OverviewContainer(
-                            amount: controller.totalPurchase.value,
-                            title: LangKeys.totalPurchase.tr,
-                            bgColor: Color(0xffD7FFEE),
-                          ),
+                Obx(
+                  () => Row(
+                    children: [
+                      Expanded(
+                        child: OverviewContainer(
+                          amount: controller.totalPurchase.value,
+                          title: LangKeys.totalPurchase.tr,
+                          bgColor: Color(0xffD7FFEE),
                         ),
-                        const Gap(10),
-                        Expanded(
-                          child: OverviewContainer(
-                            amount: controller.totalDue.value,
-                            title: LangKeys.duePurchase.tr,
-                            bgColor: Color(0xffFFD9D9),
-                          ),
+                      ),
+                      const RSizedBox(width: 10),
+                      Expanded(
+                        child: OverviewContainer(
+                          amount: controller.totalDue.value,
+                          title: LangKeys.duePurchase.tr,
+                          bgColor: Color(0xffFFD9D9),
                         ),
-                      ],
-                    )),
-                const Gap(16),
+                      ),
+                    ],
+                  ),
+                ),
+                const RSizedBox(height: 16),
 
                 //SearchField
                 AcnooSearchInputField(
@@ -129,13 +136,17 @@ class PurchaseListView extends StatelessWidget {
                   onChanged: (_) => controller.pagingController.refresh(),
                 ),
               ],
-            ).paddingOnly(top: 20, left: 20, right: 20),
+            ).paddingOnly(
+              top: _screenYPadding.h,
+              left: _screenXPadding.w,
+              right: _screenXPadding.w,
+            ),
             child: RefreshIndicator.adaptive(
               onRefresh: () =>
                   Future.sync(() => controller.pagingController.refresh()),
               child: PagedListView(
                 pagingController: controller.pagingController,
-                padding: EdgeInsets.only(bottom: 80),
+                padding: REdgeInsets.only(bottom: 80),
                 keyboardDismissBehavior:
                     ScrollViewKeyboardDismissBehavior.onDrag,
                 builderDelegate: PagedChildBuilderDelegate<PurchaseData>(
@@ -151,7 +162,9 @@ class PurchaseListView extends StatelessWidget {
                     showMultiStatus: true,
                     multiStatus: [
                       // Check if Paid or Due
-                      ((item.payableDueAmount ?? 0) <= 0) ? LangKeys.paid.tr : LangKeys.due.tr,
+                      ((item.payableDueAmount ?? 0) <= 0)
+                          ? LangKeys.paid.tr
+                          : LangKeys.due.tr,
                       // ((item.payableDueAmount ?? 0) <= 0) ? "Paid" : "Due",
 
                       // Check if has return
@@ -173,10 +186,11 @@ class PurchaseListView extends StatelessWidget {
                       LangKeys.due.tr: item.payableDueAmount ?? 0,
                     },
                     calcValuesStyle: <String, TextStyle?>{
-                      LangKeys.due.tr: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                            color: AcnooAppColors.k05,
-                            fontWeight: FontWeight.w500,
-                          )
+                      LangKeys.due.tr:
+                          Theme.of(context).textTheme.bodyMedium?.copyWith(
+                                color: AcnooAppColors.k05,
+                                fontWeight: FontWeight.w500,
+                              )
                     },
                     customActionWidget: [
                       DefaultTransactionAction<String>(
@@ -199,7 +213,8 @@ class PurchaseListView extends StatelessWidget {
                           } else {
                             return showScaffoldToast(
                               context: context,
-                              message: LangKeys.someThingWentWrongPleaseTryAgain.tr,
+                              message:
+                                  LangKeys.someThingWentWrongPleaseTryAgain.tr,
                             );
                           }
                         },
@@ -252,7 +267,8 @@ class PurchaseListView extends StatelessWidget {
                             } else {
                               return showScaffoldToast(
                                 context: context,
-                                message: LangKeys.cannotEditReturnedPurchased.tr,
+                                message:
+                                    LangKeys.cannotEditReturnedPurchased.tr,
                               );
                             }
                           }

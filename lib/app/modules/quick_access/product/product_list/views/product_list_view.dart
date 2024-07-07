@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 
 import '../../../../../../services/language/lang_keys.dart';
@@ -14,6 +16,8 @@ class ProductListView extends StatelessWidget {
   const ProductListView({super.key});
   @override
   Widget build(BuildContext context) {
+    final _screenXPadding = AcnooGlobalSpacing.screeXPadding;
+    final _screenYPadding = AcnooGlobalSpacing.screeYPadding;
     return GetBuilder<ProductListController>(
       init: ProductListController(),
       builder: (controller) => GestureDetector(
@@ -42,7 +46,10 @@ class ProductListView extends StatelessWidget {
 
           //Action Button
           bottomNavigationBar: Container(
-            padding: const EdgeInsets.fromLTRB(20, 8, 20, 16),
+            padding: REdgeInsets.symmetric(
+              horizontal: _screenXPadding,
+              vertical: _screenYPadding,
+            ),
             color: AcnooAppColors.kWhite,
             child: TextButton(
               onPressed: () async => await Get.toNamed(
@@ -61,7 +68,7 @@ class ProductListView extends StatelessWidget {
                 context: context,
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.vertical(
-                    top: Radius.circular(30),
+                    top: Radius.circular(30.r),
                   ),
                 ),
                 builder: (context) => AcnooFilterBottomSheet(
@@ -69,7 +76,8 @@ class ProductListView extends StatelessWidget {
                     AcnooCustomFilters(
                       title: LangKeys.category.tr,
                       filterItems: [
-                        DropdownMenuItem(child: Text(LangKeys.all.tr), value: -1),
+                        DropdownMenuItem(
+                            child: Text(LangKeys.all.tr), value: -1),
                         ...controller.categoryRepo.categories.map(
                           (category) => DropdownMenuItem(
                             child: Text(category.name),
@@ -91,14 +99,15 @@ class ProductListView extends StatelessWidget {
                 ),
               ),
               onChanged: (value) => controller.handleSearch(query: value),
-            ).marginSymmetric(horizontal: 20, vertical: 16),
+            ).marginSymmetric(
+              horizontal: _screenXPadding.w,
+              vertical: _screenYPadding.h,
+            ),
             child: controller.isLoading.value
                 ? Center(child: CircularProgressIndicator())
                 : ObxValue(
                     (productList) => productList.isEmpty
-                        ? AcnooEmptyScreen(
-                            yourMsg: LangKeys.noProductFound.tr,
-                          )
+                        ? AcnooEmptyScreen(yourMsg: LangKeys.noProductFound.tr)
                         : ListView.builder(
                             itemCount: productList.length,
                             itemBuilder: (context, index) {
@@ -143,7 +152,7 @@ class ProductListView extends StatelessWidget {
                                   '/product-details',
                                   arguments: {"product": _product},
                                 )?.then((value) => controller.update()),
-                              ).marginSymmetric(vertical: 6);
+                              ).marginSymmetric(vertical: 6.h);
                             },
                           ),
                     controller.productList,
