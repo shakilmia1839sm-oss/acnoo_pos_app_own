@@ -115,6 +115,7 @@ class PurchaseListView extends StatelessWidget {
                         // Party Type Filter
                         AcnooCustomFilters(
                           title: LangKeys.purchaseType.tr,
+                          keyName: 'purchase_type',
                           filterItems: controller.filters.entries
                               .map((e) => DropdownMenuItem(
                                     child: Text(e.key),
@@ -124,11 +125,11 @@ class PurchaseListView extends StatelessWidget {
                         )
                       ],
                       selectedValues: {
-                        "Purchase Type": controller.selectedPurchaseType,
+                        "purchase_type": controller.selectedPurchaseType,
                       },
                       onChanged: (value) {
                         controller.selectedPurchaseType =
-                            value?['Purchase Type'];
+                            value?['purchase_type'];
                         controller.pagingController.refresh();
                       },
                     ),

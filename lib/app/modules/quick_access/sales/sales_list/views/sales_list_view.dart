@@ -116,6 +116,7 @@ class SalesListView extends StatelessWidget {
                       filters: [
                         AcnooCustomFilters(
                           title: '${LangKeys.salesType}*',
+                          keyName: 'sales_type',
                           filterItems: controller.filters.entries
                               .map(
                                 (filter) => DropdownMenuItem<String?>(
@@ -126,11 +127,9 @@ class SalesListView extends StatelessWidget {
                               .toList(),
                         ),
                       ],
-                      selectedValues: {
-                        'Sales Type*': controller.selectedFilter
-                      },
+                      selectedValues: {'sales_type': controller.selectedFilter},
                       onChanged: (value) {
-                        controller.selectedFilter = value?['Sales Type*'];
+                        controller.selectedFilter = value?['sales_type'];
                         controller.pagingController.refresh();
                       },
                     ),

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
@@ -95,6 +96,7 @@ class ReturnSalesReportView extends StatelessWidget {
                       filters: [
                         // Party Type Filter
                         AcnooCustomFilters(
+                          keyName: 'sale_type',
                           title: 'Sale Type',
                           filterItems: controller.filters.entries
                               .map((e) => DropdownMenuItem(
@@ -105,10 +107,10 @@ class ReturnSalesReportView extends StatelessWidget {
                         )
                       ],
                       selectedValues: {
-                        // "Sale Type": controller.selectedSaleType,
+                        // "sale_type": controller.selectedSaleType,
                       },
                       onChanged: (value) {
-                        // controller.selectedSaleType = value?['Sale Type'];
+                        // controller.selectedSaleType = value?['sale_type'];
                         // controller.pagingController.refresh();
                       },
                     ),

@@ -82,6 +82,7 @@ class DueListView extends StatelessWidget {
                     filters: [
                       AcnooCustomFilters(
                         title: 'Party Type',
+                        keyName: 'party_type',
                         filterItems: controller.filters.entries
                             .map(
                               (filter) => DropdownMenuItem<String?>(
@@ -93,10 +94,10 @@ class DueListView extends StatelessWidget {
                       ),
                     ],
                     selectedValues: {
-                      'Party Type': controller.selectedFilter.value,
+                      'party_type': controller.selectedFilter.value,
                     },
                     onChanged: (value) async {
-                      controller.selectedFilter.value = value?['Party Type'];
+                      controller.selectedFilter.value = value?['party_type'];
                       await controller.getDueList();
                     },
                   ),

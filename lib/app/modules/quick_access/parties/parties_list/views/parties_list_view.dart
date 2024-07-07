@@ -82,6 +82,7 @@ class PartiesListView extends StatelessWidget {
                 filters: [
                   AcnooCustomFilters(
                     title: LangKeys.partyTypes,
+                    keyName: 'party_type',
                     filterItems: [
                       DropdownMenuItem(child: Text(LangKeys.all.tr), value: -1),
                       ...[
@@ -103,12 +104,10 @@ class PartiesListView extends StatelessWidget {
                   )
                 ],
                 selectedValues: {
-                  LangKeys.partyTypes.tr:
-                      controller.selectedPartyTypeFilter.value
+                  'party_type': controller.selectedPartyTypeFilter.value
                 },
                 onChanged: (value) {
-                  controller
-                      .selectedPartyTypeFilter(value?[LangKeys.partyTypes.tr]);
+                  controller.selectedPartyTypeFilter(value?['party_type']);
                   controller.filterParties(
                     partyTypeID: controller.selectedPartyTypeFilter.value,
                   );

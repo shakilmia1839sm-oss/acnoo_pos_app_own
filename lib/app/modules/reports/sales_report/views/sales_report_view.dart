@@ -1,5 +1,6 @@
 import '../../../../../services/language/lang_keys.dart';
 import 'package:flutter/material.dart';
+
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:gap/gap.dart';
 import 'package:get/get.dart';
@@ -268,6 +269,7 @@ class SalesReportView extends StatelessWidget {
                       filters: [
                         // Party Type Filter
                         AcnooCustomFilters(
+                          keyName: 'sale_type',
                           title: LangKeys.saleType.tr,
                           filterItems: controller.filters.entries
                               .map((e) => DropdownMenuItem(
@@ -278,10 +280,10 @@ class SalesReportView extends StatelessWidget {
                         )
                       ],
                       selectedValues: {
-                        "Sale Type": controller.selectedSaleType,
+                        "sale_type": controller.selectedSaleType,
                       },
                       onChanged: (value) {
-                        controller.selectedSaleType = value?['Sale Type'];
+                        controller.selectedSaleType = value?['sale_type'];
                         controller.pagingController.refresh();
                       },
                     ),
@@ -327,10 +329,11 @@ class SalesReportView extends StatelessWidget {
                     LangKeys.due.tr: item.payableDueAmount ?? 0,
                   },
                   calcValuesStyle: <String, TextStyle?>{
-                    LangKeys.due.tr: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                          color: AcnooAppColors.k05,
-                          fontWeight: FontWeight.w500,
-                        )
+                    LangKeys.due.tr:
+                        Theme.of(context).textTheme.bodyMedium?.copyWith(
+                              color: AcnooAppColors.k05,
+                              fontWeight: FontWeight.w500,
+                            )
                   },
                   customActionWidget: [
                     DefaultTransactionAction<String>(
@@ -353,7 +356,8 @@ class SalesReportView extends StatelessWidget {
                         } else {
                           return showScaffoldToast(
                             context: context,
-                            message: LangKeys.someThingWentWrongPleaseTryAgain.tr,
+                            message:
+                                LangKeys.someThingWentWrongPleaseTryAgain.tr,
                           );
                         }
                       },

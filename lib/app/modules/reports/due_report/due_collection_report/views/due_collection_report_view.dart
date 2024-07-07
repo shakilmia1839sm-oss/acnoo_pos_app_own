@@ -1,5 +1,6 @@
 import 'package:electronics_pos/services/language/lang_keys.dart';
 import 'package:flutter/material.dart';
+
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:gap/gap.dart';
 import 'package:get/get.dart';
@@ -42,7 +43,8 @@ class DueCollectionReportView extends StatelessWidget {
                       if (_path == null) {
                         return showScaffoldToast(
                           context: context,
-                          message: LangKeys.unableToGeneratePdfPleaseTryAgain.tr,
+                          message:
+                              LangKeys.unableToGeneratePdfPleaseTryAgain.tr,
                         );
                       }
 
@@ -110,6 +112,7 @@ class DueCollectionReportView extends StatelessWidget {
                     builder: (context) => AcnooFilterBottomSheet<String?>(
                       filters: [
                         AcnooCustomFilters(
+                          keyName: 'party_type',
                           title: LangKeys.partyTypes.tr,
                           filterItems: controller.filters.entries
                               .map(
@@ -121,9 +124,9 @@ class DueCollectionReportView extends StatelessWidget {
                               .toList(),
                         ),
                       ],
-                      selectedValues: {'Party Type': controller.selectedFilter},
+                      selectedValues: {'party_type': controller.selectedFilter},
                       onChanged: (value) async {
-                        controller.selectedFilter = value?['Party Type'];
+                        controller.selectedFilter = value?['party_type'];
                         await controller.getDueCollectionList();
                       },
                     ),
@@ -188,8 +191,8 @@ class DueCollectionReportView extends StatelessWidget {
                                 if (_path == null) {
                                   return showScaffoldToast(
                                     context: context,
-                                    message:
-                                        LangKeys.unableToGeneratePdfPleaseTryAgain.tr,
+                                    message: LangKeys
+                                        .unableToGeneratePdfPleaseTryAgain.tr,
                                   );
                                 }
                                 await Get.toNamed(
@@ -206,8 +209,8 @@ class DueCollectionReportView extends StatelessWidget {
                                 if (_path == null) {
                                   return showScaffoldToast(
                                     context: context,
-                                    message:
-                                        LangKeys.unableToGeneratePdfPleaseTryAgain.tr,
+                                    message: LangKeys
+                                        .unableToGeneratePdfPleaseTryAgain.tr,
                                   );
                                 }
 

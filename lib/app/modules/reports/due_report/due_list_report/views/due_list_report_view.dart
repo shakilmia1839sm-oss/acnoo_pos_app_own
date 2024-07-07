@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:gap/gap.dart';
 import 'package:get/get.dart';
@@ -82,6 +83,7 @@ class DueListReportView extends StatelessWidget {
                   builder: (context) => AcnooFilterBottomSheet<String?>(
                     filters: [
                       AcnooCustomFilters(
+                        keyName: 'party_type',
                         title: 'Party Type',
                         filterItems: controller.filters.entries
                             .map(
@@ -93,9 +95,9 @@ class DueListReportView extends StatelessWidget {
                             .toList(),
                       ),
                     ],
-                    selectedValues: {'Party Type': controller.selectedFilter},
+                    selectedValues: {'party_type': controller.selectedFilter},
                     onChanged: (value) async {
-                      controller.selectedFilter = value?['Party Type'];
+                      controller.selectedFilter = value?['party_type'];
                       await controller.getDueList();
                     },
                   ),

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:gap/gap.dart';
 import 'package:get/get.dart';
@@ -82,6 +83,7 @@ class DailyCollectionReportView extends StatelessWidget {
                       filters: [
                         // Party Type Filter
                         AcnooCustomFilters(
+                          keyName: 'sale_type',
                           title: 'Sale Type',
                           filterItems: [],
                           //  controller.filters.entries
@@ -93,7 +95,7 @@ class DailyCollectionReportView extends StatelessWidget {
                         )
                       ],
                       selectedValues: {
-                        // "Sale Type": controller.selectedSaleType,
+                        // "sale_type": controller.selectedSaleType,
                       },
                       onChanged: (value) {
                         // controller.selectedSaleType = value?['Sale Type'];

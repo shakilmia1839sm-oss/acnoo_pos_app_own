@@ -75,6 +75,7 @@ class ProductListView extends StatelessWidget {
                   filters: [
                     AcnooCustomFilters(
                       title: LangKeys.category.tr,
+                      keyName: 'category',
                       filterItems: [
                         DropdownMenuItem(
                             child: Text(LangKeys.all.tr), value: -1),
@@ -88,10 +89,10 @@ class ProductListView extends StatelessWidget {
                     )
                   ],
                   selectedValues: {
-                    "Category": controller.selectedCategoryFilter.value
+                    "category": controller.selectedCategoryFilter.value
                   },
                   onChanged: (value) {
-                    controller.selectedCategoryFilter(value?["Category"]);
+                    controller.selectedCategoryFilter(value?["category"]);
                     controller.filterProducts(
                       categoryID: controller.selectedCategoryFilter.value,
                     );

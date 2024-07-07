@@ -30,8 +30,8 @@ class _AcnooFilterBottomSheetState<T> extends State<AcnooFilterBottomSheet> {
 
   void _addfFilterValues(List<AcnooCustomFilters<T>> items) {
     for (var _fFilter in items) {
-      if (!_selectedValue.containsKey(_fFilter.title)) {
-        _selectedValue.addEntries([MapEntry(_fFilter.title, null)]);
+      if (!_selectedValue.containsKey(_fFilter.keyName)) {
+        _selectedValue.addEntries([MapEntry(_fFilter.keyName, null)]);
       }
     }
   }
@@ -130,7 +130,7 @@ class _AcnooFilterBottomSheetState<T> extends State<AcnooFilterBottomSheet> {
                             hint: filters.hintText != null
                                 ? Text(filters.hintText!)
                                 : null,
-                            value: _selectedValue[filters.title],
+                            value: _selectedValue[filters.keyName],
                             items: List.generate(
                               filters.filterItems.length,
                               (index) {
@@ -140,7 +140,7 @@ class _AcnooFilterBottomSheetState<T> extends State<AcnooFilterBottomSheet> {
                               },
                             ),
                             onChanged: (value) => setState(
-                              () => _selectedValue[filters.title] = value,
+                              () => _selectedValue[filters.keyName] = value,
                             ),
                           ),
                         );
@@ -188,12 +188,14 @@ class _AcnooFilterBottomSheetState<T> extends State<AcnooFilterBottomSheet> {
 }
 
 class AcnooCustomFilters<T> {
-  final String title;
+  final String? title;
   final String? hintText;
+  final String keyName;
   final List<DropdownMenuItem<T>> filterItems;
   AcnooCustomFilters({
     required this.title,
     this.hintText,
+    required this.keyName,
     required this.filterItems,
   });
 }

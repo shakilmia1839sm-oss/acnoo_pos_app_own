@@ -110,6 +110,7 @@ class CashTransactionReportView extends StatelessWidget {
                       builder: (context) => AcnooFilterBottomSheet(
                         filters: [
                           AcnooCustomFilters(
+                            keyName: 'amount_type',
                             title: 'Amount Type',
                             hintText: 'Select One',
                             filterItems: [
@@ -124,7 +125,7 @@ class CashTransactionReportView extends StatelessWidget {
                             ],
                           )
                         ],
-                        selectedValues: {},
+                        selectedValues: {'amount_type': ''},
                         onChanged: (value) {},
                       ),
                     ),

@@ -142,8 +142,9 @@ class StockListView extends StatelessWidget {
                     filters: [
                       AcnooCustomFilters(
                         title: LangKeys.category.tr,
+                        keyName: "category",
                         filterItems: [
-                          DropdownMenuItem(child: Text(LangKeys.all.tr), value: -1),
+                          DropdownMenuItem(child: Text('All'), value: -1),
                           ...controller.categoryRepo.categories.map(
                             (category) => DropdownMenuItem(
                               child: Text(category.name),
@@ -154,10 +155,10 @@ class StockListView extends StatelessWidget {
                       )
                     ],
                     selectedValues: {
-                      "Category": controller.selectedCategoryFilter.value
+                      "category": controller.selectedCategoryFilter.value
                     },
                     onChanged: (value) {
-                      controller.selectedCategoryFilter(value?["Category"]);
+                      controller.selectedCategoryFilter(value?["category"]);
                       controller.filterProducts(
                         categoryID: controller.selectedCategoryFilter.value,
                       );

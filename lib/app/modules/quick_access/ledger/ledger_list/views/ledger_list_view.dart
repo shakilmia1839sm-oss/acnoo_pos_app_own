@@ -84,6 +84,7 @@ class LedgerListView extends StatelessWidget {
                   filters: [
                     AcnooCustomFilters(
                       title: LangKeys.partyType.tr,
+                      keyName: 'party_type',
                       filterItems: {
                         null: LangKeys.all.tr,
                         1: LangKeys.supplier.tr,
