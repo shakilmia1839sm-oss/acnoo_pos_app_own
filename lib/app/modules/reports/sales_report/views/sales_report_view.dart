@@ -22,6 +22,8 @@ class SalesReportView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final _screenXPadding = AcnooGlobalSpacing.screeXPadding;
+    final _screenYPadding = AcnooGlobalSpacing.screeYPadding;
     return GetBuilder<SalesReportController>(
       init: SalesReportController(),
       builder: (controller) => Scaffold(
@@ -29,19 +31,22 @@ class SalesReportView extends StatelessWidget {
           title: Text(LangKeys.salesReport.tr),
           actions: [
             Padding(
-              padding: REdgeInsets.symmetric(horizontal: 20, vertical: 16),
+              padding: REdgeInsets.symmetric(
+                horizontal: _screenXPadding,
+                vertical: _screenYPadding,
+              ),
               child: Row(
                 children: [
                   ReportGenBtn.excelIcon(
                     onTap: controller.getPdfSaleReportExcel,
                   ),
-                  RSizedBox.horizontal(16),
+                  const RSizedBox(width: 16),
                   ReportGenBtn.pdfIcon(
                     onTap: controller.getPdfSalesReport,
                   ),
 
                   /*
-                  RSizedBox.horizontal(16),
+                  const RSizedBox(width: 16),
                   ReportGenBtn.printerIcon()
                   */
                 ],
@@ -251,11 +256,20 @@ class SalesReportView extends StatelessWidget {
                     ),
                   ),
                 ],
-              ).marginOnly(left: 20, right: 20, top: 14),
+              ).marginOnly(
+                left: _screenXPadding.w,
+                right: _screenXPadding.w,
+                top: _screenYPadding.h,
+              ),
 
               //Search Field
               Padding(
-                padding: REdgeInsets.fromLTRB(24, 16, 24, 12),
+                padding: REdgeInsets.fromLTRB(
+                  _screenXPadding,
+                  _screenYPadding,
+                  _screenXPadding,
+                  _screenYPadding,
+                ),
                 child: AcnooSearchInputField(
                   controller: controller.searchController,
                   onFilterTap: () => showModalBottomSheet(
@@ -294,8 +308,9 @@ class SalesReportView extends StatelessWidget {
             ],
           ),
           child: RefreshIndicator.adaptive(
-            onRefresh: () =>
-                Future.sync(() => controller.pagingController.refresh()),
+            onRefresh: () => Future.sync(
+              () => controller.pagingController.refresh(),
+            ),
             child: PagedListView(
               pagingController: controller.pagingController,
               keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,

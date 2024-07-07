@@ -2,7 +2,6 @@ import 'package:electronics_pos/services/language/lang_keys.dart';
 import 'package:flutter/material.dart';
 
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:gap/gap.dart';
 import 'package:get/get.dart';
 import 'package:share_plus/share_plus.dart';
 
@@ -20,6 +19,8 @@ class DueCollectionReportView extends StatelessWidget {
   const DueCollectionReportView({super.key});
   @override
   Widget build(BuildContext context) {
+    final _screenXPadding = AcnooGlobalSpacing.screeXPadding;
+    final _screenYPadding = AcnooGlobalSpacing.screeYPadding;
     return GetX<DueCollectionReportController>(
       init: DueCollectionReportController(),
       builder: (controller) => Scaffold(
@@ -27,13 +28,16 @@ class DueCollectionReportView extends StatelessWidget {
           title: Text(LangKeys.dueCollectionReport.tr),
           actions: [
             Padding(
-              padding: REdgeInsets.symmetric(horizontal: 20, vertical: 16),
+              padding: REdgeInsets.symmetric(
+                horizontal: _screenXPadding,
+                vertical: _screenYPadding,
+              ),
               child: Row(
                 children: [
                   ReportGenBtn.excelIcon(
                     onTap: controller.getDueCollectionReportExcel,
                   ),
-                  RSizedBox(width: 16),
+                  const RSizedBox(width: 16),
                   ReportGenBtn.pdfIcon(
                     onTap: () async {
                       final _path = await controller.getPdfDueCollectionReport(
@@ -56,7 +60,7 @@ class DueCollectionReportView extends StatelessWidget {
                   ),
 
                   /*
-                  RSizedBox(width: 16),
+                  const RSizedBox(width: 16),
                   ReportGenBtn.printerIcon()
                   */
                 ],
@@ -86,7 +90,7 @@ class DueCollectionReportView extends StatelessWidget {
                       bgColor: Color(0xffFFD9D9),
                     ),
                   ),
-                  const Gap(10),
+                  const RSizedBox(width: 10),
                   Expanded(
                     child: OverviewContainer(
                       amount: controller.purchaseDue,
@@ -95,11 +99,20 @@ class DueCollectionReportView extends StatelessWidget {
                     ),
                   ),
                 ],
-              ).marginOnly(left: 20, right: 20, top: 12),
+              ).marginOnly(
+                left: _screenXPadding.w,
+                right: _screenXPadding.w,
+                top: _screenYPadding.h,
+              ),
 
               //SearchField
               Padding(
-                padding: REdgeInsets.fromLTRB(24, 16, 24, 12),
+                padding: REdgeInsets.fromLTRB(
+                  _screenXPadding,
+                  _screenYPadding,
+                  _screenXPadding,
+                  _screenYPadding,
+                ),
                 child: AcnooSearchInputField(
                   controller: controller.searchController,
                   onFilterTap: () => showModalBottomSheet(
@@ -138,7 +151,7 @@ class DueCollectionReportView extends StatelessWidget {
             ],
           ),
           child: controller.isLoading.value
-              ? Center(child: CircularProgressIndicator())
+              ? const Center(child: CircularProgressIndicator())
               : controller.dueCollectionList.isEmpty
                   ? AcnooEmptyScreen(yourMsg: LangKeys.noDataFound.tr)
                   : ListView.builder(

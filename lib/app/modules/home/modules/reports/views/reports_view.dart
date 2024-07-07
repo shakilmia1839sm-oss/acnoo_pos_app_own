@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'package:feather_icons/feather_icons.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:gap/gap.dart';
 import 'package:get/get.dart';
@@ -15,11 +16,13 @@ class ReportsView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final _screenXPadding = AcnooGlobalSpacing.screeXPadding;
+    final _screenYPadding = AcnooGlobalSpacing.screeYPadding;
     return GetBuilder<ReportsController>(
       init: ReportsController(),
       builder: (controller) => Scaffold(
         appBar: AppBar(
-          leading: SizedBox(),
+          leading: const SizedBox(),
           leadingWidth: 20,
           title: Text(LangKeys.reports.tr),
         ),
@@ -28,37 +31,34 @@ class ReportsView extends StatelessWidget {
           child: SizedBox(
             height: MediaQuery.of(context).size.height,
             child: SingleChildScrollView(
-              child: Container(
-                margin: const EdgeInsets.all(20),
-                padding: const EdgeInsets.symmetric(horizontal: 14),
-                decoration: BoxDecoration(
-                  color: AcnooAppColors.kWhite,
-                  borderRadius: BorderRadius.circular(16),
-                ),
-                child: Column(
-                  children: controller.reportItems
-                      .map((reportItem) => __buildItemRow(
-                            context,
-                            logoPath: reportItem['icon'],
-                            title: reportItem['title'],
-                            hasFeature: reportItem["hasFeature"],
-                            onTap: () {
-                              if (reportItem['navigation'] == null ||
-                                  !reportItem["hasFeature"]) {
-                                showScaffoldToast(
-                                  context: context,
-                                  message: 'Comming Soon!',
-                                );
-                              } else {
-                                Get.toNamed(
-                                  reportItem['navigation'],
-                                  arguments: reportItem['arguments'],
-                                );
-                              }
-                            },
-                          ))
-                      .toList(),
-                ),
+              child: Column(
+                children: controller.reportItems
+                    .map(
+                      (reportItem) => __buildItemRow(
+                        context,
+                        logoPath: reportItem['icon'],
+                        title: reportItem['title'],
+                        hasFeature: reportItem["hasFeature"],
+                        onTap: () {
+                          if (reportItem['navigation'] == null ||
+                              !reportItem["hasFeature"]) {
+                            showScaffoldToast(
+                              context: context,
+                              message: 'Comming Soon!',
+                            );
+                          } else {
+                            Get.toNamed(
+                              reportItem['navigation'],
+                              arguments: reportItem['arguments'],
+                            );
+                          }
+                        },
+                      ),
+                    )
+                    .toList(),
+              ).marginSymmetric(
+                horizontal: _screenXPadding.w,
+                vertical: _screenYPadding.h,
               ),
             ),
           ),

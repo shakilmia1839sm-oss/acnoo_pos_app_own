@@ -19,6 +19,9 @@ class CashTransactionReportView extends StatelessWidget {
   const CashTransactionReportView({super.key});
   @override
   Widget build(BuildContext context) {
+    final _screenXPadding = AcnooGlobalSpacing.screeXPadding;
+    final _screenYPadding = AcnooGlobalSpacing.screeYPadding;
+
     final _theme = Theme.of(context);
     return GetBuilder<CashTransactionReportController>(
       init: CashTransactionReportController(),
@@ -131,14 +134,20 @@ class CashTransactionReportView extends StatelessWidget {
                     ),
                   )
                 ],
-              ).marginAll(16.h),
+              ).marginSymmetric(
+                horizontal: _screenXPadding.w,
+                vertical: _screenYPadding.h,
+              ),
             ],
           ),
           child: Column(
             children: [
               // Header
               Container(
-                padding: REdgeInsets.symmetric(horizontal: 16, vertical: 8),
+                padding: REdgeInsets.symmetric(
+                  horizontal: _screenXPadding,
+                  vertical: 8,
+                ),
                 color: AcnooAppColors.kbg,
                 child: Row(
                   children: [
@@ -193,6 +202,8 @@ class CashTransactionReportView extends StatelessWidget {
   }
 
   Widget __transactionCard(BuildContext context, CashTransaction transaction) {
+    final _screenXPadding = AcnooGlobalSpacing.screeXPadding;
+    final _screenYPadding = AcnooGlobalSpacing.screeYPadding;
     final _theme = Theme.of(context);
     final _topTextStyle = _theme.textTheme.bodyLarge?.copyWith(
       fontWeight: FontWeight.w600,
@@ -202,7 +213,10 @@ class CashTransactionReportView extends StatelessWidget {
         ? 'N/A'
         : DateFormat('dd MMM yyyy').format(transaction.txnDate!);
     return Container(
-      padding: REdgeInsets.symmetric(horizontal: 16, vertical: 12),
+      padding: REdgeInsets.symmetric(
+        horizontal: _screenXPadding,
+        vertical: _screenYPadding,
+      ),
       alignment: Alignment.center,
       decoration: BoxDecoration(
         border: Border(

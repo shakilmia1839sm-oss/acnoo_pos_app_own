@@ -19,6 +19,8 @@ class ReturnSalesReportView extends StatelessWidget {
   const ReturnSalesReportView({super.key});
   @override
   Widget build(BuildContext context) {
+    final _screenXPadding = AcnooGlobalSpacing.screeXPadding;
+    final _screenYPadding = AcnooGlobalSpacing.screeYPadding;
     return GetBuilder<ReturnSalesReportController>(
       init: ReturnSalesReportController(),
       builder: (controller) => Scaffold(
@@ -26,13 +28,16 @@ class ReturnSalesReportView extends StatelessWidget {
           title: const Text('Sale Return Report'),
           actions: [
             Padding(
-              padding: REdgeInsets.symmetric(horizontal: 20, vertical: 16),
+              padding: REdgeInsets.symmetric(
+                horizontal: _screenXPadding,
+                vertical: _screenYPadding,
+              ),
               child: Row(
                 children: [
                   ReportGenBtn.excelIcon(
                     onTap: controller.getPdfReturnSaleReportExcel,
                   ),
-                  RSizedBox.horizontal(16),
+                  const RSizedBox(width: 16),
                   ReportGenBtn.pdfIcon(
                     onTap: () async {
                       final _path = await controller.getPdfReturnSalesReport();
@@ -51,7 +56,7 @@ class ReturnSalesReportView extends StatelessWidget {
                   ),
 
                   /*
-                  RSizedBox.horizontal(16),
+                  const RSizedBox(width: 16),
                   ReportGenBtn.printerIcon()
                   */
                 ],
@@ -76,13 +81,22 @@ class ReturnSalesReportView extends StatelessWidget {
                 () => OverviewContainer(
                   amount: controller.totalSaleReturn.value,
                   title: 'Total Return',
-                  bgColor: Color(0xffFFD9D9),
-                ).marginOnly(left: 20, right: 20, top: 14),
+                  bgColor: const Color(0xffFFD9D9),
+                ).marginOnly(
+                  left: _screenXPadding.w,
+                  right: _screenXPadding.w,
+                  top: _screenYPadding.h,
+                ),
               ),
 
               //Search Field
               Padding(
-                padding: REdgeInsets.fromLTRB(24, 16, 24, 12),
+                padding: REdgeInsets.fromLTRB(
+                  _screenXPadding,
+                  _screenYPadding,
+                  _screenXPadding,
+                  _screenYPadding,
+                ),
                 child: AcnooSearchInputField(
                   // controller: controller.searchController,
                   onFilterTap: () => showModalBottomSheet(

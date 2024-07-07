@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:gap/gap.dart';
 import 'package:get/get.dart';
 
 import '../../../../../../services/language/lang_keys.dart';
@@ -18,27 +17,32 @@ class DueListReportView extends StatelessWidget {
   const DueListReportView({super.key});
   @override
   Widget build(BuildContext context) {
+    final _screenXPadding = AcnooGlobalSpacing.screeXPadding;
+    final _screenYPadding = AcnooGlobalSpacing.screeYPadding;
     return GetX<DueListReportController>(
       init: DueListReportController(),
       builder: (controller) => Scaffold(
         appBar: AppBar(
-          title:  Text(LangKeys.dueReport.tr),
+          title: Text(LangKeys.dueReport.tr),
           actions: [
             Padding(
-              padding: REdgeInsets.symmetric(horizontal: 20, vertical: 16),
+              padding: REdgeInsets.symmetric(
+                horizontal: _screenXPadding,
+                vertical: _screenYPadding,
+              ),
               child: Row(
                 children: [
                   ReportGenBtn.excelIcon(
                     onTap: controller.getDueListReportExcel,
                   ),
-                  RSizedBox.horizontal(16),
+                  const RSizedBox(width: 16),
                   ReportGenBtn.pdfIcon(
                     onTap: controller.getPdfDueListReport,
                   ),
 
                   /*
-                  RSizedBox.horizontal(16),
-                 ReportGenBtn.printerIcon()
+                  const RSizedBox(width: 16),
+                  ReportGenBtn.printerIcon()
                   */
                 ],
               ),
@@ -58,7 +62,7 @@ class DueListReportView extends StatelessWidget {
                       bgColor: Color(0xffFFD9D9),
                     ),
                   ),
-                  const Gap(10),
+                  const RSizedBox(width: 10),
                   Expanded(
                     child: OverviewContainer(
                       amount: controller.purchaseDue,
@@ -68,7 +72,7 @@ class DueListReportView extends StatelessWidget {
                   ),
                 ],
               ),
-              const Gap(16),
+              const RSizedBox(height: 16),
 
               //SearchField
               AcnooSearchInputField(
@@ -105,9 +109,13 @@ class DueListReportView extends StatelessWidget {
                 onChanged: (_) async => await controller.getDueList(),
               ),
             ],
-          ).paddingOnly(top: 20, left: 20, right: 20),
+          ).paddingOnly(
+            top: _screenYPadding,
+            left: _screenXPadding,
+            right: _screenXPadding,
+          ),
           child: controller.isLoading.value
-              ? Center(child: CircularProgressIndicator())
+              ? const Center(child: CircularProgressIndicator())
               : controller.duePartyList.isEmpty
                   ? AcnooEmptyScreen(yourMsg: LangKeys.noDataFound.tr)
                   : ListView.builder(
@@ -134,63 +142,49 @@ class DueListReportView extends StatelessWidget {
     num? totalDue,
     int? partyType,
   }) {
-    return LayoutBuilder(
-      builder: (context, constraints) {
-        final _size = constraints.biggest;
-        return ListTile(
-          horizontalTitleGap: 12.fWidth(_size),
-          visualDensity: VisualDensity(horizontal: -2, vertical: -2),
-          leading: AcnooInitialsAvatar(
-            fullName: partyName ?? 'N/A',
+    final _screenXPadding = AcnooGlobalSpacing.screeXPadding;
+
+    return ListTile(
+      horizontalTitleGap: 12.w,
+      contentPadding: REdgeInsets.symmetric(horizontal: _screenXPadding),
+      visualDensity: const VisualDensity(horizontal: -2, vertical: -2),
+      leading: AcnooInitialsAvatar(
+        fullName: partyName ?? 'N/A',
+      ),
+      title: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        children: [
+          Text(
+            partyName ?? '',
+            style: Theme.of(context).textTheme.bodyLarge?.copyWith(
+                  color: AcnooAppColors.k02,
+                ),
           ),
-          title: Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Text(
-                partyName ?? '',
-                style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                      color: AcnooAppColors.k02,
-                    ),
-              ),
-              Text(
-                "${AcnooUtils.businessCurrency}${totalDue?.addCommaSeparator ?? '0'}",
-                style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                      color: AcnooAppColors.k02,
-                    ),
-              ),
-            ],
+          Text(
+            "${AcnooUtils.businessCurrency}${totalDue?.addCommaSeparator ?? '0'}",
+            style: Theme.of(context).textTheme.bodyLarge?.copyWith(
+                  color: AcnooAppColors.k02,
+                ),
           ),
-          subtitle: Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Text(
-                switch (partyType) {
-                  1 => LangKeys.supplier.tr,
-                  2 => LangKeys.dealer.tr,
-                  3 => LangKeys.retailer.tr,
-                  4 => LangKeys.wholeSeller.tr,
-                  _ => LangKeys.retailer.tr,
-                },
-                style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                      color: switch (partyType) {
-                        1 => AcnooAppColors.kPrimary,
-                        2 => AcnooAppColors.k07,
-                        3 => AcnooAppColors.k09,
-                        4 => AcnooAppColors.k06,
-                        _ => AcnooAppColors.k09,
-                      },
-                    ),
-              ),
-              Text(
-                LangKeys.totalDue.tr,
-                style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                      color: AcnooAppColors.k05,
-                    ),
-              ),
-            ],
+        ],
+      ),
+      subtitle: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        children: [
+          Text(
+            AcnooUtils.getPartyType(partyType?.toString()),
+            style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                  color: AcnooUtils.getPartyRoleColor(partyType?.toString()),
+                ),
           ),
-        );
-      },
+          Text(
+            'Total Due',
+            style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                  color: AcnooAppColors.k05,
+                ),
+          ),
+        ],
+      ),
     );
   }
 }

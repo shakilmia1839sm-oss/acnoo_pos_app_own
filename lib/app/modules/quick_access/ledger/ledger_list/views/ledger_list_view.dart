@@ -158,80 +158,77 @@ class LedgerListView extends StatelessWidget {
     required num closingBalance,
     void Function()? onTap,
   }) {
-    return LayoutBuilder(
-      builder: (context, constraints) {
-        final _size = constraints.biggest;
-        return ListTile(
-          onTap: onTap,
-          horizontalTitleGap: 12.fWidth(_size),
-          visualDensity: VisualDensity(horizontal: -2, vertical: -2),
-          leading: AcnooInitialsAvatar(
-            fullName: partyName ?? 'N/A',
+    final _screenXPadding = AcnooGlobalSpacing.screeXPadding;
+    return ListTile(
+      onTap: onTap,
+      horizontalTitleGap: 12.w,
+      visualDensity: const VisualDensity(horizontal: -2, vertical: -2),
+      contentPadding: REdgeInsets.symmetric(horizontal: _screenXPadding),
+      leading: AcnooInitialsAvatar(
+        fullName: partyName ?? 'N/A',
+      ),
+      title: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        children: [
+          Flexible(
+            flex: 8,
+            child: Text(
+              partyName ?? 'N/A',
+              maxLines: 2,
+              overflow: TextOverflow.ellipsis,
+              style: Theme.of(context).textTheme.bodyLarge?.copyWith(
+                    color: AcnooAppColors.k02,
+                  ),
+            ),
           ),
-          title: Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Flexible(
-                flex: 8,
-                child: Text(
-                  partyName ?? 'N/A',
-                  maxLines: 2,
-                  overflow: TextOverflow.ellipsis,
-                  style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                        color: AcnooAppColors.k02,
-                      ),
-                ),
-              ),
-              Flexible(
-                flex: 3,
-                child: Text(
-                  "${AcnooUtils.businessCurrency}${closingBalance.abs().addCommaSeparator}",
-                  maxLines: 2,
-                  overflow: TextOverflow.ellipsis,
-                  style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                        color: AcnooAppColors.k02,
-                      ),
-                ),
-              ),
-            ],
+          Flexible(
+            flex: 3,
+            child: Text(
+              "${AcnooUtils.businessCurrency}${closingBalance.abs().addCommaSeparator}",
+              maxLines: 2,
+              overflow: TextOverflow.ellipsis,
+              style: Theme.of(context).textTheme.bodyLarge?.copyWith(
+                    color: AcnooAppColors.k02,
+                  ),
+            ),
           ),
-          subtitle: Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Flexible(
-                child: Text(
-                  switch (partyType) {
-                    1 => LangKeys.supplier.tr,
-                    2 => LangKeys.dealer.tr,
-                    3 => LangKeys.retailer.tr,
-                    4 => LangKeys.wholeSeller.tr,
-                    _ => LangKeys.retailer.tr,
-                  },
-                  style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                        color: switch (partyType) {
-                          1 => AcnooAppColors.kPrimary,
-                          2 => AcnooAppColors.k07,
-                          3 => AcnooAppColors.k09,
-                          4 => AcnooAppColors.k06,
-                          _ => AcnooAppColors.k09,
-                        },
-                      ),
-                ),
-              ),
-              Flexible(
-                child: Text(
-                  closingBalance <= 0 ? LangKeys.due.tr : LangKeys.advance.tr,
-                  style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                        color: closingBalance <= 0
-                            ? AcnooAppColors.k05
-                            : AcnooAppColors.k09,
-                      ),
-                ),
-              ),
-            ],
+        ],
+      ),
+      subtitle: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        children: [
+          Flexible(
+            child: Text(
+              switch (partyType) {
+                1 => LangKeys.supplier.tr,
+                2 => LangKeys.dealer.tr,
+                3 => LangKeys.retailer.tr,
+                4 => LangKeys.wholeSeller.tr,
+                _ => LangKeys.retailer.tr,
+              },
+              style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                    color: switch (partyType) {
+                      1 => AcnooAppColors.kPrimary,
+                      2 => AcnooAppColors.k07,
+                      3 => AcnooAppColors.k09,
+                      4 => AcnooAppColors.k06,
+                      _ => AcnooAppColors.k09,
+                    },
+                  ),
+            ),
           ),
-        );
-      },
+          Flexible(
+            child: Text(
+              closingBalance <= 0 ? LangKeys.due.tr : LangKeys.advance.tr,
+              style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                    color: closingBalance <= 0
+                        ? AcnooAppColors.k05
+                        : AcnooAppColors.k09,
+                  ),
+            ),
+          ),
+        ],
+      ),
     );
   }
 }
