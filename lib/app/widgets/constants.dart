@@ -92,7 +92,7 @@ class AcnooButtonStyle {
   static final kPrimaryTextButton = ButtonStyle(
     textStyle: MaterialStateProperty.all(
         TextStyle(fontSize: 18.spMax, fontWeight: FontWeight.bold)),
-    minimumSize: MaterialStateProperty.all(Size(366.w, 54.h)),
+    minimumSize: MaterialStateProperty.all(Size(double.maxFinite, 54.h)),
     backgroundColor: MaterialStateProperty.all(AcnooAppColors.kPrimary),
     foregroundColor: MaterialStateProperty.all<Color>(Colors.white),
     shape: MaterialStateProperty.all(
@@ -107,7 +107,7 @@ class AcnooButtonStyle {
     ),
     foregroundColor: MaterialStateProperty.all(AcnooAppColors.kPrimary),
     minimumSize: MaterialStateProperty.all(
-      Size(366.w, 54.h),
+      Size(double.maxFinite, 54.h),
     ),
     shape: MaterialStateProperty.all(
       RoundedRectangleBorder(
@@ -121,7 +121,7 @@ class AcnooButtonStyle {
     textStyle: MaterialStateProperty.all(
       TextStyle(fontSize: 18.spMax, fontWeight: FontWeight.bold),
     ),
-    minimumSize: MaterialStateProperty.all(Size(366.w, 54.h)),
+    minimumSize: MaterialStateProperty.all(Size(double.maxFinite, 54.h)),
     foregroundColor: MaterialStateProperty.all(AcnooAppColors.k06),
     backgroundColor: MaterialStateProperty.all(
       AcnooAppColors.k06.withOpacity(0.1),
@@ -143,7 +143,7 @@ class AcnooButtonStyle {
       fontWeight: FontWeight.w500,
     ),
     foregroundColor: AcnooAppColors.kParagraphColor,
-    minimumSize: Size(366.w, 54.h),
+    minimumSize: Size(double.maxFinite, 54.h),
     shape: RoundedRectangleBorder(
       side: BorderSide(color: AcnooAppColors.kLine, width: 1.w),
       borderRadius: BorderRadius.circular(30),
