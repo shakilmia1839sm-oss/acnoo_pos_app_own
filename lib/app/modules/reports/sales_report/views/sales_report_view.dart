@@ -361,7 +361,7 @@ class SalesReportView extends StatelessWidget {
 
                         if (_path != null) {
                           final result = await Share.shareXFiles([XFile(_path)],
-                              text: 'Invoice');
+                              text: LangKeys.invoice.tr);
 
                           if (result.status == ShareResultStatus.success) {
                             print('Thank you for sharing the invoice!');

@@ -113,7 +113,7 @@ class ReturnPurchaseReportView extends StatelessWidget {
                         // Party Type Filter
                         AcnooCustomFilters(
                           keyName: 'sale_type',
-                          title: 'Sale Type',
+                          title: LangKeys.salesType.tr,
                           filterItems: controller.filters.entries
                               .map((e) => DropdownMenuItem(
                                     child: Text(e.key),
@@ -163,7 +163,7 @@ class ReturnPurchaseReportView extends StatelessWidget {
                       LangKeys.returns.tr: item.paidAmount ?? 0,
                     },
                     calcValuesStyle: <String, TextStyle?>{
-                      "Return":
+                      LangKeys.returns.tr:
                           Theme.of(context).textTheme.bodyMedium?.copyWith(
                                 color: Colors.red,
                                 fontWeight: FontWeight.w500,
@@ -187,7 +187,6 @@ class ReturnPurchaseReportView extends StatelessWidget {
                                   LangKeys.unableToGeneratePdfPleaseTryAgain.tr,
                             );
                           }
-
                           await Share.shareXFiles(
                             [XFile(_path)],
                             text: LangKeys.returnPurchaseReport.tr,
