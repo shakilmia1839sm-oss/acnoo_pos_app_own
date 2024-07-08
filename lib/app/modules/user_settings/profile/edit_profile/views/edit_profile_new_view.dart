@@ -1,5 +1,4 @@
 import 'package:dropdown_button2/dropdown_button2.dart';
-import 'package:electronics_pos/services/language/lang_keys.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -7,6 +6,7 @@ import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 import 'package:unicons/unicons.dart';
 
+import '../../../../../../services/language/lang_keys.dart';
 import '../../../../../widgets/common_widgets.dart';
 import '../../../../../widgets/constants.dart';
 import '../../../../../widgets/helper_widgets/loading_widget.dart';
@@ -186,8 +186,8 @@ class EditProfileNewView extends StatelessWidget {
                                   controller.businessPhoneNumberController,
                               keyboardType: TextInputType.phone,
                               decoration: InputDecoration(
-                                labelText: 'Phone Number',
-                                hintText: 'Enter phone number',
+                                labelText: LangKeys.phoneNumber.tr,
+                                hintText: LangKeys.enterPhoneNumber.tr,
                               ),
                             ),
                             const RSizedBox(height: 16),
@@ -197,8 +197,8 @@ class EditProfileNewView extends StatelessWidget {
                               controller: controller.businessEmailController,
                               keyboardType: TextInputType.emailAddress,
                               decoration: InputDecoration(
-                                labelText: 'Email (Optional)',
-                                hintText: 'Enter email address',
+                                labelText: LangKeys.emailOptional.tr,
+                                hintText: LangKeys.enterEmailAddress.tr,
                               ),
                             ),
                             const RSizedBox(height: 16),
@@ -243,9 +243,9 @@ class EditProfileNewView extends StatelessWidget {
                               menuItemStyleData:
                                   AcnooDropdownStyle.menuItemStyle,
                               decoration: InputDecoration(
-                                labelText: 'Country',
+                                labelText: LangKeys.country.tr,
                               ),
-                              hint: Text('Select Country'),
+                              hint: Text(LangKeys.selectedCountry.tr),
                               isExpanded: true,
                               value: controller.countryCode,
                               items: controller.localeRepo.countries
@@ -273,8 +273,8 @@ class EditProfileNewView extends StatelessWidget {
                                 FilteringTextInputFormatter.digitsOnly
                               ],
                               decoration: InputDecoration(
-                                labelText: 'Opening Balance (Optional)',
-                                hintText: 'Enter opening balance',
+                                labelText: LangKeys.openingBalanceOptional.tr,
+                                hintText: LangKeys.enterOpeningBalance.tr,
                               ),
                               onTap: () => AcnooUtils.clearIfZero(
                                 controller.businessOpeningBalanceController,
@@ -287,8 +287,8 @@ class EditProfileNewView extends StatelessWidget {
                               controller: controller.dateOfBirthController,
                               readOnly: true,
                               decoration: InputDecoration(
-                                labelText: 'Date of Birth',
-                                hintText: 'Select date',
+                                labelText: LangKeys.dateOfBirth.tr,
+                                hintText: LangKeys.selectDate.tr,
                               ),
                               onTap: () => showDatePicker(
                                 context: context,

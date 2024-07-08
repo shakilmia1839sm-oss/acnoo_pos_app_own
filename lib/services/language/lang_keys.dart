@@ -716,4 +716,10 @@ abstract class LangKeys {
   static const shopOwnerName = "Shop Owner Name";
   static const enterShopOwnerName = "Enter Shop Owner Name";
   static const enterShopAddress = "Enter shop address";
+  static const emailOptional = "Email (Optional)";
+  static const enterEmailAddress = "Enter email address";
+  static const country = "Country";
+  static const selectedCountry = "Select Country";
+  static const openingBalanceOptional = "Opening Balance (Optional)";
+  static const enterOpeningBalance = "Enter opening balance";
 }

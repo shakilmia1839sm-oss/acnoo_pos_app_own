@@ -689,4 +689,10 @@ Map<String, String> _en_US = {
   LangKeys.pleaseEnterCompanyOrShopName: "Please enter company or business name",
   LangKeys.shopOwnerName: "Shop Owner Name",
   LangKeys.enterShopAddress: "Enter shop address",
+  LangKeys.emailOptional: "Email (Optional)",
+  LangKeys.enterEmailAddress: "Enter email address",
+  LangKeys.country : "Country",
+  LangKeys.selectedCountry : "Select Country",
+  LangKeys.openingBalanceOptional : "Opening Balance (Optional)",
+  LangKeys.enterOpeningBalance : "Enter opening balance",
 };
