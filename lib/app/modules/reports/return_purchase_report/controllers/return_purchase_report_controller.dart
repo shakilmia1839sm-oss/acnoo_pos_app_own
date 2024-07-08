@@ -5,11 +5,10 @@ import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
 import 'package:invoice_generator/invoice_generator.dart';
 import 'package:share_plus/share_plus.dart';
 
-import 'package:electronics_pos/services/language/lang_keys.dart';
-
 import '../../../../../../core/invoice_model_handler/invoice_model_handler.dart'
     as imh;
 import '../../../../../services/document_generator/excel_report_generator.dart';
+import '../../../../../services/language/lang_keys.dart';
 import '../../../../data/business/business_settings/business_settings_repo.dart';
 import '../../../../data/products/purchase/purchase_repo.dart';
 import '../../../../data/products/purchase/purchase_return_list_model.dart'
@@ -30,11 +29,11 @@ class ReturnPurchaseReportController extends GetxController {
   String? selectedPurchaseType;
 
   Map<String, dynamic> filters = <String, dynamic>{
-    'All Purchase': null,
-    'Paid Purchase': 'Paid',
-    'Due Purchase': 'Due',
+    LangKeys.allPurchase.tr: null,
+    LangKeys.paidPurchase.tr: 'Paid',
+    LangKeys.duePurchase.tr: 'Due',
     // 'Loan Purchase': 'Loan',
-    'Return Purchase': 'Return',
+    LangKeys.returnPurchase.tr: 'Return',
   };
 
   //------------Sales List Pagination Properties------------//

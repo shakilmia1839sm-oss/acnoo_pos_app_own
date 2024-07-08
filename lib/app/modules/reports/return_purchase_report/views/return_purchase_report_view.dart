@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
@@ -28,7 +29,7 @@ class ReturnPurchaseReportView extends StatelessWidget {
         onTap: () => FocusManager.instance.primaryFocus?.unfocus(),
         child: Scaffold(
           appBar: AppBar(
-            title: const Text('Purchase Return Report'),
+            title: Text(LangKeys.returnPurchaseReport.tr),
             actions: [
               Padding(
                 padding: REdgeInsets.symmetric(
@@ -49,13 +50,13 @@ class ReturnPurchaseReportView extends StatelessWidget {
                           return showScaffoldToast(
                             context: context,
                             message:
-                                'Unable to generate pdf! please try again.',
+                                LangKeys.unableToGeneratePdfPleaseTryAgain.tr,
                           );
                         }
 
                         await Share.shareXFiles(
                           [XFile(_path)],
-                          text: 'Sale Return Report',
+                          text: LangKeys.returnPurchaseReport.tr,
                         );
                       },
                     )
@@ -85,7 +86,7 @@ class ReturnPurchaseReportView extends StatelessWidget {
                 Obx(
                   () => OverviewContainer(
                     amount: controller.totalPurchaseReturn.value,
-                    title: 'Total Return',
+                    title: LangKeys.totalReturn.tr,
                     bgColor: Color(0xffFFD9D9),
                   ).marginOnly(
                     left: _screenXPadding.w,
@@ -116,7 +117,7 @@ class ReturnPurchaseReportView extends StatelessWidget {
                           // Party Type Filter
                           AcnooCustomFilters(
                             keyName: 'purchase_type',
-                            title: 'Purchase Type',
+                            title: LangKeys.purchaseType.tr,
                             filterItems: controller.filters.entries
                                 .map((e) => DropdownMenuItem(
                                       child: Text(e.key),
@@ -152,11 +153,11 @@ class ReturnPurchaseReportView extends StatelessWidget {
                   itemBuilder: (context, item, index) {
                     return TransactionOverviewCard(
                       customerName: item.party?.name,
-                      currentStatus: "Return",
+                      currentStatus: LangKeys.returns.tr,
                       status: <String, Color>{
-                        "Paid": AcnooAppColors.k09,
-                        "Due": AcnooAppColors.k05,
-                        "Return": AcnooAppColors.k07,
+                        LangKeys.paid.tr: AcnooAppColors.k09,
+                        LangKeys.due.tr: AcnooAppColors.k05,
+                        LangKeys.returns.tr: AcnooAppColors.k07,
                       },
                       invoiceNumber:
                           (item.prefix != null && item.invoice != null)
@@ -164,12 +165,12 @@ class ReturnPurchaseReportView extends StatelessWidget {
                               : 'N/A',
                       invoiceDate: item.returnDate!,
                       calcValues: <String, num>{
-                        "Total": item.grandTotal ?? 0,
-                        "Paid": item.paidAmount ?? 0,
-                        "Return": item.paidAmount ?? 0,
+                        LangKeys.total.tr: item.grandTotal ?? 0,
+                        LangKeys.paid.tr: item.paidAmount ?? 0,
+                        LangKeys.returns.tr: item.paidAmount ?? 0,
                       },
                       calcValuesStyle: <String, TextStyle?>{
-                        "Return":
+                        LangKeys.returns.tr:
                             Theme.of(context).textTheme.bodyMedium?.copyWith(
                                   color: Colors.red,
                                   fontWeight: FontWeight.w500,
@@ -189,14 +190,14 @@ class ReturnPurchaseReportView extends StatelessWidget {
                             if (_path == null) {
                               return showScaffoldToast(
                                 context: context,
-                                message:
-                                    'Unable to generate pdf! please try again.',
+                                message: LangKeys
+                                    .unableToGeneratePdfPleaseTryAgain.tr,
                               );
                             }
 
                             await Share.shareXFiles(
                               [XFile(_path)],
-                              text: 'Purchase Return Report',
+                              text: LangKeys.returnPurchaseReport.tr,
                             );
                           },
                         ),
