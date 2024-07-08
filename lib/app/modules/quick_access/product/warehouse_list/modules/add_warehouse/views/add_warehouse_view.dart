@@ -1,8 +1,9 @@
-import 'package:electronics_pos/services/language/lang_keys.dart';
 import 'package:flutter/material.dart';
+
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 
+import '../../../../../../../../services/language/lang_keys.dart';
 import '../../../../../../../widgets/common_widgets.dart';
 import '../../../../../../../widgets/constants.dart';
 import '../controllers/add_warehouse_controller.dart';
@@ -11,17 +12,23 @@ class AddWarehouseView extends StatelessWidget {
   const AddWarehouseView({super.key});
   @override
   Widget build(BuildContext context) {
+    final _screenXPadding = AcnooGlobalSpacing.screeXPadding;
+    final _screenYPadding = AcnooGlobalSpacing.screeYPadding;
     return GetBuilder<AddWarehouseController>(
       init: AddWarehouseController(),
       builder: (controller) => GestureDetector(
         onTap: () => FocusManager.instance.primaryFocus?.unfocus(),
         child: Scaffold(
           appBar: AppBar(
-            title: Text(
-                controller.isEditMode ? LangKeys.editWarehouse.tr : LangKeys.addNewWarehouse.tr),
+            title: Text(controller.isEditMode
+                ? LangKeys.editWarehouse.tr
+                : LangKeys.addNewWarehouse.tr),
           ),
           bottomNavigationBar: Container(
-            padding: REdgeInsets.symmetric(horizontal: 20, vertical: 16),
+            padding: REdgeInsets.symmetric(
+              horizontal: _screenXPadding,
+              vertical: _screenYPadding,
+            ),
             color: AcnooAppColors.kWhite,
             child: TextButton(
               onPressed: () {
@@ -40,7 +47,10 @@ class AddWarehouseView extends StatelessWidget {
           ),
           body: AcnooScaffoldContainer(
             child: SingleChildScrollView(
-              padding: REdgeInsets.all(20),
+              padding: REdgeInsets.symmetric(
+                horizontal: _screenXPadding,
+                vertical: _screenYPadding,
+              ),
               child: Form(
                 key: controller.formKey,
                 child: Column(
@@ -58,7 +68,7 @@ class AddWarehouseView extends StatelessWidget {
                         return null;
                       },
                     ),
-                    RSizedBox.vertical(20),
+                    const RSizedBox(height: 20),
                     TextFormField(
                       controller: controller.phoneController,
                       keyboardType: TextInputType.phone,
@@ -73,7 +83,7 @@ class AddWarehouseView extends StatelessWidget {
                       //   return null;
                       // },
                     ),
-                    RSizedBox.vertical(20),
+                    const RSizedBox(height: 20),
                     TextFormField(
                       controller: controller.emailController,
                       keyboardType: TextInputType.emailAddress,
@@ -88,7 +98,7 @@ class AddWarehouseView extends StatelessWidget {
                       //   return null;
                       // },
                     ),
-                    RSizedBox.vertical(20),
+                    const RSizedBox(height: 20),
                     TextFormField(
                       controller: controller.addressController,
                       keyboardType: TextInputType.streetAddress,
@@ -103,7 +113,7 @@ class AddWarehouseView extends StatelessWidget {
                       //   return null;
                       // },
                     ),
-                    RSizedBox.vertical(20),
+                    const RSizedBox(height: 20),
                     TextFormField(
                       controller: controller.cityController,
                       decoration: InputDecoration(
@@ -117,7 +127,7 @@ class AddWarehouseView extends StatelessWidget {
                       //   return null;
                       // },
                     ),
-                    RSizedBox.vertical(20),
+                    const RSizedBox(height: 20),
                     TextFormField(
                       controller: controller.zipCodeController,
                       keyboardType: TextInputType.number,
@@ -132,7 +142,7 @@ class AddWarehouseView extends StatelessWidget {
                       //   return null;
                       // },
                     ),
-                    RSizedBox.vertical(20),
+                    const RSizedBox(height: 20),
                   ],
                 ),
               ),

@@ -1,7 +1,7 @@
-import 'package:dropdown_button2/dropdown_button2.dart';
-import 'package:electronics_pos/core/helpers/extensions.dart';
-import 'package:expansion_widget/expansion_widget.dart';
 import 'package:flutter/material.dart';
+
+import 'package:dropdown_button2/dropdown_button2.dart';
+import 'package:expansion_widget/expansion_widget.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_slidable/flutter_slidable.dart';
 import 'package:get/get.dart';
@@ -9,6 +9,7 @@ import 'package:iconly/iconly.dart';
 import 'package:intl/intl.dart';
 import 'package:unicons/unicons.dart';
 
+import '../../../../../../core/helpers/extensions.dart';
 import '../../../../../data/products/products/transactionable_product_model.dart';
 import '../../../../../widgets/common_widgets.dart';
 import '../../../../../widgets/constants.dart';
@@ -20,6 +21,8 @@ class StockTransferView extends StatelessWidget {
   const StockTransferView({super.key});
   @override
   Widget build(BuildContext context) {
+    final _screenXPadding = AcnooGlobalSpacing.screeXPadding;
+    final _screenYPadding = AcnooGlobalSpacing.screeYPadding;
     return GetBuilder<StockTransferController>(
       init: StockTransferController(),
       builder: (controller) => GestureDetector(
@@ -30,7 +33,10 @@ class StockTransferView extends StatelessWidget {
           //Action Buttons
           bottomNavigationBar: Container(
             color: AcnooAppColors.kWhite,
-            padding: REdgeInsets.symmetric(horizontal: 20, vertical: 16),
+            padding: REdgeInsets.symmetric(
+              horizontal: _screenXPadding,
+              vertical: _screenYPadding,
+            ),
             child: Row(
               children: [
                 Expanded(
@@ -62,7 +68,10 @@ class StockTransferView extends StatelessWidget {
 
           body: AcnooScaffoldContainer(
             child: SingleChildScrollView(
-              padding: REdgeInsets.all(20),
+              padding: REdgeInsets.symmetric(
+                horizontal: _screenXPadding,
+                vertical: _screenYPadding,
+              ),
               child: Form(
                 key: controller.formKey,
                 child: Column(
@@ -464,43 +473,47 @@ class StockTransferView extends StatelessWidget {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             // Total Items
-                            Text.rich(
-                              TextSpan(
-                                text: 'Total Items : ',
-                                children: [
-                                  TextSpan(
-                                    text: controller.selectedProducts.length
-                                        .addCommaSeparator,
-                                  )
-                                ],
+                            Flexible(
+                              child: Text.rich(
+                                TextSpan(
+                                  text: 'Total Items : ',
+                                  children: [
+                                    TextSpan(
+                                      text: controller.selectedProducts.length
+                                          .addCommaSeparator,
+                                    )
+                                  ],
+                                ),
+                                style: Theme.of(context)
+                                    .textTheme
+                                    .titleMedium
+                                    ?.copyWith(
+                                      color: AcnooAppColors.kParagraphColor,
+                                    ),
                               ),
-                              style: Theme.of(context)
-                                  .textTheme
-                                  .titleMedium
-                                  ?.copyWith(
-                                    color: AcnooAppColors.kParagraphColor,
-                                  ),
                             ),
 
                             // Total Qty
-                            Text.rich(
-                              TextSpan(
-                                text: 'Total Qty : ',
-                                children: [
-                                  TextSpan(
-                                    text: controller.selectedProducts
-                                        .fold<num>(
-                                            0, (p, eV) => p + (eV.quantity))
-                                        .addCommaSeparator,
-                                  )
-                                ],
+                            Flexible(
+                              child: Text.rich(
+                                TextSpan(
+                                  text: 'Total Qty : ',
+                                  children: [
+                                    TextSpan(
+                                      text: controller.selectedProducts
+                                          .fold<num>(
+                                              0, (p, eV) => p + (eV.quantity))
+                                          .addCommaSeparator,
+                                    )
+                                  ],
+                                ),
+                                style: Theme.of(context)
+                                    .textTheme
+                                    .titleMedium
+                                    ?.copyWith(
+                                      color: AcnooAppColors.kParagraphColor,
+                                    ),
                               ),
-                              style: Theme.of(context)
-                                  .textTheme
-                                  .titleMedium
-                                  ?.copyWith(
-                                    color: AcnooAppColors.kParagraphColor,
-                                  ),
                             )
                           ],
                         ),
@@ -510,9 +523,11 @@ class StockTransferView extends StatelessWidget {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
-                            Text(
-                              'Total Stock Value',
-                              style: Theme.of(context).textTheme.titleMedium,
+                            Flexible(
+                              child: Text(
+                                'Total Stock Value',
+                                style: Theme.of(context).textTheme.titleMedium,
+                              ),
                             ),
                             Text(
                               '${AcnooUtils.businessCurrency}${controller.selectedProducts.fold<num>(0, (p, eV) => p + (eV.purchasePrice * eV.quantity)).addCommaSeparator}',

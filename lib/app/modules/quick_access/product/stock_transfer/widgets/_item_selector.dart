@@ -1,8 +1,9 @@
 import 'dart:async';
 
-import 'package:feather_icons/feather_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+
+import 'package:feather_icons/feather_icons.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:searchfield/searchfield.dart';
 
@@ -271,6 +272,8 @@ class ItemSelectorState extends State<ItemSelector> {
 
   @override
   Widget build(BuildContext context) {
+    final _screenXPadding = AcnooGlobalSpacing.screeXPadding;
+    final _screenYPadding = AcnooGlobalSpacing.screeYPadding;
     return GestureDetector(
       onTap: () => FocusManager.instance.primaryFocus?.unfocus(),
       child: Scaffold(
@@ -281,7 +284,10 @@ class ItemSelectorState extends State<ItemSelector> {
         // Action Button
         bottomNavigationBar: Container(
           color: AcnooAppColors.kWhite,
-          padding: REdgeInsets.symmetric(horizontal: 20, vertical: 16),
+          padding: REdgeInsets.symmetric(
+            horizontal: _screenXPadding,
+            vertical: _screenYPadding,
+          ),
           child: Row(
             children: [
               Expanded(
@@ -309,7 +315,10 @@ class ItemSelectorState extends State<ItemSelector> {
 
         body: AcnooScaffoldContainer(
           child: SingleChildScrollView(
-            padding: REdgeInsets.all(20),
+            padding: REdgeInsets.symmetric(
+              horizontal: _screenXPadding,
+              vertical: _screenYPadding,
+            ),
             child: Form(
               key: formKey,
               child: Column(

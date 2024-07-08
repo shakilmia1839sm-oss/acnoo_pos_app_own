@@ -1,14 +1,16 @@
-import 'package:feather_icons/feather_icons.dart';
 import 'package:flutter/material.dart';
+
+import 'package:feather_icons/feather_icons.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
 import 'package:material_design_icons_flutter/material_design_icons_flutter.dart';
 import 'package:share_plus/share_plus.dart';
 
-import '../../../../../../services/language/lang_keys.dart';
 import '../../../../../../core/helpers/extensions.dart';
-import '../../../../../data/products/warehouse/stock_transfer_list_model.dart' as stlm;
+import '../../../../../../services/language/lang_keys.dart';
+import '../../../../../data/products/warehouse/stock_transfer_list_model.dart'
+    as stlm;
 import '../../../../../data/products/warehouse/warehouse_model.dart' as wm;
 import '../../../../../widgets/common_widgets.dart';
 import '../../../../../widgets/constants.dart';
@@ -22,77 +24,75 @@ class WarehouseListView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final _screenXPadding = AcnooGlobalSpacing.screeXPadding;
+    final _screenYPadding = AcnooGlobalSpacing.screeYPadding;
     return GetBuilder<WarehouseListController>(
       init: WarehouseListController(),
-      builder: (controller) => LayoutBuilder(
-        builder: (context, constraints) {
-          // final _size = constraints.biggest;
+      builder: (controller) => GestureDetector(
+        onTap: () => FocusManager.instance.primaryFocus?.unfocus(),
+        child: Scaffold(
+          appBar: AppBar(
+            title: Text(LangKeys.wareHouse.tr),
+            actions: [
+              Padding(
+                padding: REdgeInsets.symmetric(
+                  horizontal: _screenXPadding,
+                  vertical: _screenYPadding,
+                ),
+                child: Row(
+                  children: [
+                    ReportGenBtn.excelIcon(
+                      onTap: controller.getWarehouseReportExcel,
+                    ),
+                    const RSizedBox(width: 16),
+                    ReportGenBtn.pdfIcon(
+                      onTap: controller.getPdfWarehouseReport,
+                    ),
 
-          return GestureDetector(
-            onTap: () => FocusManager.instance.primaryFocus?.unfocus(),
-            child: Scaffold(
-              appBar: AppBar(
-                title:  Text(LangKeys.wareHouse.tr),
-                actions: [
-                  Padding(
-                    padding:
-                        REdgeInsets.symmetric(horizontal: 20, vertical: 16),
-                    child: Row(
-                      children: [
-                        ReportGenBtn.excelIcon(
-                          onTap: controller.getWarehouseReportExcel,
-                        ),
-                        RSizedBox.horizontal(16),
-                        ReportGenBtn.pdfIcon(
-                          onTap: controller.getPdfWarehouseReport,
-                        ),
-
-                        /*
-                        RSizedBox.horizontal(16),
+                    /*
+                        const RSizedBox(width: 16),
                         ReportGenBtn.printerIcon()
                         */
-                      ],
-                    ),
-                  ),
-                ],
-              ),
-              body: AcnooScaffoldContainer(
-                // Tabbar
-                topBar: Container(
-                  width: double.maxFinite,
-                  decoration: BoxDecoration(color: AcnooAppColors.kbg),
-                  child: TabBar(
-                    controller: controller.tabController,
-                    tabs: [
-                      ...[LangKeys.wareHouseList.tr, LangKeys.stockTransfer.tr].map(
-                        (label) => Tab(text: label),
-                      )
-                    ],
-                    labelColor: AcnooAppColors.kPrimary,
-                    unselectedLabelColor: AcnooAppColors.kParagraphColor,
-                    labelPadding: EdgeInsets.zero,
-                  ),
-                ),
-                child: TabBarView(
-                  controller: controller.tabController,
-                  children: [
-                    __WarehouseList(controller: controller),
-                    __StockTransferList(controller: controller),
                   ],
                 ),
               ),
-              floatingActionButton: controller.tabController.index == 0
-                  ? null
-                  : FloatingActionButton.extended(
-                      label: Text('+ ${LangKeys.addItemTransfer.tr}'),
-                      onPressed: () async =>
-                          await Get.toNamed('/stock-transfer')?.then(
-                        (_) => controller.update(),
-                      ),
-                    ),
+            ],
+          ),
+          body: AcnooScaffoldContainer(
+            // Tabbar
+            topBar: Container(
+              width: double.maxFinite,
+              decoration: BoxDecoration(color: AcnooAppColors.kbg),
+              child: TabBar(
+                controller: controller.tabController,
+                tabs: [
+                  ...[LangKeys.wareHouseList.tr, LangKeys.stockTransfer.tr].map(
+                    (label) => Tab(text: label),
+                  )
+                ],
+                labelColor: AcnooAppColors.kPrimary,
+                unselectedLabelColor: AcnooAppColors.kParagraphColor,
+                labelPadding: EdgeInsets.zero,
+              ),
             ),
-          );
-        },
+            child: TabBarView(
+              controller: controller.tabController,
+              children: [
+                __WarehouseList(controller: controller),
+                __StockTransferList(controller: controller),
+              ],
+            ),
+          ),
+          floatingActionButton: controller.tabController.index == 0
+              ? null
+              : FloatingActionButton.extended(
+                  label: Text('+ ${LangKeys.addItemTransfer.tr}'),
+                  onPressed: () async =>
+                      await Get.toNamed('/stock-transfer')?.then(
+                    (_) => controller.update(),
+                  ),
+                ),
+        ),
       ),
     );
   }
@@ -107,6 +107,8 @@ class __WarehouseList extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final _screenXPadding = AcnooGlobalSpacing.screeXPadding;
+    final _screenYPadding = AcnooGlobalSpacing.screeYPadding;
     return Column(
       children: [
         Row(
@@ -121,7 +123,7 @@ class __WarehouseList extends StatelessWidget {
                   hintText: LangKeys.searchHere.tr,
                 ),
                 onChanged: (value) => controller.update(),
-              ).marginOnly(right: 16.w),
+              ).marginOnly(right: 12.w),
             ),
 
             // Add Warehouse Button
@@ -148,16 +150,21 @@ class __WarehouseList extends StatelessWidget {
               ),
             )
           ],
-        ).marginAll(20.w),
+        ).marginSymmetric(
+          horizontal: _screenXPadding.w,
+          vertical: _screenYPadding.h,
+        ),
 
         // Warehouse List
         controller.isLoading.value
-            ? Center(child: CircularProgressIndicator())
+            ? const Center(child: CircularProgressIndicator())
             : controller.warehouseRepo.warehouseList.isEmpty
                 ? AcnooEmptyScreen(yourMsg: LangKeys.noWarehouseAdded.tr)
                 : Expanded(
                     child: ListView.builder(
-                      padding: REdgeInsets.symmetric(horizontal: 20),
+                      padding: REdgeInsets.symmetric(
+                        horizontal: _screenXPadding,
+                      ),
                       itemCount: controller.warehouseRepo.warehouseList.length,
                       itemBuilder: (context, index) {
                         controller.foundWarehouse(
@@ -235,7 +242,7 @@ class __WarehouseList extends StatelessWidget {
                   'name': warehouse.name ?? 'N/A',
                 },
               )?.then((_) => controller.update())
-            : Get.back(result: warehouse.id),
+            : Get.back(closeOverlays: true, result: warehouse.id),
         contentPadding: EdgeInsets.zero,
         title: Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -398,10 +405,13 @@ class __WarehouseList extends StatelessWidget {
               LangKeys.address.tr: warehouse.address,
               LangKeys.state.tr: warehouse.city,
               LangKeys.zipCode.tr: warehouse.zipCode,
-              LangKeys.product.tr: (warehouse.totalProduct ?? 0).addCommaSeparator,
+              LangKeys.product.tr:
+                  (warehouse.totalProduct ?? 0).addCommaSeparator,
               LangKeys.stockValue.tr:
                   "${AcnooUtils.businessCurrency}${(warehouse.purchaseProductValue ?? 0).addCommaSeparator}",
-              LangKeys.status.tr: warehouse.status == 1 ? LangKeys.active.tr : LangKeys.inActive.tr,
+              LangKeys.status.tr: warehouse.status == 1
+                  ? LangKeys.active.tr
+                  : LangKeys.inActive.tr,
               LangKeys.note.tr: null,
             }
                 .entries
@@ -473,6 +483,8 @@ class __StockTransferList extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final _screenXPadding = AcnooGlobalSpacing.screeXPadding;
+    final _screenYPadding = AcnooGlobalSpacing.screeYPadding;
     return Column(
       children: [
         // SearchField
@@ -481,7 +493,10 @@ class __StockTransferList extends StatelessWidget {
           controller: controller.stockTransferSearchController,
           showFilterSuffix: false,
           onChanged: (value) => controller.stockTransferPaging.refresh(),
-        ).marginAll(20.w),
+        ).marginSymmetric(
+          horizontal: _screenXPadding.w,
+          vertical: _screenYPadding.h,
+        ),
 
         // Stock Transfer List
         Flexible(
@@ -492,7 +507,7 @@ class __StockTransferList extends StatelessWidget {
             child: PagedListView(
               pagingController: controller.stockTransferPaging,
               keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
-              padding: const EdgeInsets.only(bottom: 80),
+              padding: REdgeInsets.only(bottom: 80),
               builderDelegate: PagedChildBuilderDelegate<stlm.StockTransfer>(
                 itemBuilder: (context, item, index) {
                   return __buildInvoiceTile(context, item);
@@ -509,8 +524,13 @@ class __StockTransferList extends StatelessWidget {
     BuildContext context,
     stlm.StockTransfer item,
   ) {
+    final _screenXPadding = AcnooGlobalSpacing.screeXPadding;
+    final _screenYPadding = AcnooGlobalSpacing.screeYPadding;
     return Container(
-      padding: REdgeInsets.fromLTRB(20, 12, 20, 12),
+      padding: REdgeInsets.symmetric(
+        horizontal: _screenXPadding,
+        vertical: _screenYPadding,
+      ),
       decoration: BoxDecoration(
         border: const Border(
           bottom: BorderSide(color: AcnooAppColors.kLine),
@@ -570,7 +590,8 @@ class __StockTransferList extends StatelessWidget {
                     if (_path == null) {
                       return showScaffoldToast(
                         context: context,
-                        message: LangKeys.unableToGenerateInvoicePleaseTryAgain.tr,
+                        message:
+                            LangKeys.unableToGenerateInvoicePleaseTryAgain.tr,
                       );
                     }
 
@@ -586,11 +607,13 @@ class __StockTransferList extends StatelessWidget {
                     if (_path == null) {
                       return showScaffoldToast(
                         context: context,
-                        message: LangKeys.unableToGenerateInvoicePleaseTryAgain.tr,
+                        message:
+                            LangKeys.unableToGenerateInvoicePleaseTryAgain.tr,
                       );
                     }
 
-                    await Share.shareXFiles([XFile(_path)], text: LangKeys.invoice.tr);
+                    await Share.shareXFiles([XFile(_path)],
+                        text: LangKeys.invoice.tr);
                   },
                 ),
               )
