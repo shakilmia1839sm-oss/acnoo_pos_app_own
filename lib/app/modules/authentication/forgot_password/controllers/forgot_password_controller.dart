@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+
 import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
 
@@ -43,11 +44,10 @@ class ForgotPasswordController extends GetxController {
 
           final statusCode = _result['statusCode'];
           if (statusCode != 200) {
-            showScaffoldToast(
+            return showScaffoldToast(
               context: Get.context!,
-              message: _result['data']['message'],
+              message: _result['data']?['message'] ?? 'Unknown error occured',
             );
-            return;
           } else {
             await _box.deleteData(storageKeys.savedPassword);
             Get.dialog(
