@@ -1,5 +1,5 @@
-import 'package:electronics_pos/services/language/lang_keys.dart';
 import 'package:flutter/material.dart';
+
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:iconly/iconly.dart';
@@ -9,6 +9,7 @@ import 'package:material_design_icons_flutter/material_design_icons_flutter.dart
 import 'package:unicons/unicons.dart';
 
 import '../../../../../core/helpers/extensions.dart';
+import '../../../../../services/language/lang_keys.dart';
 import '../../../../data/business/income_expense/expense_list_model.dart'
     as expense;
 import '../../../../widgets/common_widgets.dart';
@@ -23,86 +24,83 @@ class ExpenseListView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return GetBuilder<ExpenseListController>(
-      builder: (controller) => LayoutBuilder(
-        builder: (context, constraints) {
-          final _size = constraints.biggest;
-          bool _showBtn = MediaQuery.viewInsetsOf(context).bottom <= 0;
+    final _screenXPadding = AcnooGlobalSpacing.screeXPadding;
+    final _screenYPadding = AcnooGlobalSpacing.screeYPadding;
+    bool _showBtn = MediaQuery.viewInsetsOf(context).bottom <= 0;
 
-          return Scaffold(
-            appBar: AppBar(
-              title:  Text(LangKeys.expense.tr),
-              actions: [
-                Visibility(
-                  visible: (controller.tabController.animation?.value ?? 0) < 1,
-                  maintainState: true,
-                  child: Padding(
-                    padding: EdgeInsets.symmetric(
-                      vertical: 16.fHeight(_size),
-                      horizontal: 20.fWidth(_size),
-                    ),
-                    child: AcnooDateFilterDropdown(
-                      onChanged: ({fromDate, toDate}) {
-                        controller.fromDate = fromDate;
-                        controller.toDate = toDate;
-                        controller.pagingController.refresh();
-                      },
-                    ),
-                  ),
-                )
-              ],
-            ),
-            body: AcnooScaffoldContainer(
-              topBar: Visibility(
-                visible: !controller.isLoading,
-                maintainState: true,
-                child: DecoratedBox(
-                  decoration: BoxDecoration(
-                    color: AcnooAppColors.kbg2,
-                    border: Border(
-                      bottom: BorderSide(
-                        color: AcnooAppColors.kLine,
-                      ),
-                    ),
-                  ),
-                  child: TabBar(
-                    controller: controller.tabController,
-                    tabs: [
-                      LangKeys.allExpense.tr,
-                      LangKeys.expenseCategory.tr,
-                    ].map((_tab) => Tab(child: Text(_tab))).toList(),
-                    labelColor: AcnooAppColors.kPrimary,
-                    indicator: BoxDecoration(
-                      color: AcnooAppColors.kPrimary.withOpacity(0.05),
-                      border: Border(
-                        bottom: BorderSide(
-                          color: AcnooAppColors.kPrimary,
-                          width: 1.2,
-                        ),
-                      ),
-                    ),
-                    unselectedLabelColor: AcnooAppColors.kParagraphColor,
+    return GetBuilder<ExpenseListController>(
+      builder: (controller) => Scaffold(
+        appBar: AppBar(
+          title: Text(LangKeys.expense.tr),
+          actions: [
+            Visibility(
+              visible: (controller.tabController.animation?.value ?? 0) < 1,
+              maintainState: true,
+              child: Padding(
+                padding: REdgeInsets.symmetric(
+                  vertical: _screenYPadding,
+                  horizontal: _screenXPadding,
+                ),
+                child: AcnooDateFilterDropdown(
+                  onChanged: ({fromDate, toDate}) {
+                    controller.fromDate = fromDate;
+                    controller.toDate = toDate;
+                    controller.pagingController.refresh();
+                  },
+                ),
+              ),
+            )
+          ],
+        ),
+        body: AcnooScaffoldContainer(
+          topBar: Visibility(
+            visible: !controller.isLoading,
+            maintainState: true,
+            child: DecoratedBox(
+              decoration: BoxDecoration(
+                color: AcnooAppColors.kbg2,
+                border: Border(
+                  bottom: BorderSide(
+                    color: AcnooAppColors.kLine,
                   ),
                 ),
               ),
-              child: controller.isLoading
-                  ? Center(child: CircularProgressIndicator())
-                  : TabBarView(
-                      controller: controller.tabController,
-                      children: [
-                        __AllExpenseTab(
-                          controller: controller,
-                          showActionButton: _showBtn,
-                        ),
-                        __ExpenseCategoryTab(
-                          controller: controller,
-                          showActionButton: _showBtn,
-                        )
-                      ],
+              child: TabBar(
+                controller: controller.tabController,
+                tabs: [
+                  LangKeys.allExpense.tr,
+                  LangKeys.expenseCategory.tr,
+                ].map((_tab) => Tab(child: Text(_tab))).toList(),
+                labelColor: AcnooAppColors.kPrimary,
+                indicator: BoxDecoration(
+                  color: AcnooAppColors.kPrimary.withOpacity(0.05),
+                  border: Border(
+                    bottom: BorderSide(
+                      color: AcnooAppColors.kPrimary,
+                      width: 1.2,
                     ),
+                  ),
+                ),
+                unselectedLabelColor: AcnooAppColors.kParagraphColor,
+              ),
             ),
-          );
-        },
+          ),
+          child: controller.isLoading
+              ? const Center(child: CircularProgressIndicator())
+              : TabBarView(
+                  controller: controller.tabController,
+                  children: [
+                    __AllExpenseTab(
+                      controller: controller,
+                      showActionButton: _showBtn,
+                    ),
+                    __ExpenseCategoryTab(
+                      controller: controller,
+                      showActionButton: _showBtn,
+                    )
+                  ],
+                ),
+        ),
       ),
     );
   }
@@ -119,77 +117,80 @@ class __AllExpenseTab extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return LayoutBuilder(
-      builder: (context, constraints) {
-        final _size = constraints.biggest;
+    final _screenXPadding = AcnooGlobalSpacing.screeXPadding;
+    final _screenYPadding = AcnooGlobalSpacing.screeYPadding;
+    return Column(
+      children: [
+        // Overview Container
+        Obx(
+          () => __OverviewContainer2(
+            title: LangKeys.totalExpense.tr,
+            value:
+                "${AcnooUtils.businessCurrency}${controller.totalExpense.value.addCommaSeparator}",
+          ),
+        ),
 
-        return Column(
-          children: [
-            // Overview Container
-            Obx(
-              () => __OverviewContainer2(
-                title: LangKeys.totalExpense.tr,
-                value:
-                    "${AcnooUtils.businessCurrency}${controller.totalExpense.value.addCommaSeparator}",
-              ),
+        // Search Field
+        AcnooSearchInputField(
+          controller: controller.expenseSearchController,
+          showFilterSuffix: false,
+          onChanged: (value) => controller.pagingController.refresh(),
+        ).marginSymmetric(
+          horizontal: _screenXPadding.w,
+          vertical: _screenYPadding.h,
+        ),
+
+        // Expense List
+        Expanded(
+          child: RefreshIndicator.adaptive(
+            onRefresh: () => Future.sync(
+              () => controller.pagingController.refresh(),
             ),
-
-            // Search Field
-            AcnooSearchInputField(
-              controller: controller.expenseSearchController,
-              showFilterSuffix: false,
-              onChanged: (value) => controller.pagingController.refresh(),
-            ).marginSymmetric(
-              horizontal: 20.fWidth(_size),
-              vertical: 16.fWidth(_size),
-            ),
-
-            // Expense List
-            Expanded(
-              child: RefreshIndicator.adaptive(
-                onRefresh: () => Future.sync(
-                  () => controller.pagingController.refresh(),
-                ),
-                child: PagedListView(
-                  pagingController: controller.pagingController,
-                  keyboardDismissBehavior:
-                      ScrollViewKeyboardDismissBehavior.onDrag,
-                  builderDelegate: PagedChildBuilderDelegate<expense.Datum>(
-                    itemBuilder: (context, item, index) => Padding(
-                      padding: REdgeInsets.fromLTRB(20, 0, 20, 12),
-                      child: InkWell(
-                        onTap: () => showDialog(
-                          context: context,
-                          builder: (context) => __ExpenseDetailsDialog(
-                            expenseData: item,
-                          ),
-                        ),
-                        child: __buildExpenseTile(context, item: item),
+            child: PagedListView(
+              pagingController: controller.pagingController,
+              keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
+              builderDelegate: PagedChildBuilderDelegate<expense.Datum>(
+                itemBuilder: (context, item, index) => Padding(
+                  padding: REdgeInsets.fromLTRB(
+                    _screenXPadding,
+                    0,
+                    _screenXPadding,
+                    _screenYPadding,
+                  ),
+                  child: InkWell(
+                    onTap: () => showDialog(
+                      context: context,
+                      builder: (context) => __ExpenseDetailsDialog(
+                        expenseData: item,
                       ),
                     ),
+                    child: __buildExpenseTile(context, item: item),
                   ),
                 ),
               ),
             ),
+          ),
+        ),
 
-            // Create Expense Button
-            Visibility(
-              visible: showActionButton,
-              child: TextButton(
-                onPressed: () async => Get.toNamed('/create-expense')?.then(
-                  (value) {
-                    if (value != null) {
-                      controller.pagingController.refresh();
-                    }
-                  },
-                ),
-                style: AcnooButtonStyle.kPrimaryTextButton,
-                child: Text('+ ${LangKeys.createExpense.tr}'),
-              ).marginAll(16.fWidth(_size)),
-            )
-          ],
-        );
-      },
+        // Create Expense Button
+        Visibility(
+          visible: showActionButton,
+          child: TextButton(
+            onPressed: () async => Get.toNamed('/create-expense')?.then(
+              (value) {
+                if (value != null) {
+                  controller.pagingController.refresh();
+                }
+              },
+            ),
+            style: AcnooButtonStyle.kPrimaryTextButton,
+            child: Text('+ ${LangKeys.createExpense.tr}'),
+          ).marginSymmetric(
+            horizontal: _screenXPadding.w,
+            vertical: _screenYPadding.h,
+          ),
+        )
+      ],
     );
   }
 
@@ -318,57 +319,53 @@ class __OverviewContainer2 extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return LayoutBuilder(
-      builder: (context, constraints) {
-        final _size = constraints.biggest;
-
-        return Container(
-          height: 56.fWidth(_size),
-          padding: EdgeInsets.symmetric(
-            horizontal: 20.fWidth(_size),
-            vertical: 10.fWidth(_size),
-          ),
-          decoration: BoxDecoration(
-            border: Border(
-              bottom: BorderSide(color: AcnooAppColors.kLine),
+    final _screenXPadding = AcnooGlobalSpacing.screeXPadding;
+    final _screenYPadding = AcnooGlobalSpacing.screeYPadding;
+    return Container(
+      height: 56.h,
+      padding: REdgeInsets.symmetric(
+        horizontal: _screenXPadding,
+        vertical: _screenYPadding,
+      ),
+      decoration: BoxDecoration(
+        border: Border(
+          bottom: BorderSide(color: AcnooAppColors.kLine),
+        ),
+      ),
+      child: Stack(
+        alignment: Alignment.center,
+        children: [
+          Align(
+            alignment: Alignment.center,
+            child: Container(
+              width: 2.w,
+              color: AcnooAppColors.kLine,
             ),
           ),
-          child: Stack(
-            alignment: Alignment.center,
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Align(
-                alignment: Alignment.center,
-                child: Container(
-                  width: 2.fWidth(_size),
-                  color: AcnooAppColors.kLine,
+              Flexible(
+                child: Text(
+                  title,
+                  style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                        fontWeight: FontWeight.w500,
+                      ),
                 ),
               ),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  Flexible(
-                    child: Text(
-                      title,
-                      style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                            fontWeight: FontWeight.w500,
-                          ),
-                    ),
-                  ),
-                  Flexible(
-                    child: Text(
-                      value,
-                      style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                            fontWeight: FontWeight.w500,
-                            color: valueColor ?? AcnooAppColors.k09,
-                          ),
-                    ),
-                  ),
-                ],
+              Flexible(
+                child: Text(
+                  value,
+                  style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                        fontWeight: FontWeight.w500,
+                        color: valueColor ?? AcnooAppColors.k09,
+                      ),
+                ),
               ),
             ],
           ),
-        );
-      },
+        ],
+      ),
     );
   }
 }
@@ -477,155 +474,155 @@ class __ExpenseCategoryTab extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return LayoutBuilder(
-      builder: (context, constraints) {
-        final _size = constraints.biggest;
-        return Column(
-          children: [
-            // Overview Container
-            __OverviewContainer2(
-              title: LangKeys.totalCategory.tr,
-              value: controller.expenseRepo.incomeExpenseCategory
-                  .where((element) => element.value == "Expense")
-                  .length
-                  .addCommaSeparator,
-              valueColor: AcnooAppColors.k02,
-            ),
+    final _screenXPadding = AcnooGlobalSpacing.screeXPadding;
+    final _screenYPadding = AcnooGlobalSpacing.screeYPadding;
+    return Column(
+      children: [
+        // Overview Container
+        __OverviewContainer2(
+          title: LangKeys.totalCategory.tr,
+          value: controller.expenseRepo.incomeExpenseCategory
+              .where((element) => element.value == "Expense")
+              .length
+              .addCommaSeparator,
+          valueColor: AcnooAppColors.k02,
+        ),
 
-            // Search Field
-            AcnooSearchInputField(
-              controller: controller.categorySearchController,
-              showFilterSuffix: false,
-              onChanged: (value) {
-                controller.handleCategorySearch(query: value);
-              },
-            ).marginSymmetric(
-              horizontal: 20.fWidth(_size),
-              vertical: 16.fWidth(_size),
-            ),
+        // Search Field
+        AcnooSearchInputField(
+          controller: controller.categorySearchController,
+          showFilterSuffix: false,
+          onChanged: (value) {
+            controller.handleCategorySearch(query: value);
+          },
+        ).marginSymmetric(
+          horizontal: _screenXPadding.w,
+          vertical: _screenYPadding.h,
+        ),
 
-            // Expense Category List
-            Expanded(
-              child: controller.expenseCategoryList.isEmpty
-                  ? AcnooEmptyScreen(yourMsg: LangKeys.noCategoryFound.tr)
-                  : ListView.builder(
-                      shrinkWrap: true,
-                      addAutomaticKeepAlives: false,
-                      itemCount: controller.expenseCategoryList.length,
-                      itemBuilder: (context, index) {
-                        final _category = controller.expenseCategoryList[index];
+        // Expense Category List
+        Expanded(
+          child: controller.expenseCategoryList.isEmpty
+              ? AcnooEmptyScreen(yourMsg: LangKeys.noCategoryFound.tr)
+              : ListView.builder(
+                  shrinkWrap: true,
+                  addAutomaticKeepAlives: false,
+                  itemCount: controller.expenseCategoryList.length,
+                  itemBuilder: (context, index) {
+                    final _category = controller.expenseCategoryList[index];
 
-                        return Padding(
-                          padding: REdgeInsets.fromLTRB(20, 0, 20, 12),
-                          child: DecoratedBox(
-                            decoration: BoxDecoration(
-                              border: Border(
-                                  bottom:
-                                      BorderSide(color: AcnooAppColors.kLine)),
-                              // borderRadius: BorderRadius.circular(8),
-                            ),
-                            child: ListTile(
-                              visualDensity: VisualDensity(
-                                horizontal: -4,
-                                vertical: -4,
-                              ),
-                              contentPadding: EdgeInsets.zero,
-                              title: Text(
-                                _category.name ?? 'N/A',
-                                style: Theme.of(context)
-                                    .textTheme
-                                    .bodyLarge
-                                    ?.copyWith(
-                                      fontSize: 16.fWidth(_size),
+                    return Padding(
+                      padding: REdgeInsets.fromLTRB(
+                        _screenXPadding,
+                        0,
+                        _screenXPadding,
+                        _screenYPadding,
+                      ),
+                      child: DecoratedBox(
+                        decoration: BoxDecoration(
+                          border: Border(
+                              bottom: BorderSide(color: AcnooAppColors.kLine)),
+                          // borderRadius: BorderRadius.circular(8),
+                        ),
+                        child: ListTile(
+                          visualDensity: const VisualDensity(
+                            horizontal: -4,
+                            vertical: -4,
+                          ),
+                          contentPadding: EdgeInsets.zero,
+                          title: Text(
+                            _category.name ?? 'N/A',
+                            style:
+                                Theme.of(context).textTheme.bodyLarge?.copyWith(
+                                      fontSize: 16.sp,
                                     ),
+                          ),
+                          trailing: Wrap(
+                            children: [
+                              IconButton(
+                                onPressed: () async => await Get.toNamed(
+                                  '/create-expense-category',
+                                  arguments: {
+                                    'isEditMode': true,
+                                    'editValue': _category,
+                                  },
+                                )?.then(
+                                  (value) {
+                                    if (value != null) {
+                                      controller.handleCategorySearch(
+                                        query: controller
+                                            .categorySearchController.text,
+                                      );
+                                    }
+                                  },
+                                ),
+                                icon: Icon(IconlyLight.edit),
+                                color: AcnooAppColors.k09,
+                                visualDensity: VisualDensity(
+                                  horizontal: -4,
+                                  vertical: -4,
+                                ),
                               ),
-                              trailing: Wrap(
-                                children: [
-                                  IconButton(
-                                    onPressed: () async => await Get.toNamed(
-                                      '/create-expense-category',
-                                      arguments: {
-                                        'isEditMode': true,
-                                        'editValue': _category,
-                                      },
-                                    )?.then(
-                                      (value) {
-                                        if (value != null) {
-                                          controller.handleCategorySearch(
+                              IconButton(
+                                onPressed: () async => showDialog(
+                                  context: context,
+                                  builder: (popupContext) => ShowRemoveAlert(
+                                    msg: LangKeys
+                                        .areYouSureYouWantToDeleteThisCategory
+                                        .tr,
+                                    onCancel: () => Navigator.pop(popupContext),
+                                    onYes: () async => await controller
+                                        .deleteIncomeExpenseCategory(
+                                            _category.id)
+                                        .then((value) =>
+                                            Navigator.pop(popupContext))
+                                        .then(
+                                          (value) =>
+                                              controller.handleCategorySearch(
                                             query: controller
                                                 .categorySearchController.text,
-                                          );
-                                        }
-                                      },
-                                    ),
-                                    icon: Icon(IconlyLight.edit),
-                                    color: AcnooAppColors.k09,
-                                    visualDensity: VisualDensity(
-                                      horizontal: -4,
-                                      vertical: -4,
-                                    ),
+                                          ),
+                                        ),
                                   ),
-                                  IconButton(
-                                    onPressed: () async => showDialog(
-                                      context: context,
-                                      builder: (popupContext) =>
-                                          ShowRemoveAlert(
-                                        msg:
-                                            LangKeys.areYouSureYouWantToDeleteThisCategory.tr,
-                                        onCancel: () =>
-                                            Navigator.pop(popupContext),
-                                        onYes: () async => await controller
-                                            .deleteIncomeExpenseCategory(
-                                                _category.id)
-                                            .then((value) =>
-                                                Navigator.pop(popupContext))
-                                            .then(
-                                              (value) => controller
-                                                  .handleCategorySearch(
-                                                query: controller
-                                                    .categorySearchController
-                                                    .text,
-                                              ),
-                                            ),
-                                      ),
-                                    ),
-                                    icon: Icon(IconlyLight.delete),
-                                    color: AcnooAppColors.k06,
-                                    visualDensity: VisualDensity(
-                                      horizontal: -4,
-                                      vertical: -4,
-                                    ),
-                                  ),
-                                ],
+                                ),
+                                icon: Icon(IconlyLight.delete),
+                                color: AcnooAppColors.k06,
+                                visualDensity: VisualDensity(
+                                  horizontal: -4,
+                                  vertical: -4,
+                                ),
                               ),
-                            ),
+                            ],
                           ),
-                        );
-                      },
-                    ),
-            ),
-
-            // Create Expense Button
-            Visibility(
-              visible: showActionButton,
-              child: TextButton(
-                onPressed: () async =>
-                    await Get.toNamed('/create-expense-category')?.then(
-                  (value) {
-                    if (value != null) {
-                      controller.handleCategorySearch(
-                        query: controller.categorySearchController.text,
-                      );
-                    }
+                        ),
+                      ),
+                    );
                   },
                 ),
-                style: AcnooButtonStyle.kPrimaryTextButton,
-                child: Text('+ ${LangKeys.addCategory.tr}'),
-              ).marginAll(16.fWidth(_size)),
-            )
-          ],
-        );
-      },
+        ),
+
+        // Create Expense Button
+        Visibility(
+          visible: showActionButton,
+          child: TextButton(
+            onPressed: () async =>
+                await Get.toNamed('/create-expense-category')?.then(
+              (value) {
+                if (value != null) {
+                  controller.handleCategorySearch(
+                    query: controller.categorySearchController.text,
+                  );
+                }
+              },
+            ),
+            style: AcnooButtonStyle.kPrimaryTextButton,
+            child: Text('+ ${LangKeys.addCategory.tr}'),
+          ).marginSymmetric(
+            horizontal: _screenXPadding.w,
+            vertical: _screenYPadding.h,
+          ),
+        )
+      ],
     );
   }
 }

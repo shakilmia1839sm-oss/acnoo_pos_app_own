@@ -1,5 +1,5 @@
-import 'package:electronics_pos/services/language/lang_keys.dart';
 import 'package:flutter/material.dart';
+
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:iconly/iconly.dart';
@@ -7,8 +7,11 @@ import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
 import 'package:intl/intl.dart';
 import 'package:material_design_icons_flutter/material_design_icons_flutter.dart';
 import 'package:unicons/unicons.dart';
+
 import '../../../../../core/helpers/extensions.dart';
-import '../../../../data/business/income_expense/income_list_model.dart' as income;
+import '../../../../../services/language/lang_keys.dart';
+import '../../../../data/business/income_expense/income_list_model.dart'
+    as income;
 import '../../../../widgets/common_widgets.dart';
 import '../../../../widgets/constants.dart';
 import '../../../../widgets/empty_view.dart';
@@ -21,13 +24,15 @@ class IncomeListView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final _screenXPadding = AcnooGlobalSpacing.screeXPadding;
+    final _screenYPadding = AcnooGlobalSpacing.screeYPadding;
     return GetBuilder<IncomeListController>(
       init: IncomeListController(),
-      builder: (controller) => LayoutBuilder(
-        builder: (context, constraints) {
-          final _size = constraints.biggest;
-          bool _showBtn = MediaQuery.viewInsetsOf(context).bottom <= 0;
-          return Scaffold(
+      builder: (controller) {
+        bool _showBtn = MediaQuery.viewInsetsOf(context).bottom <= 0;
+        return GestureDetector(
+          onTap: () => FocusManager.instance.primaryFocus?.unfocus(),
+          child: Scaffold(
             appBar: AppBar(
               title: Text(LangKeys.income.tr),
               actions: [
@@ -35,9 +40,9 @@ class IncomeListView extends StatelessWidget {
                   visible: (controller.tabController.animation?.value ?? 0) < 1,
                   maintainState: true,
                   child: Padding(
-                    padding: EdgeInsets.symmetric(
-                      vertical: 16.fHeight(_size),
-                      horizontal: 20.fWidth(_size),
+                    padding: REdgeInsets.symmetric(
+                      vertical: _screenYPadding,
+                      horizontal: _screenXPadding,
                     ),
                     child: AcnooDateFilterDropdown(
                       onChanged: ({fromDate, toDate}) {
@@ -84,7 +89,7 @@ class IncomeListView extends StatelessWidget {
                 ),
               ),
               child: controller.isLoading
-                  ? Center(child: CircularProgressIndicator())
+                  ? const Center(child: CircularProgressIndicator())
                   : TabBarView(
                       controller: controller.tabController,
                       children: [
@@ -99,9 +104,9 @@ class IncomeListView extends StatelessWidget {
                       ],
                     ),
             ),
-          );
-        },
-      ),
+          ),
+        );
+      },
     );
   }
 }
@@ -117,75 +122,79 @@ class __AllIncomeTab extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return LayoutBuilder(
-      builder: (context, constraints) {
-        final _size = constraints.biggest;
-        return Column(
-          children: [
-            // Overview Container
-            Obx(
-              () => __OverviewContainer2(
-                title: LangKeys.totalIncome.tr,
-                value:
-                    "${AcnooUtils.businessCurrency}${controller.totalIncome.value.addCommaSeparator}",
-              ),
-            ),
+    final _screenXPadding = AcnooGlobalSpacing.screeXPadding;
+    final _screenYPadding = AcnooGlobalSpacing.screeYPadding;
+    return Column(
+      children: [
+        // Overview Container
+        Obx(
+          () => __OverviewContainer2(
+            title: LangKeys.totalIncome.tr,
+            value:
+                "${AcnooUtils.businessCurrency}${controller.totalIncome.value.addCommaSeparator}",
+          ),
+        ),
 
-            // Search Field
-            AcnooSearchInputField(
-              controller: controller.incomeSearchController,
-              showFilterSuffix: false,
-              onChanged: (value) => controller.pagingController.refresh(),
-            ).marginSymmetric(
-              horizontal: 20.fWidth(_size),
-              vertical: 16.fWidth(_size),
-            ),
+        // Search Field
+        AcnooSearchInputField(
+          controller: controller.incomeSearchController,
+          showFilterSuffix: false,
+          onChanged: (value) => controller.pagingController.refresh(),
+        ).marginSymmetric(
+          horizontal: _screenXPadding.w,
+          vertical: _screenYPadding.h,
+        ),
 
-            // Income List
-            Expanded(
-              child: RefreshIndicator.adaptive(
-                onRefresh: () =>
-                    Future.sync(() => controller.pagingController.refresh()),
-                child: PagedListView(
-                  pagingController: controller.pagingController,
-                  keyboardDismissBehavior:
-                      ScrollViewKeyboardDismissBehavior.onDrag,
-                  builderDelegate: PagedChildBuilderDelegate<income.Datum>(
-                    itemBuilder: (context, item, index) => Padding(
-                      padding: REdgeInsets.fromLTRB(20, 0, 20, 12),
-                      child: InkWell(
-                        onTap: () async => await showDialog(
-                          context: context,
-                          builder: (context) => __IncomeDetailsDialog(
-                            incomeData: item,
-                          ),
-                        ),
-                        child: __buildIncomeTile(context, item: item),
+        // Income List
+        Expanded(
+          child: RefreshIndicator.adaptive(
+            onRefresh: () =>
+                Future.sync(() => controller.pagingController.refresh()),
+            child: PagedListView(
+              pagingController: controller.pagingController,
+              keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
+              builderDelegate: PagedChildBuilderDelegate<income.Datum>(
+                itemBuilder: (context, item, index) => Padding(
+                  padding: REdgeInsets.fromLTRB(
+                    _screenXPadding,
+                    0,
+                    _screenXPadding,
+                    _screenYPadding,
+                  ),
+                  child: InkWell(
+                    onTap: () async => await showDialog(
+                      context: context,
+                      builder: (context) => __IncomeDetailsDialog(
+                        incomeData: item,
                       ),
                     ),
+                    child: __buildIncomeTile(context, item: item),
                   ),
                 ),
               ),
             ),
+          ),
+        ),
 
-            // Create Income Button
-            Visibility(
-              visible: showActionButton,
-              child: TextButton(
-                onPressed: () async => Get.toNamed('/create-income')?.then(
-                  (value) {
-                    if (value != null) {
-                      controller.pagingController.refresh();
-                    }
-                  },
-                ),
-                style: AcnooButtonStyle.kPrimaryTextButton,
-                child: Text('+ ${LangKeys.createIncome.tr}'),
-              ).marginAll(16.fWidth(_size)),
-            )
-          ],
-        );
-      },
+        // Create Income Button
+        Visibility(
+          visible: showActionButton,
+          child: TextButton(
+            onPressed: () async => Get.toNamed('/create-income')?.then(
+              (value) {
+                if (value != null) {
+                  controller.pagingController.refresh();
+                }
+              },
+            ),
+            style: AcnooButtonStyle.kPrimaryTextButton,
+            child: Text('+ ${LangKeys.createIncome.tr}'),
+          ).marginSymmetric(
+            horizontal: _screenXPadding,
+            vertical: _screenXPadding,
+          ),
+        )
+      ],
     );
   }
 
@@ -354,8 +363,10 @@ class __IncomeDetailsDialog extends StatelessWidget {
               // Info
               Column(
                 children: {
-                  LangKeys.category.tr: incomeData.incomeExpenseCategory?.name ?? 'N/A',
-                  LangKeys.amount.tr: (incomeData.amount ?? 0).addCommaSeparator,
+                  LangKeys.category.tr:
+                      incomeData.incomeExpenseCategory?.name ?? 'N/A',
+                  LangKeys.amount.tr:
+                      (incomeData.amount ?? 0).addCommaSeparator,
                   LangKeys.date.tr: incomeData.incomeDate == null
                       ? 'N/A'
                       : DateFormat("dd MMM yyyy")
@@ -401,156 +412,156 @@ class __IncomeCategoryTab extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return LayoutBuilder(
-      builder: (context, constraints) {
-        final _size = constraints.biggest;
-        return Column(
-          children: [
-            // Overview Container
-            __OverviewContainer2(
-              title: LangKeys.totalCategory.tr,
-              value: controller.incomeRepo.incomeExpenseCategory
-                  .where((element) => element.value == "Income")
-                  .length
-                  .addCommaSeparator,
-              valueColor: AcnooAppColors.k02,
-            ),
+    final _screenXPadding = AcnooGlobalSpacing.screeXPadding;
+    final _screenYPadding = AcnooGlobalSpacing.screeYPadding;
+    return Column(
+      children: [
+        // Overview Container
+        __OverviewContainer2(
+          title: LangKeys.totalCategory.tr,
+          value: controller.incomeRepo.incomeExpenseCategory
+              .where((element) => element.value == "Income")
+              .length
+              .addCommaSeparator,
+          valueColor: AcnooAppColors.k02,
+        ),
 
-            // Search Field
-            AcnooSearchInputField(
-              controller: controller.categorySearchController,
-              showFilterSuffix: false,
-              onChanged: (value) {
-                controller.handleCategorySearch(query: value);
-              },
-            ).marginSymmetric(
-              horizontal: 20.fWidth(_size),
-              vertical: 16.fWidth(_size),
-            ),
+        // Search Field
+        AcnooSearchInputField(
+          controller: controller.categorySearchController,
+          showFilterSuffix: false,
+          onChanged: (value) {
+            controller.handleCategorySearch(query: value);
+          },
+        ).marginSymmetric(
+          horizontal: _screenXPadding,
+          vertical: _screenYPadding,
+        ),
 
-            // Income Category List
-            Expanded(
-              child: controller.incomeCategoryList.isEmpty
-                  ? AcnooEmptyScreen(yourMsg: LangKeys.noCategoryFound.tr)
-                  : ListView.builder(
-                      shrinkWrap: true,
-                      addAutomaticKeepAlives: false,
-                      itemCount: controller.incomeCategoryList.length,
-                      itemBuilder: (context, index) {
-                        final _category = controller.incomeCategoryList[index];
+        // Income Category List
+        Expanded(
+          child: controller.incomeCategoryList.isEmpty
+              ? AcnooEmptyScreen(yourMsg: LangKeys.noCategoryFound.tr)
+              : ListView.builder(
+                  shrinkWrap: true,
+                  addAutomaticKeepAlives: false,
+                  itemCount: controller.incomeCategoryList.length,
+                  itemBuilder: (context, index) {
+                    final _category = controller.incomeCategoryList[index];
 
-                        return Padding(
-                          padding: REdgeInsets.fromLTRB(20, 0, 20, 12),
-                          // padding: EdgeInsets.zero,
-                          child: DecoratedBox(
-                            decoration: BoxDecoration(
-                              border: Border(
-                                bottom: BorderSide(color: AcnooAppColors.kLine),
-                              ),
-                              // borderRadius: BorderRadius.circular(8),
-                            ),
-                            child: ListTile(
-                              visualDensity: VisualDensity(
-                                horizontal: -4,
-                                vertical: -4,
-                              ),
-                              contentPadding: EdgeInsets.zero,
-                              // const EdgeInsets.fromLTRB(8, 0, 8, 0),
-                              title: Text(
-                                _category.name ?? 'N/A',
-                                style: Theme.of(context)
-                                    .textTheme
-                                    .bodyLarge
-                                    ?.copyWith(
-                                      fontSize: 16.fWidth(_size),
-                                    ),
-                              ),
-                              trailing: Wrap(
-                                children: [
-                                  IconButton(
-                                    onPressed: () async => await Get.toNamed(
-                                      '/create-income-category',
-                                      arguments: {
-                                        'isEditMode': true,
-                                        'editValue': _category,
-                                      },
-                                    )?.then(
-                                      (value) {
-                                        if (value != null) {
-                                          controller.handleCategorySearch(
-                                            query: controller
-                                                .categorySearchController.text,
-                                          );
-                                        }
-                                      },
-                                    ),
-                                    icon: Icon(IconlyLight.edit),
-                                    color: AcnooAppColors.k09,
-                                    visualDensity: VisualDensity(
-                                      horizontal: -4,
-                                      vertical: -4,
-                                    ),
-                                  ),
-                                  IconButton(
-                                    onPressed: () async => showDialog(
-                                      context: context,
-                                      builder: (popupContext) =>
-                                          ShowRemoveAlert(
-                                        msg:
-                                            LangKeys.areYouSureYouWantToDeleteThisCategory.tr,
-                                        onCancel: () =>
-                                            Navigator.pop(popupContext),
-                                        onYes: () async => await controller
-                                            .deleteIncomeExpenseCategory(
-                                                _category.id)
-                                            .then((value) =>
-                                                Navigator.pop(popupContext))
-                                            .then(
-                                              (value) => controller
-                                                  .handleCategorySearch(
-                                                      query: controller
-                                                          .categorySearchController
-                                                          .text),
-                                            ),
-                                      ),
-                                    ),
-                                    icon: Icon(IconlyLight.delete),
-                                    color: AcnooAppColors.k06,
-                                    visualDensity: VisualDensity(
-                                      horizontal: -4,
-                                      vertical: -4,
-                                    ),
-                                  ),
-                                ],
-                              ),
-                            ),
+                    return Padding(
+                      padding: REdgeInsets.fromLTRB(
+                        _screenXPadding,
+                        0,
+                        _screenXPadding,
+                        12,
+                      ),
+                      // padding: EdgeInsets.zero,
+                      child: DecoratedBox(
+                        decoration: BoxDecoration(
+                          border: Border(
+                            bottom: BorderSide(color: AcnooAppColors.kLine),
                           ),
-                        );
-                      },
-                    ),
-            ),
-
-            // Create Income Button
-            Visibility(
-              visible: showActionButton,
-              child: TextButton(
-                onPressed: () async =>
-                    await Get.toNamed('/create-income-category')?.then(
-                  (value) {
-                    if (value != null) {
-                      controller.handleCategorySearch(
-                        query: controller.categorySearchController.text,
-                      );
-                    }
+                          // borderRadius: BorderRadius.circular(8),
+                        ),
+                        child: ListTile(
+                          visualDensity: const VisualDensity(
+                            horizontal: -4,
+                            vertical: -4,
+                          ),
+                          contentPadding: EdgeInsets.zero,
+                          // const EdgeInsets.fromLTRB(8, 0, 8, 0),
+                          title: Text(
+                            _category.name ?? 'N/A',
+                            style:
+                                Theme.of(context).textTheme.bodyLarge?.copyWith(
+                                      fontSize: 16.sp,
+                                    ),
+                          ),
+                          trailing: Wrap(
+                            children: [
+                              IconButton(
+                                onPressed: () async => await Get.toNamed(
+                                  '/create-income-category',
+                                  arguments: {
+                                    'isEditMode': true,
+                                    'editValue': _category,
+                                  },
+                                )?.then(
+                                  (value) {
+                                    if (value != null) {
+                                      controller.handleCategorySearch(
+                                        query: controller
+                                            .categorySearchController.text,
+                                      );
+                                    }
+                                  },
+                                ),
+                                icon: Icon(IconlyLight.edit),
+                                color: AcnooAppColors.k09,
+                                visualDensity: VisualDensity(
+                                  horizontal: -4,
+                                  vertical: -4,
+                                ),
+                              ),
+                              IconButton(
+                                onPressed: () async => showDialog(
+                                  context: context,
+                                  builder: (popupContext) => ShowRemoveAlert(
+                                    msg: LangKeys
+                                        .areYouSureYouWantToDeleteThisCategory
+                                        .tr,
+                                    onCancel: () => Navigator.pop(popupContext),
+                                    onYes: () async => await controller
+                                        .deleteIncomeExpenseCategory(
+                                            _category.id)
+                                        .then((value) =>
+                                            Navigator.pop(popupContext))
+                                        .then(
+                                          (value) =>
+                                              controller.handleCategorySearch(
+                                                  query: controller
+                                                      .categorySearchController
+                                                      .text),
+                                        ),
+                                  ),
+                                ),
+                                icon: Icon(IconlyLight.delete),
+                                color: AcnooAppColors.k06,
+                                visualDensity: VisualDensity(
+                                  horizontal: -4,
+                                  vertical: -4,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
+                    );
                   },
                 ),
-                style: AcnooButtonStyle.kPrimaryTextButton,
-                child: Text('+ ${LangKeys.addCategory.tr}'),
-              ).marginAll(16.fWidth(_size)),
-            )
-          ],
-        );
-      },
+        ),
+
+        // Create Income Button
+        Visibility(
+          visible: showActionButton,
+          child: TextButton(
+            onPressed: () async =>
+                await Get.toNamed('/create-income-category')?.then(
+              (value) {
+                if (value != null) {
+                  controller.handleCategorySearch(
+                    query: controller.categorySearchController.text,
+                  );
+                }
+              },
+            ),
+            style: AcnooButtonStyle.kPrimaryTextButton,
+            child: Text('+ ${LangKeys.addCategory.tr}'),
+          ).marginSymmetric(
+              horizontal: _screenXPadding.w, vertical: _screenYPadding.h),
+        )
+      ],
     );
   }
 }
@@ -569,57 +580,53 @@ class __OverviewContainer2 extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return LayoutBuilder(
-      builder: (context, constraints) {
-        final _size = constraints.biggest;
-
-        return Container(
-          height: 56.fWidth(_size),
-          padding: EdgeInsets.symmetric(
-            horizontal: 20.fWidth(_size),
-            vertical: 10.fWidth(_size),
-          ),
-          decoration: BoxDecoration(
-            border: Border(
-              bottom: BorderSide(color: AcnooAppColors.kLine),
+    final _screenXPadding = AcnooGlobalSpacing.screeXPadding;
+    final _screenYPadding = AcnooGlobalSpacing.screeYPadding;
+    return Container(
+      height: 56.h,
+      padding: REdgeInsets.symmetric(
+        horizontal: _screenXPadding,
+        vertical: _screenYPadding,
+      ),
+      decoration: BoxDecoration(
+        border: Border(
+          bottom: BorderSide(color: AcnooAppColors.kLine),
+        ),
+      ),
+      child: Stack(
+        alignment: Alignment.center,
+        children: [
+          Align(
+            alignment: Alignment.center,
+            child: Container(
+              width: 2.w,
+              color: AcnooAppColors.kLine,
             ),
           ),
-          child: Stack(
-            alignment: Alignment.center,
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Align(
-                alignment: Alignment.center,
-                child: Container(
-                  width: 2.fWidth(_size),
-                  color: AcnooAppColors.kLine,
+              Flexible(
+                child: Text(
+                  title,
+                  style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                        fontWeight: FontWeight.w500,
+                      ),
                 ),
               ),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  Flexible(
-                    child: Text(
-                      title,
-                      style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                            fontWeight: FontWeight.w500,
-                          ),
-                    ),
-                  ),
-                  Flexible(
-                    child: Text(
-                      value,
-                      style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                            fontWeight: FontWeight.w500,
-                            color: valueColor ?? AcnooAppColors.k09,
-                          ),
-                    ),
-                  ),
-                ],
+              Flexible(
+                child: Text(
+                  value,
+                  style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                        fontWeight: FontWeight.w500,
+                        color: valueColor ?? AcnooAppColors.k09,
+                      ),
+                ),
               ),
             ],
           ),
-        );
-      },
+        ],
+      ),
     );
   }
 }

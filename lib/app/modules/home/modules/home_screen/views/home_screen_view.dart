@@ -1,25 +1,28 @@
 import 'package:flutter/material.dart';
+
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:reorderable_grid/reorderable_grid.dart';
 
+import '../../../../../../services/language/lang_keys.dart';
 import '../../../../../widgets/common_widgets.dart';
 import '../../../../../widgets/constants.dart';
 import '../../../controllers/home_controller.dart';
 import '../controllers/home_screen_controller.dart';
-import '../../../../../../services/language/lang_keys.dart';
 
 class HomeScreenView extends StatelessWidget {
   const HomeScreenView({super.key});
   @override
   Widget build(BuildContext context) {
+    final _screenXPadding = AcnooGlobalSpacing.screeXPadding;
+    final _screenYPadding = AcnooGlobalSpacing.screeYPadding;
     return GetBuilder<HomeScreenController>(
       init: HomeScreenController(),
       builder: (controller) => Scaffold(
         //AppBar
         appBar: AppBar(
           leading: Padding(
-            padding: REdgeInsets.only(left: 16),
+            padding: REdgeInsets.only(left: _screenXPadding),
             child: Container(
               height: 40.h,
               width: 40.h,
@@ -45,7 +48,7 @@ class HomeScreenView extends StatelessWidget {
               ),
             ),
           ),
-          titleSpacing: 16.w,
+          titleSpacing: _screenXPadding.w,
           title: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -111,7 +114,12 @@ class HomeScreenView extends StatelessWidget {
                       crossAxisCount: 3,
                     ),
                     physics: NeverScrollableScrollPhysics(),
-                    padding: REdgeInsets.fromLTRB(20, 20, 20, 12),
+                    padding: REdgeInsets.fromLTRB(
+                      _screenXPadding,
+                      _screenYPadding,
+                      _screenXPadding,
+                      _screenYPadding,
+                    ),
                     shrinkWrap: true,
                     itemCount: menuItems.length,
                     onReorder: (oldIndex, newIndex) =>
@@ -121,20 +129,23 @@ class HomeScreenView extends StatelessWidget {
 
                       return InkResponse(
                         key: ValueKey(_menuItem),
-                        onTap: () => switch (_menuItem['title']) {
-                          /*'Sales List' =>
+                        onTap: () {
+                          final _homeController = Get.find<HomeController>();
+
+                          return switch (_menuItem['title']) {
+                            /*'Sales List' =>
                             Get.find<HomeController>().currentIndex.value = 1,*/
-                          'Reports' =>
-                            Get.find<HomeController>().currentIndex.value = 2,
-                          _ => _menuItem["navigation"] != null
-                              ? Get.toNamed(
-                                  _menuItem["navigation"],
-                                  arguments: _menuItem["arguments"],
-                                )
-                              : showScaffoldToast(
-                                  context: context,
-                                  message: LangKeys.comingSoon.tr,
-                                ),
+                            'Reports' => _homeController.currentIndex.value = 2,
+                            _ => _menuItem["navigation"] != null
+                                ? Get.toNamed(
+                                    _menuItem["navigation"],
+                                    arguments: _menuItem["arguments"],
+                                  )
+                                : showScaffoldToast(
+                                    context: context,
+                                    message: LangKeys.comingSoon.tr,
+                                  ),
+                          };
                         },
                         child: Container(
                           alignment: Alignment.center,
@@ -176,7 +187,7 @@ class HomeScreenView extends StatelessWidget {
 
                 //What's New
                 Padding(
-                  padding: REdgeInsets.fromLTRB(20, 12, 0, 12),
+                  padding: REdgeInsets.fromLTRB(_screenXPadding, 6, 0, 6),
                   child: Text(
                     LangKeys.videoTutorialAndFaqs.tr,
                     style: AcnooTextStyle.kHeadingText.copyWith(
@@ -207,7 +218,10 @@ class HomeScreenView extends StatelessWidget {
                               fit: BoxFit.fitWidth,
                             ),
                           ),
-                        ).marginOnly(left: index == 0 ? 20.w : 0, right: 20.w),
+                        ).marginOnly(
+                          left: index == 0 ? _screenXPadding.w : 0,
+                          right: _screenXPadding.w,
+                        ),
                       );
                     },
                   ),
