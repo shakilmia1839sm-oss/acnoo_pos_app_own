@@ -4,6 +4,7 @@ import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
 import 'package:intl/intl.dart';
 import 'package:share_plus/share_plus.dart';
 
+import "../../../../../services/language/lang_keys.dart";
 import '../../../../../services/document_generator/excel_report_generator.dart';
 import '../../../../data/business/parties/parties_repo.dart';
 import '../../../../data/business/parties/party_statement_details_model.dart'
@@ -146,9 +147,9 @@ class PartyStatementReportController extends GetxController {
     if (_pdfPath == null) {
       return showScaffoldToast(
         context: Get.context!,
-        message: "Unable to generate report! please try again.",
+        message: LangKeys.unableToGeneratePdfPleaseTryAgain.tr,
       );
     }
-    await Share.shareXFiles([XFile(_pdfPath)], text: 'Party Statement Report');
+    await Share.shareXFiles([XFile(_pdfPath)], text: LangKeys.partyStatementReport.tr);
   }
 }

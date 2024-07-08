@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
-
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
 
+import '../../../../../services/language/lang_keys.dart';
 import '../../../../../core/helpers/extensions.dart';
 import '../../../../widgets/common_widgets.dart';
 import '../../../../widgets/constants.dart';
@@ -25,7 +25,7 @@ class PartyStatementReportView extends StatelessWidget {
         onTap: () => FocusManager.instance.primaryFocus?.unfocus(),
         child: Scaffold(
           appBar: AppBar(
-            title: const Text('Party Statement'),
+            title:  Text(LangKeys.partyStatement.tr),
             actions: [
               Padding(
                 padding: REdgeInsets.symmetric(
@@ -46,7 +46,7 @@ class PartyStatementReportView extends StatelessWidget {
                           return showScaffoldToast(
                             context: context,
                             message:
-                                'Unable to generate pdf! please try again.',
+                                LangKeys.unableToGeneratePdfPleaseTryAgain.tr,
                           );
                         }
                         // await Share.shareXFiles(
@@ -90,7 +90,7 @@ class PartyStatementReportView extends StatelessWidget {
                       Expanded(
                         child: OverviewContainer(
                           amount: controller.totalPaid.value,
-                          title: 'Paid Amount',
+                          title: LangKeys.paidAmount.tr,
                           bgColor: Color(0xffD7FFEE),
                         ),
                       ),
@@ -98,7 +98,7 @@ class PartyStatementReportView extends StatelessWidget {
                       Expanded(
                         child: OverviewContainer(
                           amount: controller.totalDue.value,
-                          title: 'Due Amount',
+                          title: LangKeys.dueAmount.tr,
                           bgColor: Color(0xffFFD9D9),
                         ),
                       ),
@@ -121,7 +121,7 @@ class PartyStatementReportView extends StatelessWidget {
                 ),
 
                 Text(
-                  'All Transactions',
+                  LangKeys.allTransaction.tr,
                   style: Theme.of(context).textTheme.bodyLarge?.copyWith(
                         fontSize: 16.sp,
                         fontWeight: FontWeight.w600,
@@ -200,7 +200,7 @@ class PartyStatementReportView extends StatelessWidget {
                 ),
                 if (_hasDue)
                   Text(
-                    "Due",
+                    LangKeys.due.tr,
                     style: Theme.of(context).textTheme.bodyLarge?.copyWith(
                           fontWeight: FontWeight.normal,
                           fontSize: 14.sp,
