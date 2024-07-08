@@ -112,7 +112,10 @@ class LedgerListView extends StatelessWidget {
                 ),
               ),
               onChanged: (value) => controller.pagingController.refresh(),
-            ).marginAll(20.r),
+            ).marginSymmetric(
+              horizontal: _screenXPadding.w,
+              vertical: _screenYPadding.h,
+            ),
             child: RefreshIndicator.adaptive(
               onRefresh: () => Future.sync(
                 () => controller.pagingController.refresh(),
