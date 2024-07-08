@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
-
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
 
+import '../../../../../services/language/lang_keys.dart';
 import '../../../../data/business/sales/sale_loss_profit_model.dart' as slp;
 import '../../../../widgets/common_widgets.dart';
 import '../../../../widgets/constants.dart';
@@ -23,7 +23,7 @@ class LossProfitReportView extends StatelessWidget {
     return GetBuilder<LossProfitReportController>(
       builder: (controller) => Scaffold(
         appBar: AppBar(
-          title: Text('Profit & Loss Report'),
+          title: Text(LangKeys.profitAndLossReports.tr),
           actions: [
             Padding(
               padding: REdgeInsets.symmetric(
@@ -69,7 +69,7 @@ class LossProfitReportView extends StatelessWidget {
                     Expanded(
                       child: OverviewContainer(
                         amount: controller.totalProfit.value,
-                        title: 'Total Profit',
+                        title: LangKeys.totalProfit.tr,
                         bgColor: Color(0xffD7FFEE),
                       ),
                     ),
@@ -77,7 +77,7 @@ class LossProfitReportView extends StatelessWidget {
                     Expanded(
                       child: OverviewContainer(
                         amount: controller.totalLoss.value.abs(),
-                        title: 'Total Loss',
+                        title: LangKeys.totalLoss.tr,
                         bgColor: Color(0xffFFD9D9),
                       ),
                     ),
@@ -114,29 +114,29 @@ class LossProfitReportView extends StatelessWidget {
                     currentStatus:
                         ((item.payableDueAmount ?? 0) <= 0) ? "Paid" : "Due",
                     status: <String, Color>{
-                      "Paid": AcnooAppColors.k09,
-                      "Due": AcnooAppColors.k05,
-                      "Return": AcnooAppColors.k07,
-                      "Full Return": AcnooAppColors.k07,
+                      LangKeys.paid.tr: AcnooAppColors.k09,
+                      LangKeys.due.tr: AcnooAppColors.k05,
+                      LangKeys.returns.tr: AcnooAppColors.k07,
+                      LangKeys.fullReturn.tr: AcnooAppColors.k07,
                     },
                     invoiceNumber: (item.prefix != null && item.invoice != null)
                         ? "${item.prefix}${item.invoice}"
                         : 'N/A',
                     invoiceDate: item.saleDate!,
                     calcValues: <String, num>{
-                      "Total": item.grandTotal ?? 0,
+                      LangKeys.total.tr: item.grandTotal ?? 0,
                       // if ((item.saleDetailsSumProfit ?? 0) > 0)
-                      "Profit": item.saleDetailsSumProfit ?? 0,
+                      LangKeys.profit.tr: item.saleDetailsSumProfit ?? 0,
                       // if ((item.saleDetailsSumLoss ?? 0) > 0)
-                      "Loss": item.saleDetailsSumLoss ?? 0,
+                      LangKeys.loss.tr: item.saleDetailsSumLoss ?? 0,
                     },
                     calcValuesStyle: <String, TextStyle?>{
-                      "Profit":
+                      LangKeys.profit.tr:
                           Theme.of(context).textTheme.bodyMedium?.copyWith(
                                 color: AcnooAppColors.k09,
                                 fontWeight: FontWeight.w500,
                               ),
-                      "Loss": Theme.of(context).textTheme.bodyMedium?.copyWith(
+                      LangKeys.loss.tr: Theme.of(context).textTheme.bodyMedium?.copyWith(
                             color: AcnooAppColors.k05,
                             fontWeight: FontWeight.w500,
                           )

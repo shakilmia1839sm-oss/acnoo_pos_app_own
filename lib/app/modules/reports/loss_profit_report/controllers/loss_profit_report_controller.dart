@@ -4,6 +4,7 @@ import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
 import 'package:intl/intl.dart';
 import 'package:share_plus/share_plus.dart';
 
+import '../../../../../services/language/lang_keys.dart';
 import '../../../../../services/document_generator/excel_report_generator.dart';
 import '../../../../data/business/business_settings/business_settings_repo.dart';
 import '../../../../data/business/sales/sale/sales_repo.dart';
@@ -34,11 +35,11 @@ class LossProfitReportController extends GetxController {
   String? selectedFilter;
   //Filter By Frequency
   Map<String, dynamic> filters = <String, dynamic>{
-    'All Sales': null,
-    'Due Sales': 'Due',
-    'Paid Sales': 'Paid',
-    'Return Sales': 'Return',
-    'Loan Sales': 'Loan',
+    LangKeys.allSales.tr: null,
+    LangKeys.dueSales.tr: 'Due',
+    LangKeys.paidSales.tr: 'Paid',
+    LangKeys.returnSales.tr: 'Return',
+    LangKeys.loanSales.tr: 'Loan',
   };
   //------------Sales List Filter Properties------------//
 
@@ -113,10 +114,10 @@ class LossProfitReportController extends GetxController {
     if (_data == null) {
       return showScaffoldToast(
         context: Get.context!,
-        message: "Unable to generate report! please try again.",
+        message: LangKeys.unableToGeneratePdfPleaseTryAgain.tr,
       );
     }
-    await Share.shareXFiles([XFile(_data)], text: 'Loss/Profit Report');
+    await Share.shareXFiles([XFile(_data)], text: LangKeys.profitAndLossReports.tr);
   }
 
   Future<void> getPdfReturnPurchaseReportExcel() async {
@@ -133,9 +134,9 @@ class LossProfitReportController extends GetxController {
     if (_data == null) {
       return showScaffoldToast(
         context: Get.context!,
-        message: "Unable to generate report! please try again.",
+        message: LangKeys.unableToGeneratePdfPleaseTryAgain.tr,
       );
     }
-    await Share.shareXFiles([XFile(_data)], text: 'Loss/Profit Report');
+    await Share.shareXFiles([XFile(_data)], text: LangKeys.profitAndLossReports.tr);
   }
 }
