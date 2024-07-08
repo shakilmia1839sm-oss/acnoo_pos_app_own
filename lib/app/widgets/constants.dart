@@ -4,6 +4,7 @@ import 'dart:io';
 
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
 import 'package:dropdown_button2/dropdown_button2.dart';
 import 'package:flutter_keyboard_visibility/flutter_keyboard_visibility.dart';
@@ -286,6 +287,17 @@ class AcnooUtils {
       "8" => "Credit",
       _ => id.toString().trim().toTitleCase,
     };
+  }
+
+  static void changeDeviceOrientation(
+    BuildContext context, [
+    DeviceOrientation orientation = DeviceOrientation.portraitUp,
+  ]) async {
+    final _mq = MediaQuery.of(context);
+
+    if (_mq.orientation == Orientation.landscape) {
+      return await SystemChrome.setPreferredOrientations([orientation]);
+    }
   }
 }
 

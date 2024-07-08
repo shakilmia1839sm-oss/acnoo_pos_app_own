@@ -110,25 +110,25 @@ class CashTransactionReportView extends StatelessWidget {
                           top: Radius.circular(30),
                         ),
                       ),
-                      builder: (context) => AcnooFilterBottomSheet(
+                      builder: (context) => AcnooFilterBottomSheet<int?>(
                         filters: [
-                          AcnooCustomFilters(
+                          AcnooCustomFilters<int?>(
                             keyName: 'amount_type',
                             title: 'Amount Type',
                             hintText: 'Select One',
                             filterItems: [
-                              DropdownMenuItem(
+                              DropdownMenuItem<int?>(
                                 child: Text('Deposit'),
                                 value: 1,
                               ),
-                              DropdownMenuItem(
+                              DropdownMenuItem<int?>(
                                 child: Text('Withdtaw'),
                                 value: 2,
                               ),
                             ],
                           )
                         ],
-                        selectedValues: {'amount_type': ''},
+                        selectedValues: {'amount_type': 1},
                         onChanged: (value) {},
                       ),
                     ),

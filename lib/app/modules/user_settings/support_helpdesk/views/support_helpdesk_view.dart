@@ -1,5 +1,6 @@
-import 'package:expansion_widget/expansion_widget.dart';
 import 'package:flutter/material.dart';
+
+import 'package:expansion_widget/expansion_widget.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:unicons/unicons.dart';
@@ -18,49 +19,43 @@ class SupportHelpdeskView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return GetBuilder<SupportHelpdeskController>(
-      builder: (controller) => LayoutBuilder(
-        builder: (context, constraints) {
-          // final _size = constraints.biggest;
-
-          return Scaffold(
-            appBar: AppBar(
-              title: const Text('Support & Helpdesk'),
-            ),
-            body: DefaultTabController(
-              length: 2,
-              child: AcnooScaffoldContainer(
-                topBar: Visibility(
-                  visible: !controller.isLoading.value,
-                  child: TabBar(
-                    tabs: [
-                      "Tutorials",
-                      "FAQs",
-                    ].map((_tab) => Tab(child: Text(_tab))).toList(),
-                    labelColor: AcnooAppColors.kPrimary,
-                    indicator: BoxDecoration(
-                      color: AcnooAppColors.kPrimary.withOpacity(0.05),
-                      border: Border(
-                        bottom: BorderSide(
-                          color: AcnooAppColors.kPrimary,
-                          width: 1.2,
-                        ),
-                      ),
+      builder: (controller) => Scaffold(
+        appBar: AppBar(
+          title: const Text('Support & Helpdesk'),
+        ),
+        body: DefaultTabController(
+          length: 2,
+          child: AcnooScaffoldContainer(
+            topBar: Visibility(
+              visible: !controller.isLoading.value,
+              child: TabBar(
+                tabs: [
+                  "Tutorials",
+                  "FAQs",
+                ].map((_tab) => Tab(child: Text(_tab))).toList(),
+                labelColor: AcnooAppColors.kPrimary,
+                indicator: BoxDecoration(
+                  color: AcnooAppColors.kPrimary.withOpacity(0.05),
+                  border: Border(
+                    bottom: BorderSide(
+                      color: AcnooAppColors.kPrimary,
+                      width: 1.2,
                     ),
-                    unselectedLabelColor: AcnooAppColors.kParagraphColor,
                   ),
                 ),
-                child: controller.isLoading.value
-                    ? Center(child: CircularProgressIndicator())
-                    : TabBarView(
-                        children: [
-                          __TutorialsTab(tutorialList: controller.tutorialList),
-                          __FAQListTab(faqList: controller.faqList),
-                        ],
-                      ),
+                unselectedLabelColor: AcnooAppColors.kParagraphColor,
               ),
             ),
-          );
-        },
+            child: controller.isLoading.value
+                ? Center(child: CircularProgressIndicator())
+                : TabBarView(
+                    children: [
+                      __TutorialsTab(tutorialList: controller.tutorialList),
+                      __FAQListTab(faqList: controller.faqList),
+                    ],
+                  ),
+          ),
+        ),
       ),
     );
   }
@@ -232,24 +227,33 @@ class _TutorialVideoPlayerState extends State<TutorialVideoPlayer> {
 
   @override
   Widget build(BuildContext context) {
-    return Dialog.fullscreen(
-      child: YoutubePlayer(
-        controller: _controller,
-        topActions: [
-          const Spacer(),
-          IconButton(
-            onPressed: () => Navigator.pop(context),
-            iconSize: 24.sp,
-            icon: Container(
-              alignment: Alignment.center,
-              decoration: BoxDecoration(
-                shape: BoxShape.circle,
-                color: AcnooAppColors.kWhite,
+    return WillPopScope(
+      onWillPop: () async {
+        AcnooUtils.changeDeviceOrientation(context);
+        return true;
+      },
+      child: Dialog.fullscreen(
+        child: YoutubePlayer(
+          controller: _controller,
+          topActions: [
+            const Spacer(),
+            IconButton(
+              onPressed: () {
+                AcnooUtils.changeDeviceOrientation(context);
+                Navigator.pop(context);
+              },
+              iconSize: 24.sp,
+              icon: Container(
+                alignment: Alignment.center,
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  color: AcnooAppColors.kWhite,
+                ),
+                child: Icon(Icons.close),
               ),
-              child: Icon(Icons.close),
-            ),
-          )
-        ],
+            )
+          ],
+        ),
       ),
     );
   }
