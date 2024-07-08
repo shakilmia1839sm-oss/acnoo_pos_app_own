@@ -1,5 +1,4 @@
 import 'dart:convert';
-
 import 'package:electronics_pos/app/widgets/generate_pdf.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -158,57 +157,6 @@ class PurchaseReportController extends GetxController {
     pagingController.addPageRequestListener(
       (pageKey) => pagination(pageKey: pageKey),
     );
-    getInvoiceSettings();
     super.onInit();
-  }
-
-  //Drawer Settings
-  Map<String, Map<String, RxBool>> drawerSettings = {
-    'Print Company Info': {
-      "Company Name": true.obs,
-      "Mobile number": true.obs,
-      "Email": true.obs,
-      "Address": true.obs,
-    },
-    'Print Taxes': {
-      "Total Item Quantity": true.obs,
-      "VAT/GST": true.obs,
-    },
-    'Action': {
-      "Print": true.obs,
-      "Pos Print": true.obs,
-      "Share": true.obs,
-    },
-  };
-
-  void getInvoiceSettings() {
-    if (_box.read(_storageKeys.invoiceSettings) != null) {
-      invoiceSettings = settings.InvoicePrintModel.fromJson(
-          jsonDecode(_box.read(_storageKeys.invoiceSettings)));
-    } else {
-      var data = settings.InvoicePrintModel(
-          action: settings.Action(
-            print: drawerSettings['Action']!['Print']!.value,
-            share: drawerSettings['Action']!['Pos Print']!.value,
-            posPrint: drawerSettings['Action']!['Share']!.value,
-          ),
-          printCompanyInfo: settings.PrintCompanyInfo(
-            companyName:
-                drawerSettings['Print Company Info']!['Company Name']!.value,
-            mobilenumber:
-                drawerSettings['Print Company Info']!['Mobile number']!.value,
-            address: drawerSettings['Print Company Info']!['Email']!.value,
-            email: drawerSettings['Print Company Info']!['Address']!.value,
-          ),
-          printTaxes: settings.PrintTaxes(
-            totalItemQuantity:
-                drawerSettings['Print Taxes']!['Total Item Quantity']!.value,
-            vatgst: drawerSettings['Print Taxes']!['VAT/GST']!.value,
-          ));
-      print(jsonEncode(data.toJson()));
-      var settingsData = jsonEncode(data.toJson()).toString();
-      invoiceSettings =
-          settings.InvoicePrintModel.fromJson(jsonDecode(settingsData));
-    }
   }
 }

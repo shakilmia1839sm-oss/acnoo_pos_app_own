@@ -112,7 +112,7 @@ class PurchaseReportView extends StatelessWidget {
                           // Party Type Filter
                           AcnooCustomFilters(
                             keyName: 'purchase_type',
-                            title: 'Purchase Type',
+                            title: LangKeys.purchaseType.tr,
                             filterItems: controller.filters.entries
                                 .map((e) => DropdownMenuItem(
                                       child: Text(e.key),
@@ -153,7 +153,7 @@ class PurchaseReportView extends StatelessWidget {
                       showMultiStatus: true,
                       multiStatus: [
                         // Check if Paid or Due
-                        ((item.payableDueAmount ?? 0) <= 0) ? "Paid" : "Due",
+                        ((item.payableDueAmount ?? 0) <= 0) ? LangKeys.paid.tr : LangKeys.due.tr,
                         // Check if has return
                         if (_hasReturn) item.returnStatus!.displayTag!,
                       ],
