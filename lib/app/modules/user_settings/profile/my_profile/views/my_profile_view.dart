@@ -1,3 +1,4 @@
+import 'package:electronics_pos/services/language/lang_keys.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
@@ -13,7 +14,7 @@ class MyProfileView extends StatelessWidget {
     return GetBuilder<MyProfileController>(
       init: MyProfileController(),
       builder: (controller) => Scaffold(
-        appBar: AppBar(title: Text('My Profile')),
+        appBar: AppBar(title: Text(LangKeys.myProfile.tr)),
 
         //Next / Use Acnoo POS Button
         bottomNavigationBar: Container(
@@ -29,7 +30,7 @@ class MyProfileView extends StatelessWidget {
             style: AcnooButtonStyle.kPrimaryTextButton.copyWith(
                 textStyle: MaterialStateProperty.all(
                     TextStyle(fontSize: 20.sp, fontWeight: FontWeight.bold))),
-            child: Text('Edit Profile'),
+            child: Text(LangKeys.editProfile.tr),
           ),
         ),
 
@@ -121,7 +122,7 @@ class MyProfileView extends StatelessWidget {
 
                       //Business Name
                       Text(
-                        'Company & Business Name',
+                        LangKeys.companyAndBusinessName.tr,
                         style: AcnooTextStyle.kSubtitleText.copyWith(
                             fontSize: 14.sp, color: AcnooAppColors.k03),
                       ),
@@ -135,7 +136,7 @@ class MyProfileView extends StatelessWidget {
 
                       //Business Category
                       Text(
-                        'Business Category',
+                        LangKeys.businessCategory.tr,
                         style: AcnooTextStyle.kSubtitleText.copyWith(
                             fontSize: 14.sp, color: AcnooAppColors.k03),
                       ),
@@ -151,7 +152,7 @@ class MyProfileView extends StatelessWidget {
 
                       //Business Email
                       Text(
-                        'Email',
+                        LangKeys.email.tr,
                         style: AcnooTextStyle.kSubtitleText.copyWith(
                             fontSize: 14.sp, color: AcnooAppColors.k03),
                       ),
@@ -165,7 +166,7 @@ class MyProfileView extends StatelessWidget {
 
                       //Phone Number
                       Text(
-                        'Phone Number',
+                        LangKeys.phoneNumber.tr,
                         style: AcnooTextStyle.kSubtitleText.copyWith(
                             fontSize: 14.sp, color: AcnooAppColors.k03),
                       ),
@@ -179,7 +180,7 @@ class MyProfileView extends StatelessWidget {
 
                       //Language
                       Text(
-                        'Language',
+                        LangKeys.language.tr,
                         style: AcnooTextStyle.kSubtitleText.copyWith(
                             fontSize: 14.sp, color: AcnooAppColors.k03),
                       ),

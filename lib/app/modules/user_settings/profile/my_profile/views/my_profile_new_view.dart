@@ -3,6 +3,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 
+import '../../../../../../services/language/lang_keys.dart';
 import '../../../../../widgets/common_widgets.dart';
 import '../../../../../widgets/constants.dart';
 import '../controllers/my_profile_controller.dart';
@@ -16,7 +17,7 @@ class MyProfileNewView extends StatelessWidget {
       init: MyProfileController(),
       builder: (controller) {
         return Scaffold(
-          appBar: AppBar(title: Text('My Profile')),
+          appBar: AppBar(title: Text(LangKeys.myProfile.tr)),
           bottomNavigationBar: Container(
             color: AcnooAppColors.kWhite,
             padding: REdgeInsets.fromLTRB(20, 12, 20, 16),
@@ -33,7 +34,7 @@ class MyProfileNewView extends StatelessWidget {
                   TextStyle(fontSize: 20.sp, fontWeight: FontWeight.bold),
                 ),
               ),
-              child: Text('Edit Profile'),
+              child: Text(LangKeys.editProfile.tr),
             ),
           ),
           body: AcnooScaffoldContainer(
@@ -92,7 +93,7 @@ class MyProfileNewView extends StatelessWidget {
                         ),
                         const RSizedBox(height: 24),
                         Text(
-                          "Personal Information:",
+                          "${LangKeys.personalInformation.tr}:",
                           style: AcnooTextStyle.kSubtitleText.copyWith(
                             fontSize: 18.sp,
                             fontWeight: FontWeight.w600,

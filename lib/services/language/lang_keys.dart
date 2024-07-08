@@ -698,4 +698,15 @@ abstract class LangKeys {
   static const paidAmount = "Paid Amount";
   static const allTransaction = "All Transactions";
   static const partyStatementReport = "Party Statement Report";
+
+  ///-------------------profile---------------
+  static const editProfile = "Edit Profile";
+  static const language = "Language";
+  static const personalInformation = "Personal Information";
+  static const ownerName = "Owner name";
+  static const shopAddress = "Shop Address";
+  static const nidVerified = "NID Verified";
+  static const planName = "Plan Name";
+  static const registered = "Registered";
+  static const dateOfBirth = "Date of Birth";
 }

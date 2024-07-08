@@ -1,5 +1,6 @@
 import 'package:get/get.dart';
 
+import '../../../../../../services/language/lang_keys.dart';
 import '../../../../../../core/helpers/extensions.dart';
 import '../../../../../../services/api_services/api_const.dart';
 import '../../../../../data/user_info/user_info_model.dart';
@@ -24,17 +25,17 @@ class MyProfileController extends GetxController {
   }
 
   Map<String, dynamic> userInfoMap = {
-    'Owner name': null,
-    'Phone Number': null,
-    'Email': null,
+    LangKeys.ownerName.tr: null,
+    LangKeys.phoneNumber.tr: null,
+    LangKeys.email.tr: null,
     // 'Language': null,
-    'Shop Address': null,
-    'Opening Bal..': null,
-    'NID Verified': null,
-    'Plan Name': null,
-    'Registered': null,
-    'Date of Birth': null,
-    'Expire Date': null,
+    LangKeys.shopAddress.tr: null,
+    LangKeys.openingBalance.tr: null,
+    LangKeys.nidVerified.tr: null,
+    LangKeys.planName.tr: null,
+    LangKeys.registered.tr: null,
+    LangKeys.dateOfBirth.tr: null,
+    LangKeys.expireDate.tr: null,
   };
   void setUserInfo(UserInfo userInfo) {
     userInfoMap['Owner name'] = userInfo.name;

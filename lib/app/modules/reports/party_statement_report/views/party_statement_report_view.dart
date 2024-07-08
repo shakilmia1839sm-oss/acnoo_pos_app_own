@@ -82,7 +82,6 @@ class PartyStatementReportView extends StatelessWidget {
                     controller.transactionPaging.refresh();
                   },
                 ),
-
                 // Overview Containers
                 Obx(
                   () => Row(

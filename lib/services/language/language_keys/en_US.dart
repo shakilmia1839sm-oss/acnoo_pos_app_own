@@ -21,7 +21,6 @@ Map<String, String> _en_US = {
   LangKeys.balance: "Balance",
   LangKeys.invoiceDue: "Invoice Due",
   LangKeys.skip: "Skip",
-
   LangKeys.onboardTitle1: "Acnoo POS",
   LangKeys.onboardSubTitle1:
       "Manage your product, Sales, Purchases, Stock, due, Loan, Profit & Loss, Ledger, Store.",
@@ -673,4 +672,15 @@ Map<String, String> _en_US = {
   LangKeys.paidAmount: "Paid Amount",
   LangKeys.allTransaction: "All Transactions",
   LangKeys.partyStatementReport: "Party Statement Report",
+
+  ///---------------profile-------------------------
+  LangKeys.editProfile: "Edit Profile",
+  LangKeys.language: "Language",
+  LangKeys.personalInformation: "Personal Information",
+  LangKeys.ownerName: "Owner name",
+  LangKeys.shopAddress: "Shop Address",
+  LangKeys.nidVerified: "NID Verified",
+  LangKeys.planName: "Plan Name",
+  LangKeys.registered: "Registered",
+  LangKeys.dateOfBirth: "Date of Birth",
 };
