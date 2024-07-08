@@ -1,6 +1,6 @@
 class AcnooAppApi {
-  final String baseUrl = 'https://aposadmin.acnoo.com/api/v1';
-  final String imageBaseUrl = 'https://aposadmin.acnoo.com/';
+  final String baseUrl = 'https://acnoopos.com/api/v1';
+  final String imageBaseUrl = 'https://acnoopos.com/';
   final String userLogin = '/user-login';
   final String logOut = '/sign-out';
   final String userRegister = '/user-registration';

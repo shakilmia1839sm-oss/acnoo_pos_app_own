@@ -1,10 +1,11 @@
-import 'package:electronics_pos/services/language/lang_keys.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
+
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:gap/gap.dart';
 import 'package:get/get.dart';
 import 'package:unicons/unicons.dart';
+
+import '../../../../../services/language/lang_keys.dart';
 import '../../../../widgets/common_widgets.dart';
 import '../../../../widgets/constants.dart';
 import '../../../../widgets/helper_widgets/loading_widget.dart';
@@ -14,17 +15,22 @@ class OwnerLoginView extends StatelessWidget {
   const OwnerLoginView({super.key});
   @override
   Widget build(BuildContext context) {
+    final _screenXPadding = AcnooGlobalSpacing.screeXPadding;
+    final _screenYPadding = AcnooGlobalSpacing.screeYPadding;
     return GetX<OwnerLoginController>(
       init: OwnerLoginController(),
       builder: (controller) => GestureDetector(
         onTap: () => FocusScope.of(context).unfocus(),
         child: Scaffold(
           appBar: AppBar(
-            title:  Text(LangKeys.login.tr),
+            title: Text(LangKeys.login.tr),
           ),
           body: AcnooScaffoldContainer(
             child: SingleChildScrollView(
-              padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 24),
+              padding: REdgeInsets.symmetric(
+                horizontal: _screenXPadding,
+                vertical: _screenYPadding,
+              ),
               child: Form(
                 key: controller.loginFormKey,
                 child: Column(
@@ -40,7 +46,7 @@ class OwnerLoginView extends StatelessWidget {
                         hintText: LangKeys.enterEmail.tr,
                       ),
                     ),
-                    const Gap(20),
+                    const RSizedBox(height: 20),
 
                     //Password Field
                     TextFormField(
@@ -65,7 +71,7 @@ class OwnerLoginView extends StatelessWidget {
                         ),
                       ),
                     ),
-                    const Gap(12),
+                    const RSizedBox(height: 12),
 
                     Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -76,13 +82,13 @@ class OwnerLoginView extends StatelessWidget {
                             children: [
                               // Remember Me CheckBox
                               WidgetSpan(
-                                child: SizedBox(
+                                child: RSizedBox(
                                   height: 22,
                                   width: 16,
                                   child: Checkbox(
                                     value: controller.savePassword.value,
                                     onChanged: controller.savePassword,
-                                    visualDensity: VisualDensity(
+                                    visualDensity: const VisualDensity(
                                       horizontal: -4,
                                       vertical: -2,
                                     ),
@@ -97,7 +103,8 @@ class OwnerLoginView extends StatelessWidget {
                                 ),
                                 recognizer: TapGestureRecognizer()
                                   ..onTap = () => controller.savePassword(
-                                      !controller.savePassword.value),
+                                        !controller.savePassword.value,
+                                      ),
                               )
                             ],
                           ),
@@ -117,7 +124,7 @@ class OwnerLoginView extends StatelessWidget {
                         )
                       ],
                     ),
-                    const Gap(24),
+                    const RSizedBox(height: 24),
 
                     // Login Button
                     TextButton(
@@ -132,7 +139,7 @@ class OwnerLoginView extends StatelessWidget {
                       style: AcnooButtonStyle.kPrimaryTextButton,
                       child: Text(LangKeys.login.tr),
                     ),
-                    const Gap(16),
+                    const RSizedBox(height: 16),
 
                     // SignUp Redirect Button
                     Text.rich(
