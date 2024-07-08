@@ -683,4 +683,10 @@ Map<String, String> _en_US = {
   LangKeys.planName: "Plan Name",
   LangKeys.registered: "Registered",
   LangKeys.dateOfBirth: "Date of Birth",
+  LangKeys.profilePictureOptional: "Profile Picture (Optional)",
+  LangKeys.companyOrShopName: "Company/Shop Name",
+  LangKeys.enterCompanyOrShopName: "Enter company or shop name",
+  LangKeys.pleaseEnterCompanyOrShopName: "Please enter company or business name",
+  LangKeys.shopOwnerName: "Shop Owner Name",
+  LangKeys.enterShopAddress: "Enter shop address",
 };

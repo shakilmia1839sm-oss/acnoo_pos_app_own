@@ -1,4 +1,5 @@
 import 'package:dropdown_button2/dropdown_button2.dart';
+import 'package:electronics_pos/services/language/lang_keys.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -22,7 +23,7 @@ class EditProfileNewView extends StatelessWidget {
         return GestureDetector(
           onTap: () => FocusScope.of(context).unfocus(),
           child: Scaffold(
-            appBar: AppBar(title: Text('Edit Profile')),
+            appBar: AppBar(title: Text(LangKeys.editProfile.tr)),
             bottomNavigationBar: Visibility(
               visible: !controller.isLoading.value,
               child: Container(
@@ -37,7 +38,7 @@ class EditProfileNewView extends StatelessWidget {
                       TextStyle(fontSize: 20.sp, fontWeight: FontWeight.bold),
                     ),
                   ),
-                  child: const Text('Update'),
+                  child:  Text(LangKeys.update.tr),
                 ),
               ),
             ),
@@ -52,7 +53,7 @@ class EditProfileNewView extends StatelessWidget {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Text(
-                              'Profile Picture (Optional)',
+                              LangKeys.profilePictureOptional.tr,
                               style: AcnooTextStyle.kSubtitleText.copyWith(
                                 fontSize: 16.sp,
                                 fontWeight: FontWeight.w500,
@@ -145,12 +146,12 @@ class EditProfileNewView extends StatelessWidget {
                               controller: controller.businessNameController,
                               keyboardType: TextInputType.name,
                               decoration: InputDecoration(
-                                labelText: 'Company/Shop Name',
-                                hintText: 'Enter company or shop name',
+                                labelText: LangKeys.companyOrShopName.tr,
+                                hintText: LangKeys.enterCompanyOrShopName.tr,
                               ),
                               validator: (value) {
                                 if (value == null || value.isEmpty) {
-                                  return "Please enter company or business name";
+                                  return LangKeys.pleaseEnterCompanyOrShopName.tr;
                                 }
                                 return null;
                               },
@@ -162,8 +163,8 @@ class EditProfileNewView extends StatelessWidget {
                               controller: controller.fullNameController,
                               keyboardType: TextInputType.name,
                               decoration: InputDecoration(
-                                labelText: 'Shop Owner Name',
-                                hintText: 'Enter shop owner name',
+                                labelText: LangKeys.shopOwnerName.tr,
+                                hintText: LangKeys.enterShopOwnerName.tr,
                               ),
                             ),
                             const RSizedBox(height: 16),
@@ -173,8 +174,8 @@ class EditProfileNewView extends StatelessWidget {
                               controller: controller.businessAddressController,
                               keyboardType: TextInputType.streetAddress,
                               decoration: InputDecoration(
-                                labelText: 'Shop Address',
-                                hintText: 'Enter shop address',
+                                labelText: LangKeys.shopAddress.tr,
+                                hintText: LangKeys.enterShopAddress.tr,
                               ),
                             ),
                             const RSizedBox(height: 16),
