@@ -8,6 +8,7 @@ import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
 import 'package:invoice_generator/invoice_generator.dart';
 import 'package:share_plus/share_plus.dart';
 
+import '../../../../../services/language/lang_keys.dart';
 import '../../../../../../core/invoice_model_handler/invoice_model_handler.dart'
     as imh;
 import '../../../../../services/document_generator/excel_report_generator.dart';
@@ -34,10 +35,10 @@ class PurchaseReportController extends GetxController {
   String? selectedPurchaseType;
   var invoiceSettings = settings.InvoicePrintModel();
   Map<String, dynamic> filters = <String, dynamic>{
-    'All Purchase': null,
-    'Paid Purchase': 'Paid',
-    'Due Purchase': 'Due',
-    'Return Purchase': 'Return',
+    LangKeys.allPurchase.tr: null,
+    LangKeys.paidPurchase.tr: 'Paid',
+    LangKeys.duePurchase.tr: 'Due',
+    LangKeys.returnPurchase.tr: 'Return',
   };
 
   //------------Purchases List Pagination Properties------------//
@@ -92,10 +93,10 @@ class PurchaseReportController extends GetxController {
     if (_data == null) {
       return showScaffoldToast(
         context: Get.context!,
-        message: "Unable to generate report! please try again.",
+        message: LangKeys.unableToGeneratePdfPleaseTryAgain.tr,
       );
     }
-    await Share.shareXFiles([XFile(_data)], text: 'Purchase Report');
+    await Share.shareXFiles([XFile(_data)], text: LangKeys.purchaseReport.tr);
   }
 
   Future<void> getPdfPurchaseReportExcel() async {
@@ -112,10 +113,10 @@ class PurchaseReportController extends GetxController {
     if (_data == null) {
       return showScaffoldToast(
         context: Get.context!,
-        message: "Unable to generate report! please try again.",
+        message: LangKeys.unableToGeneratePdfPleaseTryAgain.tr,
       );
     }
-    await Share.shareXFiles([XFile(_data)], text: 'Purchase Report');
+    await Share.shareXFiles([XFile(_data)], text: LangKeys.purchaseReport.tr);
   }
 
   Future<void> pagination({required int pageKey}) async {

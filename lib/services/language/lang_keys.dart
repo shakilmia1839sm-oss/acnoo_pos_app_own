@@ -692,4 +692,5 @@ abstract class LangKeys {
   static const allSale = "All Sale";
   static const paidSale = "Paid Sale";
   static const returnSale = "Return Sale";
+  static const purchaseAmount = "Purchase Amount";
 }

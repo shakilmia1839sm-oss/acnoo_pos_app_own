@@ -667,4 +667,5 @@ Map<String, String> _en_US = {
   LangKeys.allSale: "All Sale",
   LangKeys.paidSale: "Paid Sale",
   LangKeys.returnSale: "Return Sale",
+  LangKeys.purchaseAmount: "Purchase Amount",
 };

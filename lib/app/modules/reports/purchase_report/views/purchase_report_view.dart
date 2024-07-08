@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
-
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:gap/gap.dart';
 import 'package:get/get.dart';
 import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
 import 'package:share_plus/share_plus.dart';
 
+import '../../../../../services/language/lang_keys.dart';
 import '../../../../data/products/purchase/purchase_list_model.dart';
 import '../../../../widgets/common_widgets.dart';
 import '../../../../widgets/constants.dart';
@@ -28,7 +28,7 @@ class PurchaseReportView extends StatelessWidget {
         onTap: () => FocusManager.instance.primaryFocus?.unfocus(),
         child: Scaffold(
           appBar: AppBar(
-            title: const Text('Purchase Report'),
+            title:  Text(LangKeys.purchaseReport.tr),
             actions: [
               Padding(
                 padding: REdgeInsets.symmetric(
@@ -71,7 +71,7 @@ class PurchaseReportView extends StatelessWidget {
                     Expanded(
                       child: OverviewContainer(
                         amount: controller.totalPurchaseAmount,
-                        title: 'Purchase Amount',
+                        title: LangKeys.purchaseAmount.tr,
                         bgColor: Color(0xffD7FFEE),
                       ),
                     ),
@@ -79,7 +79,7 @@ class PurchaseReportView extends StatelessWidget {
                     Expanded(
                       child: OverviewContainer(
                         amount: controller.totalPurchaseDue,
-                        title: 'Due Amount',
+                        title: LangKeys.dueAmount.tr,
                         bgColor: Color(0xffFFD9D9),
                       ),
                     ),
@@ -154,15 +154,14 @@ class PurchaseReportView extends StatelessWidget {
                       multiStatus: [
                         // Check if Paid or Due
                         ((item.payableDueAmount ?? 0) <= 0) ? "Paid" : "Due",
-
                         // Check if has return
                         if (_hasReturn) item.returnStatus!.displayTag!,
                       ],
                       status: <String, Color>{
-                        "Paid": AcnooAppColors.k09,
-                        "Due": AcnooAppColors.k05,
-                        "Return": AcnooAppColors.k07,
-                        "Full Return": AcnooAppColors.k07,
+                        LangKeys.paid.tr: AcnooAppColors.k09,
+                        LangKeys.due.tr: AcnooAppColors.k05,
+                        LangKeys.returns.tr: AcnooAppColors.k07,
+                        LangKeys.fullReturn.tr: AcnooAppColors.k07,
                       },
                       invoiceNumber:
                           (item.prefix != null && item.invoice != null)
@@ -170,13 +169,13 @@ class PurchaseReportView extends StatelessWidget {
                               : 'N/A',
                       invoiceDate: item.purchaseDate!,
                       calcValues: <String, num>{
-                        "Total": item.grandTotal ?? 0,
-                        "Paid": ((item.grandTotal ?? 0) -
+                        LangKeys.total.tr: item.grandTotal ?? 0,
+                        LangKeys.paid.tr: ((item.grandTotal ?? 0) -
                             (item.payableDueAmount ?? 0)),
-                        "Due": item.payableDueAmount ?? 0,
+                        LangKeys.due.tr: item.payableDueAmount ?? 0,
                       },
                       calcValuesStyle: <String, TextStyle?>{
-                        "Due": Theme.of(context).textTheme.bodyMedium?.copyWith(
+                        LangKeys.due.tr: Theme.of(context).textTheme.bodyMedium?.copyWith(
                               color: AcnooAppColors.k05,
                               fontWeight: FontWeight.w500,
                             )
@@ -195,7 +194,7 @@ class PurchaseReportView extends StatelessWidget {
                             if (_path != null) {
                               final result = await Share.shareXFiles(
                                   [XFile(_path)],
-                                  text: 'Invoice');
+                                  text: LangKeys.invoice.tr);
 
                               if (result.status == ShareResultStatus.success) {
                                 print('Thank you for sharing the invoice!');
@@ -204,7 +203,7 @@ class PurchaseReportView extends StatelessWidget {
                               return showScaffoldToast(
                                 context: context,
                                 message:
-                                    'Something went wrong, please try again',
+                                    LangKeys.someThingWentWrongPleaseTryAgain.tr,
                               );
                             }
                           },
