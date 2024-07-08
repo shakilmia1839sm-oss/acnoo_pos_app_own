@@ -1,5 +1,6 @@
 import 'package:electronics_pos/services/language/lang_keys.dart';
 import 'package:flutter/material.dart';
+
 import 'package:get/get.dart';
 import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
 import 'package:invoice_generator/invoice_generator.dart';
@@ -35,7 +36,7 @@ class ReturnSalesReportController extends GetxController {
   };
 
   //------------Sales List Pagination Properties------------//
-  late final saleSearchController = TextEditingController();
+  late final searchController = TextEditingController();
   final PagingController<int, rsm.SaleReturnData> pagingController =
       PagingController(firstPageKey: 1);
 
@@ -48,7 +49,7 @@ class ReturnSalesReportController extends GetxController {
     try {
       _data = await salesRepo.getReturnSaleList(
         nextPage: pageKey.toString(),
-        searchQuery: saleSearchController.text,
+        searchQuery: searchController.text,
         fromDate: fromDate,
         toDate: toDate,
         filter: selectedSaleType,

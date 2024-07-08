@@ -1,9 +1,11 @@
-import 'package:electronics_pos/services/language/lang_keys.dart';
 import 'package:flutter/material.dart';
+
 import 'package:get/get.dart';
 import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
 import 'package:invoice_generator/invoice_generator.dart';
 import 'package:share_plus/share_plus.dart';
+
+import 'package:electronics_pos/services/language/lang_keys.dart';
 
 import '../../../../../../core/invoice_model_handler/invoice_model_handler.dart'
     as imh;
@@ -25,18 +27,18 @@ class ReturnPurchaseReportController extends GetxController {
   //-------------------Repository-------------------//
   String? fromDate;
   String? toDate;
-  String? selectedSaleType;
+  String? selectedPurchaseType;
 
   Map<String, dynamic> filters = <String, dynamic>{
-    LangKeys.all.tr: null,
-    LangKeys.paidSale.tr: 'Paid',
-    LangKeys.dueSale.tr: 'Due',
-    LangKeys.loanSale.tr: 'Loan',
-    LangKeys.returnSale.tr: 'Return',
+    'All Purchase': null,
+    'Paid Purchase': 'Paid',
+    'Due Purchase': 'Due',
+    // 'Loan Purchase': 'Loan',
+    'Return Purchase': 'Return',
   };
 
   //------------Sales List Pagination Properties------------//
-  late final purchaseSearchController = TextEditingController();
+  late final searchController = TextEditingController();
   final PagingController<int, prlm.PurchaseReturn> pagingController =
       PagingController(firstPageKey: 1);
 
@@ -49,7 +51,7 @@ class ReturnPurchaseReportController extends GetxController {
     try {
       _data = await purchaseRepo.getReturnPurchaseList(
         nextPage: pageKey.toString(),
-        searchQuery: purchaseSearchController.text,
+        searchQuery: searchController.text,
         fromDate: fromDate,
         toDate: toDate,
         isReport: generate,
@@ -126,7 +128,8 @@ class ReturnPurchaseReportController extends GetxController {
         message: LangKeys.unableToGeneratePdfPleaseTryAgain.tr,
       );
     }
-    await Share.shareXFiles([XFile(_data)], text: LangKeys.returnPurchaseReport.tr);
+    await Share.shareXFiles([XFile(_data)],
+        text: LangKeys.returnPurchaseReport.tr);
   }
   //------------Sales List Pagination Properties------------//
 
