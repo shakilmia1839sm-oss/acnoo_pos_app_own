@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
@@ -13,6 +14,8 @@ class MyProfileNewView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final _screenXPadding = AcnooGlobalSpacing.screeXPadding;
+    final _screenYPadding = AcnooGlobalSpacing.screeYPadding;
     return GetBuilder<MyProfileController>(
       init: MyProfileController(),
       builder: (controller) {
@@ -20,7 +23,10 @@ class MyProfileNewView extends StatelessWidget {
           appBar: AppBar(title: Text(LangKeys.myProfile.tr)),
           bottomNavigationBar: Container(
             color: AcnooAppColors.kWhite,
-            padding: REdgeInsets.fromLTRB(20, 12, 20, 16),
+            padding: REdgeInsets.symmetric(
+              horizontal: _screenXPadding,
+              vertical: _screenYPadding,
+            ),
             child: TextButton(
               onPressed: () async =>
                   await Get.toNamed('/edit-profile', arguments: {
@@ -41,7 +47,10 @@ class MyProfileNewView extends StatelessWidget {
             child: controller.isLoading.value
                 ? Center(child: CircularProgressIndicator())
                 : SingleChildScrollView(
-                    padding: REdgeInsets.fromLTRB(20, 30, 20, 0),
+                    padding: REdgeInsets.symmetric(
+                      horizontal: _screenXPadding,
+                      vertical: _screenYPadding,
+                    ),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
@@ -104,58 +113,14 @@ class MyProfileNewView extends StatelessWidget {
                         // User Info
                         ...controller.userInfoMap.entries.map(
                           (userInfo) {
-                            final _titleStyle =
-                                AcnooTextStyle.kSubtitleText.copyWith(
-                              fontSize: 16.sp,
-                              color: AcnooAppColors.kParagraphColor,
-                            );
-                            final _valueStyle =
-                                AcnooTextStyle.kSubtitleText.copyWith(
-                              fontSize: 16.sp,
-                            );
-                            return Container(
-                              margin: REdgeInsets.symmetric(vertical: 4),
-                              padding: REdgeInsets.fromLTRB(0, 4, 0, 8),
-                              decoration: BoxDecoration(
-                                border: Border(
-                                  bottom: BorderSide(
-                                    color: AcnooAppColors.kLine,
-                                  ),
-                                ),
-                              ),
-                              child: Row(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Flexible(
-                                    flex: 5,
-                                    child: Row(
-                                      mainAxisAlignment:
-                                          MainAxisAlignment.spaceBetween,
-                                      children: [
-                                        Text(
-                                          userInfo.key,
-                                          style: _titleStyle,
-                                        ),
-                                        Text(
-                                          ' : ',
-                                          style: _titleStyle,
-                                        )
-                                      ],
-                                    ),
-                                  ),
-                                  Expanded(
-                                    flex: 9,
-                                    child: Text(
-                                      switch (userInfo.value.runtimeType) {
-                                        DateTime => DateFormat('dd/MM/yyyy')
-                                            .format(userInfo.value),
-                                        _ => userInfo.value ?? 'N/A',
-                                      },
-                                      style: _valueStyle,
-                                    ),
-                                  )
-                                ],
-                              ),
+                            return _infoRow(
+                              context,
+                              title: userInfo.key,
+                              value: switch (userInfo.value.runtimeType) {
+                                DateTime => DateFormat('dd/MM/yyyy')
+                                    .format(userInfo.value),
+                                _ => userInfo.value?.toString() ?? 'N/A',
+                              },
                             );
                           },
                         ).toList()
@@ -165,6 +130,66 @@ class MyProfileNewView extends StatelessWidget {
           ),
         );
       },
+    );
+  }
+
+  Widget _infoRow(
+    BuildContext context, {
+    required String title,
+    required String value,
+  }) {
+    final _mq = MediaQuery.of(context);
+    final _titleStyle = AcnooTextStyle.kSubtitleText.copyWith(
+      fontSize: 16.sp,
+      color: AcnooAppColors.kParagraphColor,
+    );
+    final _valueStyle = AcnooTextStyle.kSubtitleText.copyWith(
+      fontSize: 16.sp,
+    );
+    return Container(
+      margin: REdgeInsets.symmetric(vertical: 4),
+      padding: REdgeInsets.fromLTRB(0, 4, 0, 8),
+      decoration: BoxDecoration(
+        border: Border(
+          bottom: BorderSide(
+            color: AcnooAppColors.kLine,
+          ),
+        ),
+      ),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          SizedBox(
+            width: _mq.size.width * 0.375,
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Flexible(
+                  child: Text(
+                    title,
+                    maxLines: 3,
+                    overflow: TextOverflow.ellipsis,
+                    style: _titleStyle,
+                  ),
+                ),
+                Text(
+                  " : ",
+                  style: _titleStyle,
+                ),
+              ],
+            ),
+          ),
+          Expanded(
+            child: Text(
+              value,
+              style: _valueStyle,
+              maxLines: 3,
+              overflow: TextOverflow.ellipsis,
+            ),
+          ),
+        ],
+      ),
     );
   }
 }
