@@ -1,12 +1,14 @@
-import 'package:dropdown_button2/dropdown_button2.dart';
-import 'package:feather_icons/feather_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:gap/gap.dart';
+
+import 'package:dropdown_button2/dropdown_button2.dart';
+import 'package:feather_icons/feather_icons.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:iconly/iconly.dart';
 import 'package:searchfield/searchfield.dart';
 import 'package:unicons/unicons.dart';
+
 import '../../../../../../core/helpers/extensions.dart';
 import '../../../../../../core/helpers/number_formatter.dart';
 import '../../../../../data/products/products/product_search_list_model.dart'
@@ -23,6 +25,8 @@ class AddItemsView extends StatelessWidget {
   const AddItemsView({super.key});
   @override
   Widget build(BuildContext context) {
+    final _screenXPadding = AcnooGlobalSpacing.screeXPadding;
+    final _screenYPadding = AcnooGlobalSpacing.screeYPadding;
     return GetBuilder<AddItemsController>(
       init: AddItemsController(),
       builder: (controller) => GestureDetector(
@@ -30,7 +34,9 @@ class AddItemsView extends StatelessWidget {
         child: Scaffold(
           key: controller.scaffoldKey,
           appBar: AppBar(
-            title: Text(controller.isEditMode ? LangKeys.editItems.tr : LangKeys.addItems.tr),
+            title: Text(controller.isEditMode
+                ? LangKeys.editItems.tr
+                : LangKeys.addItems.tr),
             actions: [
               IconButton(
                 onPressed: () =>
@@ -53,7 +59,10 @@ class AddItemsView extends StatelessWidget {
 
           //Action Button
           bottomNavigationBar: Container(
-            padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
+            padding: REdgeInsets.symmetric(
+              horizontal: _screenXPadding,
+              vertical: _screenYPadding,
+            ),
             color: AcnooAppColors.kWhite,
             child: Row(
               children: [
@@ -69,10 +78,12 @@ class AddItemsView extends StatelessWidget {
                       Get.back(closeOverlays: true);
                     },
                     style: AcnooButtonStyle.kTertiaryButton,
-                    child: Text(controller.isEditMode ? LangKeys.delete.tr : LangKeys.cancel.tr),
+                    child: Text(controller.isEditMode
+                        ? LangKeys.delete.tr
+                        : LangKeys.cancel.tr),
                   ),
                 ),
-                const Gap(20),
+                const RSizedBox(width: 20),
                 Expanded(
                   child: TextButton(
                     onPressed: () {
@@ -92,7 +103,10 @@ class AddItemsView extends StatelessWidget {
 
           body: AcnooScaffoldContainer(
             child: SingleChildScrollView(
-              padding: const EdgeInsets.all(20),
+              padding: REdgeInsets.symmetric(
+                horizontal: _screenXPadding,
+                vertical: _screenYPadding,
+              ),
               child: Form(
                 key: controller.formKey,
                 child: Column(
@@ -223,7 +237,8 @@ class AddItemsView extends StatelessWidget {
                                 color: _sProduct?.color,
                                 size: _sProduct?.size,
                                 weight: _sProduct?.weight,
-                                capacity: _sProduct?.capacity ?? LangKeys.notFound.tr,
+                                capacity:
+                                    _sProduct?.capacity ?? LangKeys.notFound.tr,
                                 productType: _sProduct?.type,
                               );
                             },
@@ -383,7 +398,7 @@ class AddItemsView extends StatelessWidget {
                           visible: controller.drawerSettings["item_stock"]
                                   ?["free_quantity"] ??
                               false,
-                          child: SizedBox(width: 16),
+                          child: RSizedBox(width: 16),
                         ),
 
                         //Free Quantity
@@ -454,7 +469,7 @@ class AddItemsView extends StatelessWidget {
                           ),
                         ),
                       ],
-                    ).marginOnly(bottom: 20),
+                    ).marginOnly(bottom: 20.h),
 
                     //Purchase Price & Sales Price
                     Row(
@@ -487,7 +502,7 @@ class AddItemsView extends StatelessWidget {
                                 controller.calculatePartyDiscount(),
                           ),
                         ),
-                        const SizedBox(width: 16),
+                        const RSizedBox(width: 16),
                         Expanded(
                           child: TextFormField(
                             controller: controller.salesPriceController,
@@ -495,7 +510,7 @@ class AddItemsView extends StatelessWidget {
                                 controller.selectedPartyType != null &&
                                 controller.selectedPartyType != "3"),
                             keyboardType: TextInputType.number,
-                            decoration:  InputDecoration(
+                            decoration: InputDecoration(
                               labelText: LangKeys.salePrices.tr,
                               hintText: 'Ex. 10',
                             ),
@@ -556,7 +571,7 @@ class AddItemsView extends StatelessWidget {
                                     "dealer_price"]! &&
                                 controller.drawerSettings["price"]![
                                     "wholesale_price"]!,
-                            child: SizedBox(width: 16),
+                            child: RSizedBox(width: 16),
                           ),
                           Visibility(
                             visible: controller
@@ -633,7 +648,7 @@ class AddItemsView extends StatelessWidget {
                                   onChanged: (value) {},
                                 ),
                               ),
-                              Expanded(child: SizedBox())
+                              Expanded(child: RSizedBox())
                             ],
                           ),
                           const Gap(20),
@@ -660,7 +675,7 @@ class AddItemsView extends StatelessWidget {
                                 margin: const EdgeInsets.all(8),
                                 width: 136,
                                 child: DropdownButton2(
-                                  underline: SizedBox(),
+                                  underline: RSizedBox(),
                                   style: AcnooTextStyle.kSubtitleText.copyWith(
                                       color: AcnooAppColors.kParagraphColor),
                                   customButton: Container(
@@ -761,7 +776,7 @@ class AddItemsView extends StatelessWidget {
                               AcnooInputNumberFormatter.commaSeparator,
                             ],
                           ),
-                          const Gap(20),
+                          const RSizedBox(height: 20),
                         ],
                       ),
                     ),
