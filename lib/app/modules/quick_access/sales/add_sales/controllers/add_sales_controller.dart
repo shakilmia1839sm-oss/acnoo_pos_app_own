@@ -1,14 +1,11 @@
 import 'dart:io';
-import '../../../../../../services/language/lang_keys.dart';
 
-import '../../../../../data/products/products/product_search_list_model.dart'
-    as pslm;
-import 'package:flutter/material.dart';
 import 'package:flutter_barcode_scanner/flutter_barcode_scanner.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 
 import '../../../../../../core/helpers/extensions.dart';
+import '../../../../../../services/language/lang_keys.dart';
 import '../../../../../data/business/business_settings/business_settings_repo.dart';
 import '../../../../../data/business/due_list/due_list_repo.dart';
 import '../../../../../data/business/parties/parties_model.dart'
@@ -23,6 +20,9 @@ import '../../../../../data/business/sales/sale/sales_list_model.dart';
 import '../../../../../data/business/sales/sale/sales_repo.dart';
 import '../../../../../data/products/capacity/capacities_model.dart' as pCpm;
 import '../../../../../data/products/colors/colors_model.dart' as pCm;
+import '../../../../../data/products/products/product_search_list_model.dart'
+    as pslm;
+import 'package:flutter/material.dart';
 import '../../../../../data/products/products/products_model.dart' as pm;
 import '../../../../../data/products/products/products_repo.dart';
 import '../../../../../data/products/products/transactionable_product_model.dart';
@@ -1265,19 +1265,24 @@ class AddSalesController extends GetxController {
               name: _saleItem.data?.name,
               skuCode: _saleItem.data?.skuCode,
               salePrice: _saleItem.data?.productStocks?.firstOrNull?.salePrice,
-              dealerPrice: _saleItem.data?.productStocks?.firstOrNull?.dealerPrice,
-              wholesalePrice: _saleItem.data?.productStocks?.firstOrNull?.wholesalePrice,
-              discountPercent: _saleItem.data?.productStocks?.firstOrNull?.discountInPercent,
+              dealerPrice:
+                  _saleItem.data?.productStocks?.firstOrNull?.dealerPrice,
+              wholesalePrice:
+                  _saleItem.data?.productStocks?.firstOrNull?.wholesalePrice,
+              discountPercent:
+                  _saleItem.data?.productStocks?.firstOrNull?.discountInPercent,
               productCategory: _saleItem.data?.productCategory?.name,
               productType: _saleItem.data?.productType?.name,
               pModel: _saleItem.data?.pModel?.name,
               pModelId: _saleItem.data?.pModel?.id,
               serialNo: _saleItem.data?.productStocks?.firstOrNull?.serialNo,
-              freeSerialNo: _saleItem.data?.productStocks?.firstOrNull?.freeSerialNo,
+              freeSerialNo:
+                  _saleItem.data?.productStocks?.firstOrNull?.freeSerialNo,
               quantity: _saleItem.data?.quantity,
               freeQuantity: _saleItem.data?.freeQuantity,
               unitPrice: _saleItem.data?.productStocks?.firstOrNull?.unitPrice,
-              purchasePrice: _saleItem.data?.productStocks?.firstOrNull?.purchasePrice,
+              purchasePrice:
+                  _saleItem.data?.productStocks?.firstOrNull?.purchasePrice,
               unit: _saleItem.data?.unit?.name,
               unitId: _saleItem.data?.unit?.id,
             );
@@ -1288,7 +1293,7 @@ class AddSalesController extends GetxController {
               "isFromBarcode": true,
               "product": _product,
             })?.then(
-                  (value) {
+              (value) {
                 handleUpdatingValues(
                   receivedAmount: receivedAmountController.text,
                 );
@@ -1298,7 +1303,6 @@ class AddSalesController extends GetxController {
           }
         }
       }
-
     }
   }
 
@@ -1333,15 +1337,6 @@ class AddSalesController extends GetxController {
   @override
   void onInit() async {
     isEditMode = Get.arguments['isEditMode'] ?? false;
-
-    if (!isEditMode) {
-      selectedSalesMode.value = salesMode.first;
-    } else {
-      checkIfEditMode(isEditMode).then((_) => update());
-    }
-    selectedProducts(salesRepo.items);
-    updateCustomerList();
-
     //--------Sale Drawer Settings--------//
     businessSettings.cloudSettings?.saleSettings
         ?.toJson()
@@ -1357,18 +1352,22 @@ class AddSalesController extends GetxController {
     });
     //--------Sale Drawer Settings--------//
 
+    if (!isEditMode) {
+      selectedSalesMode.value = salesMode.first;
+      dateController.text = DateFormat('dd/MM/yyyy').format(DateTime.now());
+      dueDateController.text = DateFormat('dd/MM/yyyy').format(DateTime.now());
+      timeController.text = DateFormat('hh:mm a').format(DateTime.now());
+      setInvoicePrefix();
+    } else {
+      checkIfEditMode(isEditMode).then((_) => update());
+    }
+    selectedProducts(salesRepo.items);
+    updateCustomerList();
+
     await getAPIData().then((_) {
       selectedinstallmentType = installmentTypeRepo.installmentType.first.id;
       update();
     });
-
-    if (!isEditMode) {
-      dateController.text = DateFormat('dd/MM/yyyy').format(DateTime.now());
-      dueDateController.text = DateFormat('dd/MM/yyyy').format(DateTime.now());
-      timeController.text = DateFormat('hh:mm a').format(DateTime.now());
-      await setInvoicePrefix();
-    }
-
     super.onInit();
   }
 
