@@ -1,5 +1,6 @@
-import 'package:dropdown_button2/dropdown_button2.dart';
 import 'package:flutter/material.dart';
+
+import 'package:dropdown_button2/dropdown_button2.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 
@@ -12,13 +13,18 @@ class AddBankAccountView extends StatelessWidget {
   const AddBankAccountView({super.key});
   @override
   Widget build(BuildContext context) {
+    final _screenXPadding = AcnooGlobalSpacing.screeXPadding;
+    final _screenYPadding = AcnooGlobalSpacing.screeYPadding;
     return GetX<AddBankAccountController>(
       builder: (controller) => Scaffold(
         appBar: AppBar(
           title: Text(controller.isEditMode ? 'Edit Bank' : 'Add New Bank'),
         ),
         bottomNavigationBar: Container(
-          padding: REdgeInsets.symmetric(horizontal: 20, vertical: 16),
+          padding: REdgeInsets.symmetric(
+            horizontal: _screenXPadding,
+            vertical: _screenYPadding,
+          ),
           color: AcnooAppColors.kWhite,
           child: TextButton(
             onPressed: () {
@@ -43,7 +49,10 @@ class AddBankAccountView extends StatelessWidget {
         ),
         body: AcnooScaffoldContainer(
           child: SingleChildScrollView(
-            padding: REdgeInsets.all(20),
+            padding: REdgeInsets.symmetric(
+              horizontal: _screenXPadding,
+              vertical: _screenYPadding,
+            ),
             child: Form(
               key: controller.formKey,
               child: Column(

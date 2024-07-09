@@ -6,8 +6,7 @@ import 'package:get/get.dart';
 import 'package:iconly/iconly.dart';
 import 'package:unicons/unicons.dart';
 
-import 'package:electronics_pos/services/language/lang_keys.dart';
-
+import '../../../../../../services/language/lang_keys.dart';
 import '../../../../../widgets/common_widgets.dart';
 import '../../../../../widgets/constants.dart';
 import '../controllers/user_settings_controller.dart';
@@ -16,6 +15,8 @@ class UserSettingsView extends StatelessWidget {
   const UserSettingsView({super.key});
   @override
   Widget build(BuildContext context) {
+    final _screenXPadding = AcnooGlobalSpacing.screeXPadding;
+    final _screenYPadding = AcnooGlobalSpacing.screeYPadding;
     List<Map<String, dynamic>> settingsItems = [
       // TODO:Enable disabled features for next version
       {
@@ -122,7 +123,7 @@ class UserSettingsView extends StatelessWidget {
       builder: (controller) => Scaffold(
         appBar: AppBar(
             leading: Padding(
-              padding: REdgeInsets.only(left: 16),
+              padding: REdgeInsets.only(left: _screenXPadding.w),
               child: Container(
                 height: 40.h,
                 width: 40.h,
@@ -149,7 +150,7 @@ class UserSettingsView extends StatelessWidget {
                 ),
               ),
             ),
-            titleSpacing: 16.w,
+            titleSpacing: _screenXPadding.w,
             title: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -171,7 +172,7 @@ class UserSettingsView extends StatelessWidget {
             )),
         body: AcnooScaffoldContainer(
           child: ListView(
-            padding: REdgeInsets.symmetric(vertical: 16),
+            padding: REdgeInsets.symmetric(vertical: _screenYPadding),
             children: [
               //Nav Items
               ...settingsItems.map(
@@ -213,7 +214,10 @@ class UserSettingsView extends StatelessWidget {
               ),
               //Copyright
               Padding(
-                padding: REdgeInsets.all(20),
+                padding: REdgeInsets.symmetric(
+                  horizontal: _screenXPadding,
+                  vertical: _screenYPadding,
+                ),
                 child: Text(
                   '${LangKeys.appName} V-1.0',
                   style: AcnooTextStyle.kSubtitleText.copyWith(

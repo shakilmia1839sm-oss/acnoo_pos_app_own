@@ -14,16 +14,19 @@ class DashboardView extends StatelessWidget {
   const DashboardView({super.key});
   @override
   Widget build(BuildContext context) {
+    final _screenXPadding = AcnooGlobalSpacing.screeXPadding;
+    final _screenYPadding = AcnooGlobalSpacing.screeYPadding;
     return GetBuilder<DashboardController>(
       init: DashboardController(),
       builder: (controller) => Scaffold(
         appBar: AppBar(
           leading: ((Get.arguments?['fromSettings'] as bool?) ?? false)
               ? null
-              : SizedBox(),
-          leadingWidth:
-              ((Get.arguments?['fromSettings'] as bool?) ?? false) ? null : 20,
-          title: Text('Dashboard'),
+              : const SizedBox(),
+          leadingWidth: ((Get.arguments?['fromSettings'] as bool?) ?? false)
+              ? null
+              : 20.w,
+          title: const Text('Dashboard'),
         ),
         body: AcnooScaffoldContainer(
           topBar: AcnooTopbarFilter(
@@ -36,17 +39,18 @@ class DashboardView extends StatelessWidget {
             selectedFilter: "Monthly",
           ),
           child: RefreshIndicator.adaptive(
-            onRefresh: () async {
-              await controller.overviewData();
-            },
+            onRefresh: () async => await controller.overviewData(),
             child: SingleChildScrollView(
-              padding: REdgeInsets.fromLTRB(24, 16, 24, 24),
+              padding: REdgeInsets.symmetric(
+                horizontal: _screenXPadding,
+                vertical: _screenYPadding,
+              ),
               child: Column(
                 children: [
                   SingleChildScrollView(
                     scrollDirection: Axis.horizontal,
-                    child: SizedBox(
-                      height: 300.h,
+                    child: RSizedBox(
+                      height: 300,
                       child: Row(
                         children: [
                           Stack(
@@ -54,7 +58,9 @@ class DashboardView extends StatelessWidget {
                             children: [
                               SfCartesianChart(
                                 legend: const Legend(
-                                    isVisible: false, opacity: 0.7),
+                                  isVisible: false,
+                                  opacity: 0.7,
+                                ),
                                 title: ChartTitle(
                                     text: 'Sales Overview',
                                     alignment: ChartAlignment.near),
@@ -111,7 +117,7 @@ class DashboardView extends StatelessWidget {
                               //               fontWeight: FontWeight.w500,
                               //             ),
                               //           ),
-                              //           SizedBox(width: 6),
+                              //           const RSizedBox(width: 6),
                               //           Icon(
                               //             UniconsLine.angle_down,
                               //             color: AcnooAppColors.k03,
@@ -136,9 +142,7 @@ class DashboardView extends StatelessWidget {
                               // )
                             ],
                           ),
-                          SizedBox(
-                            width: 10.w,
-                          ),
+                          const RSizedBox(width: 10),
                           Stack(
                             alignment: Alignment.topRight,
                             children: [
@@ -202,7 +206,7 @@ class DashboardView extends StatelessWidget {
                               //               fontWeight: FontWeight.w500,
                               //             ),
                               //           ),
-                              //           SizedBox(width: 6),
+                              //           const RSizedBox(width: 6),
                               //           Icon(
                               //             UniconsLine.angle_down,
                               //             color: AcnooAppColors.k03,
@@ -241,14 +245,16 @@ class DashboardView extends StatelessWidget {
                       Text(
                         'Total Items & Category',
                         style: AcnooTextStyle.kSubtitleText.copyWith(
-                            fontSize: 18, fontWeight: FontWeight.w500),
+                          fontSize: 18,
+                          fontWeight: FontWeight.w500,
+                        ),
                       ),
-                      SizedBox(height: 16),
+                      const RSizedBox(height: 16),
                       Row(
                         children: [
                           Expanded(
                             child: OverviewContainer(
-                              bgColor: Color(0xffD6F1E0),
+                              bgColor: const Color(0xffD6F1E0),
                               amount: controller
                                       .overviewModel.value.dataa?.product ??
                                   0,
@@ -256,7 +262,7 @@ class DashboardView extends StatelessWidget {
                               showCurrency: false,
                             ),
                           ),
-                          SizedBox(width: 10),
+                          const RSizedBox(width: 10),
                           Expanded(
                             child: OverviewContainer(
                               bgColor: Color(0xffFFE7CB),
@@ -269,7 +275,7 @@ class DashboardView extends StatelessWidget {
                           ),
                         ],
                       ),
-                      SizedBox(height: 24),
+                      const RSizedBox(height: 24),
                     ],
                   ),
 
@@ -286,7 +292,7 @@ class DashboardView extends StatelessWidget {
                           ),
                         ],
                       ),
-                      // SizedBox(height: 16),
+                      // const RSizedBox(height: 16),
                       Row(
                         children: [
                           Expanded(
@@ -301,7 +307,7 @@ class DashboardView extends StatelessWidget {
                               title: 'Stock value',
                             ),
                           ),
-                          SizedBox(width: 10),
+                          const RSizedBox(width: 10),
                           Expanded(
                             child: OverviewContainer(
                               bgColor: Color(0xffFFD6E2),
@@ -317,7 +323,7 @@ class DashboardView extends StatelessWidget {
                           ),
                         ],
                       ),
-                      SizedBox(height: 24),
+                      const RSizedBox(height: 24),
                     ],
                   ),
 
@@ -334,14 +340,14 @@ class DashboardView extends StatelessWidget {
                           ),
                         ],
                       ),
-                      // SizedBox(height: 16),
+                      // const RSizedBox(height: 16),
                       OverviewContainer(
                         amount: controller.overviewModel.value.dataa?.saleinfo
                                 ?.firstOrNull?.grandTotal ??
                             0,
                         title: 'Total Sales',
                       ),
-                      SizedBox(height: 10),
+                      const RSizedBox(height: 10),
                       Row(
                         children: [
                           Expanded(
@@ -352,7 +358,7 @@ class DashboardView extends StatelessWidget {
                               title: 'Paid Sale',
                             ),
                           ),
-                          SizedBox(width: 10),
+                          const RSizedBox(width: 10),
                           Expanded(
                             child: OverviewContainer(
                               amount: controller.overviewModel.value.dataa
@@ -363,7 +369,7 @@ class DashboardView extends StatelessWidget {
                           ),
                         ],
                       ),
-                      SizedBox(height: 24),
+                      const RSizedBox(height: 24),
                     ],
                   ),
 
@@ -380,7 +386,7 @@ class DashboardView extends StatelessWidget {
                           ),
                         ],
                       ),
-                      // SizedBox(height: 16),
+                      // const RSizedBox(height: 16),
                       OverviewContainer(
                         bgColor: Color(0xffD6F1E0),
                         amount: controller.overviewModel.value.dataa
@@ -388,7 +394,7 @@ class DashboardView extends StatelessWidget {
                             0,
                         title: 'Total Purchase',
                       ),
-                      SizedBox(height: 10),
+                      const RSizedBox(height: 10),
                       Row(
                         children: [
                           Expanded(
@@ -400,7 +406,7 @@ class DashboardView extends StatelessWidget {
                               title: 'Paid Purchase',
                             ),
                           ),
-                          SizedBox(width: 10),
+                          const RSizedBox(width: 10),
                           Expanded(
                             child: OverviewContainer(
                               bgColor: Color(0xffD6F1E0),
@@ -412,7 +418,7 @@ class DashboardView extends StatelessWidget {
                           ),
                         ],
                       ),
-                      SizedBox(height: 24),
+                      const RSizedBox(height: 24),
                     ],
                   ),
 
@@ -429,7 +435,7 @@ class DashboardView extends StatelessWidget {
                           ),
                         ],
                       ),
-                      // SizedBox(height: 16),
+                      // const RSizedBox(height: 16),
                       OverviewContainer(
                         bgColor: Color(0xffC5FDBF),
                         amount:
@@ -437,7 +443,7 @@ class DashboardView extends StatelessWidget {
                                 0,
                         title: 'Gross Profit',
                       ),
-                      SizedBox(height: 10),
+                      const RSizedBox(height: 10),
 
                       Row(
                         children: [
@@ -450,7 +456,7 @@ class DashboardView extends StatelessWidget {
                               title: 'Total Profit',
                             ),
                           ),
-                          SizedBox(width: 10),
+                          const RSizedBox(width: 10),
                           Expanded(
                             child: OverviewContainer(
                               bgColor: Color(0xffFFDEDE),
@@ -462,7 +468,7 @@ class DashboardView extends StatelessWidget {
                           ),
                         ],
                       ),
-                      SizedBox(height: 24),
+                      const RSizedBox(height: 24),
                     ],
                   ),
 
@@ -479,7 +485,7 @@ class DashboardView extends StatelessWidget {
                           ),
                         ],
                       ),
-                      // SizedBox(height: 16),
+                      // const RSizedBox(height: 16),
                       Row(
                         children: [
                           Expanded(
@@ -496,7 +502,7 @@ class DashboardView extends StatelessWidget {
                               title: 'Total Expense',
                             ),
                           ),
-                          SizedBox(width: 10),
+                          const RSizedBox(width: 10),
                           Expanded(
                             child: OverviewContainer(
                               bgColor: Color(0xffD6F1E0),
@@ -513,7 +519,7 @@ class DashboardView extends StatelessWidget {
                           ),
                         ],
                       ),
-                      SizedBox(height: 24),
+                      const RSizedBox(height: 24),
                     ],
                   ),
                 ],

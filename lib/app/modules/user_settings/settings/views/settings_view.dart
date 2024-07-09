@@ -20,6 +20,8 @@ class SettingsView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final _screenXPadding = AcnooGlobalSpacing.screeXPadding;
+    // final _screenYPadding = AcnooGlobalSpacing.screeYPadding;
     final Map<String, Map<String, dynamic>> _settingsList = {
       "Bank Account": {
         "icon": IconlyLight.wallet,
@@ -112,7 +114,7 @@ class SettingsView extends StatelessWidget {
         appBar: AppBar(title: const Text('Settings')),
         body: AcnooScaffoldContainer(
           child: SingleChildScrollView(
-            padding: const EdgeInsets.only(top: 8),
+            padding: REdgeInsets.only(top: 8),
             child: Column(
               children: _settingsList.entries.map(
                 (navItem) {
@@ -142,7 +144,7 @@ class SettingsView extends StatelessWidget {
                               ),
                             ),
                             padding: REdgeInsets.symmetric(
-                              horizontal: 20,
+                              horizontal: _screenXPadding,
                               vertical: 10,
                             ),
                             child: Row(

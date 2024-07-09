@@ -1,6 +1,7 @@
-import 'package:dropdown_button2/dropdown_button2.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+
+import 'package:dropdown_button2/dropdown_button2.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
@@ -17,6 +18,8 @@ class EditProfileNewView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final _screenXPadding = AcnooGlobalSpacing.screeXPadding;
+    final _screenYPadding = AcnooGlobalSpacing.screeYPadding;
     return GetBuilder<EditProfileController>(
       init: EditProfileController(),
       builder: (controller) {
@@ -28,7 +31,12 @@ class EditProfileNewView extends StatelessWidget {
               visible: !controller.isLoading.value,
               child: Container(
                 color: AcnooAppColors.kWhite,
-                padding: REdgeInsets.fromLTRB(20, 12, 20, 16),
+                padding: REdgeInsets.fromLTRB(
+                  _screenXPadding,
+                  _screenYPadding,
+                  _screenXPadding,
+                  _screenYPadding,
+                ),
                 child: TextButton(
                   onPressed: () => controller.handleSubmit(
                     loadingWidget: AcnooLoadingWidget(),
@@ -38,15 +46,20 @@ class EditProfileNewView extends StatelessWidget {
                       TextStyle(fontSize: 20.sp, fontWeight: FontWeight.bold),
                     ),
                   ),
-                  child:  Text(LangKeys.update.tr),
+                  child: Text(LangKeys.update.tr),
                 ),
               ),
             ),
             body: AcnooScaffoldContainer(
               child: controller.isLoading.value
-                  ? Center(child: CircularProgressIndicator())
+                  ? const Center(child: CircularProgressIndicator())
                   : SingleChildScrollView(
-                      padding: REdgeInsets.fromLTRB(20, 30, 20, 0),
+                      padding: REdgeInsets.fromLTRB(
+                        _screenXPadding,
+                        _screenYPadding,
+                        _screenXPadding,
+                        _screenYPadding,
+                      ),
                       child: Form(
                         key: controller.formKey,
                         child: Column(
@@ -151,7 +164,8 @@ class EditProfileNewView extends StatelessWidget {
                               ),
                               validator: (value) {
                                 if (value == null || value.isEmpty) {
-                                  return LangKeys.pleaseEnterCompanyOrShopName.tr;
+                                  return LangKeys
+                                      .pleaseEnterCompanyOrShopName.tr;
                                 }
                                 return null;
                               },

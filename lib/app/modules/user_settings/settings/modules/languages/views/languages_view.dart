@@ -1,27 +1,30 @@
-import 'package:country_flags/country_flags.dart';
-import 'package:electronics_pos/app/modules/user_settings/settings/controllers/settings_controller.dart';
-import 'package:electronics_pos/app/widgets/constants.dart';
 import 'package:flutter/material.dart';
+
+import 'package:country_flags/country_flags.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 
 import '../../../../../../widgets/common_widgets.dart';
+import '../../../../../../widgets/constants.dart';
+import '../../../controllers/settings_controller.dart';
 import '../controllers/languages_controller.dart';
 
 class LanguagesView extends GetView<LanguagesController> {
-  const LanguagesView({Key? key}) : super(key: key);
+  const LanguagesView({super.key});
 
   @override
   Widget build(BuildContext context) {
+    final _screenXPadding = AcnooGlobalSpacing.screeXPadding;
+    final _screenYPadding = AcnooGlobalSpacing.screeYPadding;
     return Scaffold(
       appBar: AppBar(title: Text('Language')),
       body: AcnooScaffoldContainer(
         child: ListView.builder(
-          padding: REdgeInsets.symmetric(horizontal: 20),
+          padding: REdgeInsets.symmetric(horizontal: _screenXPadding),
           itemCount: controller.supportedLanguage.length,
           itemBuilder: (context, index) => Padding(
             padding: REdgeInsets.only(
-              top: index == 0 ? 16 : 0,
+              top: index == 0 ? _screenYPadding : 0,
               bottom: 16,
             ),
             child: DecoratedBox(

@@ -1,7 +1,7 @@
-import 'package:feather_icons/feather_icons.dart';
 import 'package:flutter/material.dart';
+
+import 'package:feather_icons/feather_icons.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:gap/gap.dart';
 import 'package:get/get.dart';
 
 import '../../../../../../data/user_info/bank_accounts/banks_model.dart';
@@ -14,6 +14,8 @@ class BankAccountsView extends StatelessWidget {
   const BankAccountsView({super.key});
   @override
   Widget build(BuildContext context) {
+    final _screenXPadding = AcnooGlobalSpacing.screeXPadding;
+    final _screenYPadding = AcnooGlobalSpacing.screeYPadding;
     return GetBuilder<BankAccountsController>(
       builder: (controller) => Scaffold(
         appBar: AppBar(
@@ -60,7 +62,10 @@ class BankAccountsView extends StatelessWidget {
         ),
         bottomNavigationBar: Container(
           color: AcnooAppColors.kWhite,
-          padding: REdgeInsets.symmetric(horizontal: 20, vertical: 16),
+          padding: REdgeInsets.symmetric(
+            horizontal: _screenXPadding,
+            vertical: _screenYPadding,
+          ),
           child: TextButton(
             onPressed: () async =>
                 await Get.toNamed("/add-bank-account", arguments: {
@@ -78,7 +83,10 @@ class BankAccountsView extends StatelessWidget {
               : controller.bankRepo.bankList.isEmpty
                   ? AcnooEmptyScreen(yourMsg: "No Bank Accounts Found")
                   : ListView.builder(
-                      padding: REdgeInsets.all(20),
+                      padding: REdgeInsets.symmetric(
+                        horizontal: _screenXPadding,
+                        vertical: _screenYPadding,
+                      ),
                       itemCount: controller.bankRepo.bankList.length,
                       itemBuilder: (context, index) {
                         final bank = controller.bankRepo.bankList[index];
@@ -105,6 +113,7 @@ class BankAccountsView extends StatelessWidget {
                                 children: [
                                   Row(
                                     children: [
+                                      /*
                                       Container(
                                         height: 40.h,
                                         width: 52.w,
@@ -114,7 +123,7 @@ class BankAccountsView extends StatelessWidget {
                                               BorderRadius.circular(5),
                                         ),
                                       ),
-                                      Gap(12),
+                                      */
                                       Column(
                                         crossAxisAlignment:
                                             CrossAxisAlignment.start,
@@ -133,7 +142,7 @@ class BankAccountsView extends StatelessWidget {
                                               ),
                                             ),
                                           ),
-                                          Gap(4),
+                                          const RSizedBox(height: 4),
                                           Text(
                                             bank.account == null
                                                 ? "No account number"
@@ -216,7 +225,7 @@ class BankAccountsView extends StatelessWidget {
                                               FeatherIcons.eye,
                                               color: AcnooAppColors.kPrimary,
                                             ),
-                                            Gap(8),
+                                            const RSizedBox(width: 8),
                                             Text("View"),
                                           ],
                                         ),
@@ -230,7 +239,7 @@ class BankAccountsView extends StatelessWidget {
                                               FeatherIcons.edit3,
                                               color: AcnooAppColors.k09,
                                             ),
-                                            Gap(8),
+                                            const RSizedBox(width: 8),
                                             Text("Edit"),
                                           ],
                                         ),
@@ -244,7 +253,7 @@ class BankAccountsView extends StatelessWidget {
                                               FeatherIcons.trash2,
                                               color: AcnooAppColors.k06,
                                             ),
-                                            Gap(8),
+                                            const RSizedBox(width: 8),
                                             Text("Delete"),
                                           ],
                                         ),
@@ -265,11 +274,12 @@ class BankAccountsView extends StatelessWidget {
 }
 
 class _BankDetails extends StatelessWidget {
-  const _BankDetails({Key? key, required this.bankData}) : super(key: key);
+  const _BankDetails({super.key, required this.bankData});
   final Bank bankData;
   @override
   Widget build(BuildContext context) {
-    print(bankData.name);
+    final _screenXPadding = AcnooGlobalSpacing.screeXPadding;
+    final _screenYPadding = AcnooGlobalSpacing.screeYPadding;
     Map<String, String?> details = {
       "Holder Name": bankData.holder,
       "Bank Name": bankData.name,
@@ -279,9 +289,15 @@ class _BankDetails extends StatelessWidget {
       "Balance": null,
     };
     return Dialog(
-      insetPadding: REdgeInsets.all(20),
+      insetPadding: REdgeInsets.symmetric(
+        horizontal: _screenXPadding,
+        vertical: _screenYPadding,
+      ),
       child: Padding(
-        padding: REdgeInsets.symmetric(horizontal: 16, vertical: 12),
+        padding: REdgeInsets.symmetric(
+          horizontal: _screenXPadding,
+          vertical: _screenYPadding,
+        ),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
@@ -323,7 +339,7 @@ class _BankDetails extends StatelessWidget {
                 ],
               ),
             ),
-            Gap.expand(8),
+            const RSizedBox(height: 8),
             //Bank Details
             ...details.entries
                 .map(

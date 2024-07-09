@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+
 import 'package:feather_icons/feather_icons.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
@@ -7,7 +8,8 @@ import 'package:share_plus/share_plus.dart';
 
 import '../../../../../../services/language/lang_keys.dart';
 import '../../../../../data/business/sales/sale/return_sales_model.dart' as rSm;
-import '../../../../../data/products/purchase/purchase_return_list_model.dart' as prlm;
+import '../../../../../data/products/purchase/purchase_return_list_model.dart'
+    as prlm;
 import '../../../../../widgets/common_widgets.dart';
 import '../../../../../widgets/constants.dart';
 import '../../../../../widgets/helper_widgets/acnoo_date_filter_dropdown.dart';
@@ -20,6 +22,8 @@ class ReturnListView extends StatelessWidget {
   const ReturnListView({super.key});
   @override
   Widget build(BuildContext context) {
+    final _screenXPadding = AcnooGlobalSpacing.screeXPadding;
+    final _screenYPadding = AcnooGlobalSpacing.screeYPadding;
     return GetBuilder<ReturnListController>(
       init: ReturnListController(),
       builder: (controller) => Scaffold(
@@ -27,7 +31,10 @@ class ReturnListView extends StatelessWidget {
           title: Text(LangKeys.returnList.tr),
           actions: [
             Padding(
-              padding: REdgeInsets.symmetric(vertical: 16, horizontal: 20),
+              padding: REdgeInsets.symmetric(
+                vertical: _screenXPadding,
+                horizontal: _screenYPadding,
+              ),
               child: AcnooDateFilterDropdown(
                 onChanged: ({fromDate, toDate}) {
                   controller.fromDate = fromDate;
@@ -84,7 +91,7 @@ class ReturnListView extends StatelessWidget {
                 ),
               ),
             ],
-          ).marginOnly(bottom: 12.h),
+          ).marginOnly(bottom: _screenYPadding.h),
           child: TabBarView(
             controller: controller.tabController,
             children: [
@@ -101,6 +108,7 @@ class ReturnListView extends StatelessWidget {
     BuildContext context,
     ReturnListController controller,
   ) {
+    final _screenXPadding = AcnooGlobalSpacing.screeXPadding;
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: [
@@ -109,7 +117,7 @@ class ReturnListView extends StatelessWidget {
           showFilterSuffix: false,
           controller: controller.saleSearchController,
           onChanged: (value) => controller.returnSalesPaging.refresh(),
-        ).marginSymmetric(horizontal: 16.w),
+        ).marginSymmetric(horizontal: _screenXPadding.w),
 
         // Sale Return List
         Flexible(
@@ -169,7 +177,8 @@ class ReturnListView extends StatelessWidget {
                           } else {
                             return showScaffoldToast(
                               context: context,
-                              message: LangKeys.someThingWentWrongPleaseTryAgain.tr,
+                              message:
+                                  LangKeys.someThingWentWrongPleaseTryAgain.tr,
                             );
                           }
                         },
@@ -202,6 +211,7 @@ class ReturnListView extends StatelessWidget {
     BuildContext context,
     ReturnListController controller,
   ) {
+    final _screenXPadding = AcnooGlobalSpacing.screeXPadding;
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: [
@@ -210,7 +220,7 @@ class ReturnListView extends StatelessWidget {
           showFilterSuffix: false,
           controller: controller.purchaseSearchController,
           onChanged: (value) => controller.returnPurchasePaging.refresh(),
-        ).marginSymmetric(horizontal: 16.w),
+        ).marginSymmetric(horizontal: _screenXPadding.w),
 
         // Purchase Return List
         Flexible(
