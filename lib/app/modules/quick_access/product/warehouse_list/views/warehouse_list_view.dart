@@ -584,6 +584,7 @@ class __StockTransferList extends StatelessWidget {
                     _ => null,
                   },
                   onPrint: () async {
+                    /*
                     final _path = await controller.handleGeneratingInvoice(
                       item,
                     );
@@ -594,10 +595,13 @@ class __StockTransferList extends StatelessWidget {
                             LangKeys.unableToGenerateInvoicePleaseTryAgain.tr,
                       );
                     }
-
+                    */
                     await Get.toNamed(
                       '/invoice-print-setting',
-                      arguments: {'pdfPath': _path},
+                      arguments: {
+                        // 'pdfPath': _path,
+                        'invoiceData': item,
+                      },
                     );
                   },
                   onShare: () async {

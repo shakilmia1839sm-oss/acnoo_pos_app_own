@@ -103,6 +103,7 @@ class AcnooA4PrintPreview extends StatelessWidget {
                   __A4ItemsWrapperWithCredit(
                     controller: controller,
                   ),
+                _ => const SizedBox.shrink(),
               },
               Gap(_size.width * (0.024 * 4)),
 

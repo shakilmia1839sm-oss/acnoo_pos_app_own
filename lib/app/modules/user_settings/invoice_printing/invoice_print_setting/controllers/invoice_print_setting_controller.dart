@@ -18,6 +18,8 @@ import '../../../../../data/invoice_print_model.dart' as settings;
 import '../../../../../data/products/purchase/purchase_list_model.dart';
 import '../../../../../data/products/purchase/purchase_return_list_model.dart'
     as prlm;
+import '../../../../../data/products/warehouse/stock_transfer_list_model.dart'
+    as stlm;
 import '../../../../../data/user_info/user_info_model.dart';
 import '../../../../../data/user_info/user_info_repo.dart';
 import '../../../../../widgets/common_widgets.dart';
@@ -79,6 +81,8 @@ class InvoicePrintSettingController extends GetxController {
   prlm.PurchaseReturn? purchaseReturnInvoice;
   DueInvoice? dueInvoice;
   List<DueInvoice?>? multiDueInvoice;
+  stlm.StockTransfer? stockTransferInvoice;
+
   AcnooInvoiceType invoiceType = AcnooInvoiceType.SALE;
 
   String? pdfPath;
@@ -108,6 +112,9 @@ class InvoicePrintSettingController extends GetxController {
       } else if (_data is prlm.PurchaseReturn) {
         purchaseReturnInvoice = _data;
         invoiceType = AcnooInvoiceType.PURCHASERETURN;
+      } else if (_data is stlm.StockTransfer) {
+        stockTransferInvoice = _data;
+        invoiceType = AcnooInvoiceType.STOCKTRANSFER;
       }
     }
   }
@@ -120,7 +127,8 @@ class InvoicePrintSettingController extends GetxController {
         purchaseInvoice == null &&
         dueInvoice == null &&
         purchaseReturnInvoice == null &&
-        multiDueInvoice == null) {
+        multiDueInvoice == null &&
+        stockTransferInvoice == null) {
       return null;
     }
 
@@ -145,30 +153,39 @@ class InvoicePrintSettingController extends GetxController {
                 ),
                 settingsModel: businessSettings.invoicePrintSettingsModel(),
               )
-            : await InvoicePDFGenerator.generateInvoicePDF(
-                invoiceModel: switch (invoiceType) {
-                  AcnooInvoiceType.SALE => imh.convertToInvoiceModel(
+            : invoiceType == AcnooInvoiceType.STOCKTRANSFER
+                ? await InvoicePDFGenerator.generateStockTransferInvoice(
+                    invoiceModel: imh.convertTransferInvoiceModel(
                       userInfo!,
-                      saleData: saleInvoice,
+                      transferData: stockTransferInvoice,
                     ),
-                  AcnooInvoiceType.SALERETURN => imh.convertToInvoiceModel(
-                      userInfo!,
-                      saleReturn: saleReturnInvoice,
+                    settingsModel: businessSettings.invoicePrintSettingsModel(),
+                  )
+                : await InvoicePDFGenerator.generateInvoicePDF(
+                    invoiceModel: switch (invoiceType) {
+                      AcnooInvoiceType.SALE => imh.convertToInvoiceModel(
+                          userInfo!,
+                          saleData: saleInvoice,
+                        ),
+                      AcnooInvoiceType.SALERETURN => imh.convertToInvoiceModel(
+                          userInfo!,
+                          saleReturn: saleReturnInvoice,
+                        ),
+                      AcnooInvoiceType.PURCHASE => imh.convertToInvoiceModel(
+                          userInfo!,
+                          purchaseData: purchaseInvoice,
+                        ),
+                      AcnooInvoiceType.PURCHASERETURN =>
+                        imh.convertToInvoiceModel(
+                          userInfo!,
+                          purchaseReturn: purchaseReturnInvoice,
+                        ),
+                      _ => null,
+                    },
+                    settingsModel: businessSettings.invoicePrintSettingsModel(
+                      showItemDiscount: _hasItemDiscount,
                     ),
-                  AcnooInvoiceType.PURCHASE => imh.convertToInvoiceModel(
-                      userInfo!,
-                      purchaseData: purchaseInvoice,
-                    ),
-                  AcnooInvoiceType.PURCHASERETURN => imh.convertToInvoiceModel(
-                      userInfo!,
-                      purchaseReturn: purchaseReturnInvoice,
-                    ),
-                  _ => null,
-                },
-                settingsModel: businessSettings.invoicePrintSettingsModel(
-                  showItemDiscount: _hasItemDiscount,
-                ),
-              );
+                  );
       },
       loadingWidget: AcnooLoadingWidget(),
     );
@@ -265,8 +282,18 @@ class InvoicePrintSettingController extends GetxController {
           userInfo!,
           dueInvoice: multiDueInvoice,
         ),
+      AcnooInvoiceType.STOCKTRANSFER => imh.convertTransferInvoiceModel(
+          userInfo!,
+        )
     };
   }
 }
 
-enum AcnooInvoiceType { SALE, PURCHASE, DUE, SALERETURN, PURCHASERETURN }
+enum AcnooInvoiceType {
+  SALE,
+  PURCHASE,
+  DUE,
+  SALERETURN,
+  PURCHASERETURN,
+  STOCKTRANSFER
+}

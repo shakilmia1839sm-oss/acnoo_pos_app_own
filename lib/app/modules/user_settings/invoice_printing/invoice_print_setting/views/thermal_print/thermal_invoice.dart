@@ -53,6 +53,28 @@ class AcnooThermalPrintPreview extends StatelessWidget {
                 paymentType: _getInvoiceInfo()['paymentType'],
                 salesBy: _getInvoiceInfo()['salesBy'],
                 invoiceType: controller.invoiceType,
+                fromWarehouse: controller.stockTransferInvoice == null
+                    ? null
+                    : {
+                        "Name": controller
+                                .stockTransferInvoice?.fromWarehouse?.name ??
+                            "In-House",
+                        "Mobile": controller
+                            .stockTransferInvoice?.fromWarehouse?.phone,
+                        "Address": controller
+                            .stockTransferInvoice?.fromWarehouse?.address,
+                      },
+                toWarehouse: controller.stockTransferInvoice == null
+                    ? null
+                    : {
+                        "Name": controller
+                                .stockTransferInvoice?.toWarehouse?.name ??
+                            'In-House',
+                        "Mobile":
+                            controller.stockTransferInvoice?.toWarehouse?.phone,
+                        "Address": controller
+                            .stockTransferInvoice?.toWarehouse?.address,
+                      },
               ),
 
               // Invoice Items & Amount Calculations
@@ -71,8 +93,10 @@ class AcnooThermalPrintPreview extends StatelessWidget {
                 AcnooInvoiceType.SALE ||
                 AcnooInvoiceType.PURCHASE ||
                 AcnooInvoiceType.SALERETURN ||
-                AcnooInvoiceType.PURCHASERETURN =>
+                AcnooInvoiceType.PURCHASERETURN ||
+                AcnooInvoiceType.STOCKTRANSFER =>
                   __THInvoiceItems(
+                    invoiceType: controller.invoiceType,
                     itemNames: _getItemInfo().$1,
                     itemQuantities: _getItemInfo().$2,
                     itemPrices: _getItemInfo().$3,
@@ -108,6 +132,10 @@ class AcnooThermalPrintPreview extends StatelessWidget {
                         controller.saleReturnInvoice?.paidDue ??
                         controller.purchaseReturnInvoice?.paidDue ??
                         0,
+                    totalStockTransferQty:
+                        controller.stockTransferInvoice?.quantity ?? 0,
+                    totalStockTransferValue:
+                        controller.stockTransferInvoice?.amount ?? 0,
                   ),
               },
 
@@ -150,6 +178,7 @@ class AcnooThermalPrintPreview extends StatelessWidget {
         controller.purchaseReturnInvoice?.party?.name ?? 'N/A',
       AcnooInvoiceType.DUE =>
         controller.multiDueInvoice?.firstOrNull?.party?.name,
+      _ => 'N/A',
     };
     _info['customerName'] = _customerName;
 
@@ -163,6 +192,7 @@ class AcnooThermalPrintPreview extends StatelessWidget {
         controller.purchaseReturnInvoice?.party?.phone ?? 'N/A',
       AcnooInvoiceType.DUE =>
         controller.multiDueInvoice?.firstOrNull?.party?.phone,
+      _ => 'N/A',
     };
     _info['customerMobile'] = _customerMobile;
 
@@ -187,6 +217,7 @@ class AcnooThermalPrintPreview extends StatelessWidget {
           controller.dueInvoice?.prefix,
           controller.dueInvoice?.invoice,
         ),
+      _ => 'N/A',
     };
     _info['invoiceNumber'] = _invocieNumber;
 
@@ -201,6 +232,7 @@ class AcnooThermalPrintPreview extends StatelessWidget {
               controller.purchaseReturnInvoice?.returnDate,
             AcnooInvoiceType.DUE =>
               controller.multiDueInvoice?.firstOrNull?.collectDate,
+            _ => null,
           } ??
           DateTime.now(),
     );
@@ -214,6 +246,7 @@ class AcnooThermalPrintPreview extends StatelessWidget {
         AcnooInvoiceType.PURCHASERETURN =>
           controller.purchaseReturnInvoice?.paymentBy,
         AcnooInvoiceType.DUE => controller.dueInvoice?.paymentTypeId,
+        _ => null,
       },
     );
     _info['paymentType'] = _paymentType;
@@ -228,6 +261,7 @@ class AcnooThermalPrintPreview extends StatelessWidget {
         controller.purchaseReturnInvoice?.user?.name ?? 'N/A',
       AcnooInvoiceType.DUE =>
         controller.multiDueInvoice?.firstOrNull?.user?.name,
+      _ => 'N/A',
     };
     _info['salesBy'] = _salesBy;
 
@@ -329,6 +363,23 @@ class AcnooThermalPrintPreview extends StatelessWidget {
         }
         break;
 
+      case AcnooInvoiceType.STOCKTRANSFER:
+        {
+          controller.stockTransferInvoice?.stockTransferDetails?.forEach(
+            (item) {
+              final _name = item.fromStock?.product?.name;
+              final _qty = item.quantity ?? 0;
+              final _price = item.purchasePrice ?? 0;
+              final _stockValue = (_qty * _price);
+
+              _names.add(_name);
+              _quantities.add(_qty);
+              _prices.add(_price);
+              _amounts.add(_stockValue);
+            },
+          );
+        }
+        break;
       default:
     }
 
@@ -490,6 +541,8 @@ class __THInvoiceHeader extends StatelessWidget {
     this.paymentType,
     this.salesBy,
     this.invoiceType,
+    this.fromWarehouse,
+    this.toWarehouse,
   });
 
   final String? invoiceNumber;
@@ -500,6 +553,8 @@ class __THInvoiceHeader extends StatelessWidget {
   final String? paymentType;
   final String? salesBy;
   final AcnooInvoiceType? invoiceType;
+  final Map<String, dynamic>? fromWarehouse;
+  final Map<String, dynamic>? toWarehouse;
 
   @override
   Widget build(BuildContext context) {
@@ -518,6 +573,7 @@ class __THInvoiceHeader extends StatelessWidget {
         _ => 'Sales By',
       }: salesBy,
     };
+
     return LayoutBuilder(
       builder: (context, constraints) {
         final _size = constraints.biggest;
@@ -546,13 +602,70 @@ class __THInvoiceHeader extends StatelessWidget {
                 ),
               ).marginOnly(bottom: _size.width * 0.016),
 
-              ..._invoiceInfo.entries.map(
-                (e) => __infoRow(
-                  context,
-                  key: e.key,
-                  value: e.value ?? 'N/A',
+              if (invoiceType != AcnooInvoiceType.STOCKTRANSFER)
+                ..._invoiceInfo.entries.map(
+                  (e) => __infoRow(
+                    context,
+                    key: e.key,
+                    value: e.value ?? 'N/A',
+                  ),
                 ),
-              )
+
+              if (invoiceType == AcnooInvoiceType.STOCKTRANSFER &&
+                  (fromWarehouse != null && toWarehouse != null))
+                Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Expanded(
+                      flex: 6,
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            'From',
+                            style:
+                                Theme.of(context).textTheme.bodyLarge?.copyWith(
+                                      fontWeight: FontWeight.w600,
+                                    ),
+                          ),
+                          const RSizedBox(height: 4),
+                          ...fromWarehouse!.entries.map(
+                            (from) => __infoRow(
+                              context,
+                              key: from.key,
+                              value: from.value?.toString() ?? 'N/A',
+                            ),
+                          )
+                        ],
+                      ),
+                    ),
+                    const Spacer(flex: 3),
+                    Expanded(
+                      flex: 6,
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            'To',
+                            style:
+                                Theme.of(context).textTheme.bodyLarge?.copyWith(
+                                      fontWeight: FontWeight.w600,
+                                    ),
+                          ),
+                          const RSizedBox(height: 4),
+                          ...toWarehouse!.entries.map(
+                            (to) => __infoRow(
+                              context,
+                              key: to.key,
+                              value: to.value?.toString() ?? 'N/A',
+                            ),
+                          )
+                        ],
+                      ),
+                    ),
+                  ],
+                )
             ],
           ),
         );
@@ -580,6 +693,7 @@ class __THInvoiceHeader extends StatelessWidget {
       builder: (context, constraints) {
         final _size = constraints.biggest;
         return Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             SizedBox(
               width: _size.width * 0.35,
@@ -588,7 +702,7 @@ class __THInvoiceHeader extends StatelessWidget {
                 style: _labelStyle,
               ),
             ),
-            FractionallySizedBox(
+            Flexible(
               child: Text(
                 ":  ${value}",
                 style: _valueStyle,
@@ -604,6 +718,7 @@ class __THInvoiceHeader extends StatelessWidget {
 class __THInvoiceItems extends StatelessWidget {
   const __THInvoiceItems({
     super.key,
+    required this.invoiceType,
     required this.itemNames,
     required this.itemQuantities,
     required this.itemPrices,
@@ -616,7 +731,11 @@ class __THInvoiceItems extends StatelessWidget {
     this.invoicePaid = 0,
     this.previousDue = 0,
     this.invoiceDue = 0,
+    this.totalStockTransferQty = 0,
+    this.totalStockTransferValue = 0,
   });
+
+  final AcnooInvoiceType invoiceType;
 
   final List<String?> itemNames;
   final List<int> itemQuantities;
@@ -631,6 +750,8 @@ class __THInvoiceItems extends StatelessWidget {
   final num invoicePaid;
   final num previousDue;
   final num invoiceDue;
+  final num totalStockTransferQty;
+  final num totalStockTransferValue;
 
   TextStyle? _headerStyle(BuildContext context) =>
       Theme.of(context).textTheme.bodyMedium?.copyWith(
@@ -734,89 +855,118 @@ class __THInvoiceItems extends StatelessWidget {
 
             //----------------Calculations----------------//
             // Subtotal
-            __infoRow(
-              context,
-              key: 'Sub-Total',
-              value: invoiceSubtotal,
-              labelStyle: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                    fontSize: 14,
-                    fontWeight: FontWeight.w500,
+
+            if (invoiceType != AcnooInvoiceType.STOCKTRANSFER)
+              Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  __infoRow(
+                    context,
+                    key: 'Sub-Total',
+                    value: invoiceSubtotal,
+                    labelStyle:
+                        Theme.of(context).textTheme.bodyMedium?.copyWith(
+                              fontSize: 14,
+                              fontWeight: FontWeight.w500,
+                            ),
+                    valueStyle:
+                        Theme.of(context).textTheme.bodyMedium?.copyWith(
+                              fontSize: 14,
+                              fontWeight: FontWeight.w500,
+                            ),
+                  ).marginOnly(bottom: _size.width * 0.016),
+
+                  // Discount Amount
+                  __infoRow(
+                    context,
+                    key: 'Discount',
+                    value: invoiceDiscount,
+                  ).marginOnly(bottom: _size.width * 0.016),
+
+                  // VAT Amount
+                  __infoRow(
+                    context,
+                    key: 'Added VAT',
+                    value: invoiceVAT,
+                  ).marginOnly(bottom: _size.width * 0.016),
+
+                  // Service/Shipping Charge
+                  __infoRow(
+                    context,
+                    key: 'Added Service Charges',
+                    value: invoiceServiceCharge,
                   ),
-              valueStyle: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                    fontSize: 14,
-                    fontWeight: FontWeight.w500,
+                  AcnooDashedDivider(
+                    dashColor: AcnooAppColors.kParagraphColor,
                   ),
-            ).marginOnly(bottom: _size.width * 0.016),
 
-            // Discount Amount
-            __infoRow(
-              context,
-              key: 'Discount',
-              value: invoiceDiscount,
-            ).marginOnly(bottom: _size.width * 0.016),
+                  // Grand Total Amount
+                  __infoRow(
+                    context,
+                    key: 'Total Amount',
+                    value: invoiceGrandTotal,
+                    labelStyle:
+                        Theme.of(context).textTheme.bodyMedium?.copyWith(
+                              fontSize: 14,
+                              fontWeight: FontWeight.w600,
+                            ),
+                    valueStyle:
+                        Theme.of(context).textTheme.bodyMedium?.copyWith(
+                              fontSize: 14,
+                              fontWeight: FontWeight.w600,
+                            ),
+                  ).marginOnly(bottom: _size.width * 0.016),
 
-            // VAT Amount
-            __infoRow(
-              context,
-              key: 'Added VAT',
-              value: invoiceVAT,
-            ).marginOnly(bottom: _size.width * 0.016),
+                  // Receive Amount
+                  __infoRow(
+                    context,
+                    key: 'Receive Amount',
+                    value: invoicePaid,
+                  ).marginOnly(bottom: _size.width * 0.016),
 
-            // Service/Shipping Charge
-            __infoRow(
-              context,
-              key: 'Added Service Charges',
-              value: invoiceServiceCharge,
-            ),
-            AcnooDashedDivider(
-              dashColor: AcnooAppColors.kParagraphColor,
-            ),
+                  // Previous Due
+                  __infoRow(
+                    context,
+                    key: 'Previous Due',
+                    value: previousDue,
+                  ).marginOnly(bottom: _size.width * 0.016),
 
-            // Grand Total Amount
-            __infoRow(
-              context,
-              key: 'Total Amount',
-              value: invoiceGrandTotal,
-              labelStyle: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                    fontSize: 14,
-                    fontWeight: FontWeight.w600,
+                  AcnooDashedDivider(dashColor: AcnooAppColors.kParagraphColor),
+
+                  // Current Due Amount
+                  __infoRow(
+                    context,
+                    key: 'Current Due Amount',
+                    value: invoiceDue,
+                    labelStyle:
+                        Theme.of(context).textTheme.bodyMedium?.copyWith(
+                              fontSize: 14,
+                              fontWeight: FontWeight.w600,
+                            ),
+                    valueStyle:
+                        Theme.of(context).textTheme.bodyMedium?.copyWith(
+                              fontSize: 14,
+                              fontWeight: FontWeight.w600,
+                            ),
+                  ).marginOnly(bottom: _size.width * 0.016),
+                ],
+              ),
+
+            if (invoiceType == AcnooInvoiceType.STOCKTRANSFER)
+              Column(
+                children: [
+                  __infoRow(
+                    context,
+                    key: 'Total Qty',
+                    value: totalStockTransferQty,
                   ),
-              valueStyle: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                    fontSize: 14,
-                    fontWeight: FontWeight.w600,
-                  ),
-            ).marginOnly(bottom: _size.width * 0.016),
-
-            // Receive Amount
-            __infoRow(
-              context,
-              key: 'Receive Amount',
-              value: invoicePaid,
-            ).marginOnly(bottom: _size.width * 0.016),
-
-            // Previous Due
-            __infoRow(
-              context,
-              key: 'Previous Due',
-              value: previousDue,
-            ).marginOnly(bottom: _size.width * 0.016),
-
-            AcnooDashedDivider(dashColor: AcnooAppColors.kParagraphColor),
-
-            // Current Due Amount
-            __infoRow(
-              context,
-              key: 'Current Due Amount',
-              value: invoiceDue,
-              labelStyle: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                    fontSize: 14,
-                    fontWeight: FontWeight.w600,
-                  ),
-              valueStyle: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                    fontSize: 14,
-                    fontWeight: FontWeight.w600,
-                  ),
-            ).marginOnly(bottom: _size.width * 0.016),
+                  __infoRow(
+                    context,
+                    key: 'Total Stock Value',
+                    value: totalStockTransferValue,
+                  )
+                ],
+              ),
 
             //----------------Calculations----------------//
           ],
