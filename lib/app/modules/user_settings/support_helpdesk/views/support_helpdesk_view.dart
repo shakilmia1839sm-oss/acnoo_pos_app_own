@@ -47,7 +47,7 @@ class SupportHelpdeskView extends StatelessWidget {
               ),
             ),
             child: controller.isLoading.value
-                ? Center(child: CircularProgressIndicator())
+                ? const Center(child: CircularProgressIndicator())
                 : TabBarView(
                     children: [
                       __TutorialsTab(tutorialList: controller.tutorialList),
@@ -67,75 +67,73 @@ class __FAQListTab extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return LayoutBuilder(
-      builder: (context, constraints) {
-        // final _size = constraints.biggest;
+    final _screenXPadding = AcnooGlobalSpacing.screeXPadding;
+    final _screenYPadding = AcnooGlobalSpacing.screeYPadding;
+    return SingleChildScrollView(
+      padding: REdgeInsets.symmetric(
+        horizontal: _screenXPadding,
+        vertical: _screenYPadding,
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            'FAQ',
+            style: Theme.of(context).textTheme.bodyLarge?.copyWith(
+                  fontWeight: FontWeight.w600,
+                ),
+          ).marginOnly(bottom: 16.h),
 
-        return SingleChildScrollView(
-          padding: REdgeInsets.symmetric(horizontal: 20, vertical: 16),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                'FAQ',
-                style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                      fontWeight: FontWeight.w600,
+          // FAQ List
+          ...faqList
+              .map(
+                (faqs) => Padding(
+                  padding: REdgeInsets.only(bottom: 16),
+                  child: Container(
+                    padding: REdgeInsets.all(12),
+                    decoration: BoxDecoration(
+                      border: Border.all(color: AcnooAppColors.kLine),
+                      borderRadius: BorderRadius.circular(8),
                     ),
-              ).marginOnly(bottom: 16.h),
-
-              // FAQ List
-              ...faqList
-                  .map(
-                    (faqs) => Padding(
-                      padding: REdgeInsets.only(bottom: 16),
-                      child: Container(
-                        padding: REdgeInsets.all(12),
-                        decoration: BoxDecoration(
-                          border: Border.all(color: AcnooAppColors.kLine),
-                          borderRadius: BorderRadius.circular(8),
+                    child: ExpansionWidget(
+                      titleBuilder: (animationValue, easeInValue, isExpanded,
+                              toggleFunction) =>
+                          InkWell(
+                        onTap: () => toggleFunction(animated: true),
+                        child: Row(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Expanded(
+                              child: Text(
+                                faqs.question ?? '',
+                                style: AcnooTextStyle.kSubtitleText.copyWith(
+                                  fontSize: 14.sp,
+                                  fontWeight: FontWeight.w500,
+                                ),
+                              ),
+                            ),
+                            Icon(
+                              isExpanded
+                                  ? UniconsLine.angle_up
+                                  : UniconsLine.angle_down,
+                            ),
+                          ],
                         ),
-                        child: ExpansionWidget(
-                          titleBuilder: (animationValue, easeInValue,
-                                  isExpanded, toggleFunction) =>
-                              InkWell(
-                            onTap: () => toggleFunction(animated: true),
-                            child: Row(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Expanded(
-                                  child: Text(
-                                    faqs.question ?? '',
-                                    style:
-                                        AcnooTextStyle.kSubtitleText.copyWith(
-                                      fontSize: 14.sp,
-                                      fontWeight: FontWeight.w500,
-                                    ),
-                                  ),
-                                ),
-                                Icon(
-                                  isExpanded
-                                      ? UniconsLine.angle_up
-                                      : UniconsLine.angle_down,
-                                ),
-                              ],
-                            ),
-                          ),
-                          content: Text(
-                            faqs.answer ?? '',
-                            style: AcnooTextStyle.kSubtitleText.copyWith(
-                              fontSize: 13.sp,
-                              color: AcnooAppColors.kParagraphColor,
-                            ),
-                          ),
+                      ),
+                      content: Text(
+                        faqs.answer ?? '',
+                        style: AcnooTextStyle.kSubtitleText.copyWith(
+                          fontSize: 13.sp,
+                          color: AcnooAppColors.kParagraphColor,
                         ),
                       ),
                     ),
-                  )
-                  .toList()
-            ],
-          ),
-        );
-      },
+                  ),
+                ),
+              )
+              .toList()
+        ],
+      ),
     );
   }
 }
@@ -147,35 +145,34 @@ class __TutorialsTab extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return LayoutBuilder(
-      builder: (context, constraints) {
-        // final _size = constraints.biggest;
+    final _screenXPadding = AcnooGlobalSpacing.screeXPadding;
+    final _screenYPadding = AcnooGlobalSpacing.screeYPadding;
+    return tutorialList.isEmpty
+        ? const AcnooEmptyScreen(yourMsg: 'No data found')
+        : ListView.builder(
+            shrinkWrap: true,
+            addAutomaticKeepAlives: false,
+            padding: REdgeInsets.symmetric(
+              horizontal: _screenXPadding,
+              vertical: _screenYPadding,
+            ),
+            itemCount: tutorialList.length,
+            itemBuilder: (context, index) {
+              final _tutorial = tutorialList[index];
 
-        return tutorialList.isEmpty
-            ? AcnooEmptyScreen(yourMsg: 'No data found')
-            : ListView.builder(
-                shrinkWrap: true,
-                addAutomaticKeepAlives: false,
-                padding: REdgeInsets.symmetric(horizontal: 20, vertical: 16),
-                itemCount: tutorialList.length,
-                itemBuilder: (context, index) {
-                  final _tutorial = tutorialList[index];
-
-                  return InkWell(
-                    onTap: () => showAdaptiveDialog(
-                      context: context,
-                      builder: (popupContext) => TutorialVideoPlayer(
-                        videoId: _tutorial.video!,
-                      ),
-                    ),
-                    child: __buildTutorialCard(context, _tutorial).marginOnly(
-                      bottom: 24.h,
-                    ),
-                  );
-                },
+              return InkWell(
+                onTap: () => showAdaptiveDialog(
+                  context: context,
+                  builder: (popupContext) => TutorialVideoPlayer(
+                    videoId: _tutorial.video!,
+                  ),
+                ),
+                child: __buildTutorialCard(context, _tutorial).marginOnly(
+                  bottom: 24.h,
+                ),
               );
-      },
-    );
+            },
+          );
   }
 
   Widget __buildTutorialCard(BuildContext context, tutorial.Datum data) {
@@ -242,14 +239,14 @@ class _TutorialVideoPlayerState extends State<TutorialVideoPlayer> {
                 AcnooUtils.changeDeviceOrientation(context);
                 Navigator.pop(context);
               },
-              iconSize: 24.sp,
+              iconSize: 16.sp,
               icon: Container(
                 alignment: Alignment.center,
                 decoration: BoxDecoration(
                   shape: BoxShape.circle,
                   color: AcnooAppColors.kWhite,
                 ),
-                child: Icon(Icons.close),
+                child: Icon(Icons.close, size: 18.sp),
               ),
             )
           ],
