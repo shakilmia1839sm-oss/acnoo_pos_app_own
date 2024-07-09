@@ -277,7 +277,7 @@ abstract class LangKeys {
   static const retailer = "Retailer";
   static const wholeSeller = "Wholesaler";
   static const partyId = "partyId";
-  static const partyName = "partyName";
+  static const partyName = "Party Name";
   static const due = "Due";
   static const advance = "Advance";
   static const ledgerListReport = "Ledger List Report";
@@ -712,7 +712,8 @@ abstract class LangKeys {
   static const profilePictureOptional = "Profile Picture (Optional)";
   static const companyOrShopName = "Company/Shop Name";
   static const enterCompanyOrShopName = "Enter company or shop name";
-  static const pleaseEnterCompanyOrShopName = "Please enter company or business name";
+  static const pleaseEnterCompanyOrShopName =
+      "Please enter company or business name";
   static const shopOwnerName = "Shop Owner Name";
   static const enterShopOwnerName = "Enter Shop Owner Name";
   static const enterShopAddress = "Enter shop address";
