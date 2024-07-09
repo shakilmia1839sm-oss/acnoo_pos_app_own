@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:percent_indicator/circular_percent_indicator.dart';
 
+import '../../../../../../services/language/lang_keys.dart';
 import '../../../../../../core/helpers/extensions.dart';
 import '../../../../../data/user_info/subscriptions/plan_history_model.dart'
     as plan;
@@ -21,7 +22,7 @@ class YourPackageView extends StatelessWidget {
           final _size = constraints.biggest;
 
           return Scaffold(
-            appBar: AppBar(title: const Text('Your Package')),
+            appBar: AppBar(title:  Text(LangKeys.yourPackage.tr)),
             body: AcnooScaffoldContainer(
               child: controller.isLoading
                   ? Center(child: CircularProgressIndicator.adaptive())
