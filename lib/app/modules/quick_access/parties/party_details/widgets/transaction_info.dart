@@ -317,6 +317,7 @@ class TransactionOverviewCard extends StatelessWidget {
     final _screenXPadding = AcnooGlobalSpacing.screeXPadding;
     // final _screenYPadding = AcnooGlobalSpacing.screeYPadding;
     return Material(
+      color: Colors.transparent,
       child: InkWell(
         onTap: onTap,
         child: Container(
