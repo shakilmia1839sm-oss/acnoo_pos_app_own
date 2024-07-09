@@ -178,6 +178,7 @@ class ReturnSalesReportView extends StatelessWidget {
                         DefaultTransactionAction(
                           showDotMenu: false,
                           onPrint: () async {
+                            /*
                             final _path =
                                 await controller.handleGeneratingInvoice(item);
 
@@ -188,9 +189,14 @@ class ReturnSalesReportView extends StatelessWidget {
                                     .unableToGeneratePdfPleaseTryAgain.tr,
                               );
                             }
+                            */
                             await Get.toNamed(
                               '/invoice-print-setting',
-                              arguments: {'pdfPath': _path},
+                              arguments: {
+                                // 'pdfPath': _path,
+                                // 'force_pdf': true,
+                                'invoiceData': item
+                              },
                             );
                           },
                           onShare: () async {
