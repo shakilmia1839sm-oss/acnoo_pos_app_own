@@ -182,6 +182,8 @@ class InvoicePrintSettingController extends GetxController {
   @override
   void onInit() {
     fromTransaction = Get.arguments?['fromTransaction'] ?? true;
+    final _pdfPath = Get.arguments?['pdfPath'];
+
     businessSettings.cloudSettings?.invoicePrintSettings
         ?.toJson()
         .forEach((key, value) {
@@ -193,7 +195,6 @@ class InvoicePrintSettingController extends GetxController {
         drawerSettings['printer_settings']?['default_preview'] ?? 'A4';
 
     if (fromTransaction) {
-      final _pdfPath = Get.arguments?['pdfPath'];
       if (_pdfPath != null && _pdfPath is String && _pdfPath.isNotEmpty) {
         pdfPath = _pdfPath;
       } else {

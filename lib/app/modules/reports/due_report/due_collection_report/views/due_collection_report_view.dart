@@ -1,10 +1,10 @@
-import 'package:electronics_pos/services/language/lang_keys.dart';
 import 'package:flutter/material.dart';
 
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:share_plus/share_plus.dart';
 
+import '../../../../../../services/language/lang_keys.dart';
 import '../../../../../widgets/common_widgets.dart';
 import '../../../../../widgets/constants.dart';
 import '../../../../../widgets/empty_view.dart';
@@ -210,7 +210,10 @@ class DueCollectionReportView extends StatelessWidget {
                                 }
                                 await Get.toNamed(
                                   '/invoice-print-setting',
-                                  arguments: {'pdfPath': _path},
+                                  arguments: {
+                                    'pdfPath': _path,
+                                    'force_pdf': true,
+                                  },
                                 );
                               },
                               onShare: () async {

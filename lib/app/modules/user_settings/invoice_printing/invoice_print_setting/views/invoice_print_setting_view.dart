@@ -15,7 +15,6 @@ import '../../../../../../core/helpers/extensions.dart';
 import '../../../../../../core/invoice_model_handler/invoice_model_handler.dart'
     as imh;
 import '../../../../../../services/printing_templates/thermal_printing_samples.dart';
-import '../../../../../data/business/sales/sale/return_sales_model.dart' as rsm;
 import '../../../../../data/user_info/user_info_model.dart';
 import '../../../../../widgets/common_widgets.dart';
 import '../../../../../widgets/constants.dart';
@@ -35,12 +34,20 @@ class InvoicePrintSettingView extends StatelessWidget {
   const InvoicePrintSettingView({super.key});
   @override
   Widget build(BuildContext context) {
+    final _forcePdf = (Get.arguments?['force_pdf'] as bool?) ?? false;
+
     return GetBuilder<InvoicePrintSettingController>(
       init: InvoicePrintSettingController(),
       builder: (controller) => Scaffold(
         key: controller.scaffoldKey,
         appBar: AppBar(
-          title: Text(controller.fromTransaction ? 'Invoice' : 'Preview'),
+          title: Text(
+            controller.fromTransaction
+                ? _forcePdf
+                    ? 'PDF Preview'
+                    : 'Invoice'
+                : 'Preview',
+          ),
           actions: [
             /* Visibility(
               visible: !controller.fromTransaction,
@@ -236,12 +243,15 @@ class InvoicePrintSettingView extends StatelessWidget {
         body: AcnooScaffoldContainer(
           child: controller.isLoading.value
               ? SizedBox.shrink()
-              : switch (controller.defaultPreview) {
-                  "A4" =>
-                    _getA4Preview(controller, !controller.fromTransaction),
-                  "THERMAL" => AcnooThermalPrintPreview(controller: controller),
-                  _ => AcnooThermalPrintPreview(controller: controller),
-                },
+              : _forcePdf
+                  ? _getA4Preview(controller, !controller.fromTransaction)
+                  : switch (controller.defaultPreview) {
+                      "A4" =>
+                        _getA4Preview(controller, !controller.fromTransaction),
+                      "THERMAL" =>
+                        AcnooThermalPrintPreview(controller: controller),
+                      _ => AcnooThermalPrintPreview(controller: controller),
+                    },
         ),
       ),
     );
