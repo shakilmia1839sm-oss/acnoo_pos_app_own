@@ -1,7 +1,8 @@
-import 'package:electronics_pos/services/language/lang_keys.dart';
 import 'package:flutter/widgets.dart';
+
 import 'package:get/get.dart';
 
+import '../../../../../../../../services/language/lang_keys.dart';
 import '../../../../../../../data/products/warehouse/warehouse_model.dart'
     as wm;
 import '../../../../../../../data/products/warehouse/warehouse_repo.dart';
@@ -30,12 +31,12 @@ class AddWarehouseController extends GetxController {
 
   final GlobalKey<FormState> formKey = GlobalKey<FormState>();
   //---------Text Editing Controller---------//
-  final TextEditingController nameController = TextEditingController();
-  final TextEditingController phoneController = TextEditingController();
-  final TextEditingController emailController = TextEditingController();
-  final TextEditingController addressController = TextEditingController();
-  final TextEditingController cityController = TextEditingController();
-  final TextEditingController zipCodeController = TextEditingController();
+  late final nameController = TextEditingController();
+  late final phoneController = TextEditingController();
+  late final emailController = TextEditingController();
+  late final addressController = TextEditingController();
+  late final cityController = TextEditingController();
+  late final zipCodeController = TextEditingController();
 
   Future<void> addWarehouse() async {
     final _result = await Get.showOverlay(
@@ -55,12 +56,16 @@ class AddWarehouseController extends GetxController {
 
       if (statusCode != null && statusCode >= 200 && statusCode <= 299) {
         await warehouseRepo.getWarehouseList(reload: true);
-        Get.back(closeOverlays: true, result: true);
+        final _returnData = (Get.arguments != null && Get.arguments is Map)
+            ? warehouseRepo.warehouseList.firstOrNull?.id
+            : true;
+
+        Get.back(closeOverlays: true, result: _returnData);
         return;
       }
     }
 
-    showScaffoldToast(
+    return showScaffoldToast(
       context: Get.context!,
       message: _result != null
           ? (_result['message']?['message']?.toString() ??
@@ -90,12 +95,16 @@ class AddWarehouseController extends GetxController {
 
       if (statusCode != null && statusCode >= 200 && statusCode <= 299) {
         await warehouseRepo.getWarehouseList(reload: true);
-        Get.back(closeOverlays: true, result: true);
+        final _returnData = (Get.arguments != null && Get.arguments is Map)
+            ? warehouseRepo.warehouseList.firstOrNull?.id
+            : true;
+
+        Get.back(closeOverlays: true, result: _returnData);
         return;
       }
     }
 
-    showScaffoldToast(
+    return showScaffoldToast(
       context: Get.context!,
       message: _result != null
           ? (_result['message']?['message']?.toString() ??

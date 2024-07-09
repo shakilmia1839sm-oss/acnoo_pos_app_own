@@ -1,5 +1,5 @@
-import 'package:electronics_pos/app/data/business/business_settings/business_settings_repo.dart';
 import 'package:flutter/widgets.dart';
+
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 import 'package:invoice_generator/invoice_generator.dart';
@@ -8,6 +8,7 @@ import '../../../../../../core/helpers/extensions.dart';
 import '../../../../../../core/invoice_model_handler/invoice_model_handler.dart'
     as imh;
 import '../../../../../data/products/capacity/capacities_model.dart' as pdcp;
+import '../../../../../data/business/business_settings/business_settings_repo.dart';
 import '../../../../../data/products/colors/colors_model.dart' as pdc;
 import '../../../../../data/products/products/products_model.dart' as pdm;
 import '../../../../../data/products/products/products_repo.dart';
@@ -16,6 +17,7 @@ import '../../../../../data/products/sizes/sizes_model.dart' as pds;
 import '../../../../../data/products/types/types_model.dart' as pdT;
 import '../../../../../data/products/warehouse/stock_transfer_list_model.dart'
     as stlm;
+import '../../../../../data/products/warehouse/warehouse_model.dart' as wm;
 import '../../../../../data/products/warehouse/warehouse_repo.dart';
 import '../../../../../data/products/weight/weights_mode.dart' as pdw;
 import '../../../../../data/user_info/user_info_repo.dart';
@@ -36,6 +38,8 @@ class StockTransferController extends GetxController {
   final itemState = GlobalKey<FormFieldState<List<TransactionableProduct>>>();
   late final invoiceController = TextEditingController();
   late final dateController = TextEditingController();
+
+  List<wm.Warehouse> warehouseList = [];
   //---------------------Form Field Props---------------------//
 
   //---------------------Edit Mode---------------------//
@@ -55,8 +59,8 @@ class StockTransferController extends GetxController {
       dateController.text =
           DateFormat('dd/MM/yyyy').format(_data.transferDate!);
     }
-    selectedFromWarehouse(_data.fromWarehouseId);
-    selectedToWarehouse(_data.toWarehouseId);
+    selectedFromWarehouse = _data.fromWarehouseId;
+    selectedToWarehouse = _data.toWarehouseId;
     //------------Set Invoice Fields------------//
 
     //------------Retrieve Transfered Items------------//
@@ -137,8 +141,8 @@ class StockTransferController extends GetxController {
   //---------------------Edit Mode---------------------//
 
   //---------------------Stock Transfer Field---------------------//
-  Rx<int?> selectedFromWarehouse = Rx<int?>(null);
-  Rx<int?> selectedToWarehouse = Rx<int?>(null);
+  int? selectedFromWarehouse;
+  int? selectedToWarehouse;
   RxList<TransactionableProduct> selectedProducts =
       <TransactionableProduct>[].obs;
 
@@ -161,8 +165,8 @@ class StockTransferController extends GetxController {
         transferDate: dateController.text.addTimeWithDate(
           DateFormat("hh:mm:ss").format(DateTime.now()),
         ),
-        fromWarehouse: selectedFromWarehouse.value,
-        toWarehouse: selectedToWarehouse.value,
+        fromWarehouse: selectedFromWarehouse,
+        toWarehouse: selectedToWarehouse,
         totalAmount: _totalAmount,
         totalQty: _totalQty.toInt(),
         totalFreeQty: _totalFreeQty.toInt(),
@@ -183,6 +187,7 @@ class StockTransferController extends GetxController {
           if (_invoicePath != null) {
             Get.offNamed('/invoice-print-setting', arguments: {
               'pdfPath': _invoicePath,
+              'invoiceData': _invoiceModel,
             });
             return;
           }
@@ -192,7 +197,7 @@ class StockTransferController extends GetxController {
       }
     }
 
-    showScaffoldToast(
+    return showScaffoldToast(
       context: Get.context!,
       message: _result != null
           ? (_result['message']?['message']?.toString() ??
@@ -221,8 +226,8 @@ class StockTransferController extends GetxController {
         transferDate: dateController.text.addTimeWithDate(
           DateFormat("hh:mm:ss").format(DateTime.now()),
         ),
-        fromWarehouse: selectedFromWarehouse.value,
-        toWarehouse: selectedToWarehouse.value,
+        fromWarehouse: selectedFromWarehouse,
+        toWarehouse: selectedToWarehouse,
         totalAmount: _totalAmount,
         totalQty: _totalQty.toInt(),
         totalFreeQty: _totalFreeQty.toInt(),
@@ -243,6 +248,7 @@ class StockTransferController extends GetxController {
           if (_invoicePath != null) {
             Get.offNamed('/invoice-print-setting', arguments: {
               'pdfPath': _invoicePath,
+              'invoiceData': _invoiceModel,
             });
             return;
           }
@@ -253,7 +259,7 @@ class StockTransferController extends GetxController {
       }
     }
 
-    showScaffoldToast(
+    return showScaffoldToast(
       context: Get.context!,
       message: _result != null
           ? (_result['message']?['message']?.toString() ??
@@ -282,9 +288,16 @@ class StockTransferController extends GetxController {
     ]);
   }
 
+  void getWarehouse() {
+    warehouseList.clear();
+    warehouseList.addAll(warehouseRepo.warehouseList);
+    update();
+  }
+
   @override
   void onInit() async {
     isEditMode = Get.arguments?['isEditMode'] ?? false;
+    getWarehouse();
     await _checkIfEditMode(isEditMode).then((_) => update());
 
     if (!isEditMode) {

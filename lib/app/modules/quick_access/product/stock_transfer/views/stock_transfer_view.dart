@@ -121,130 +121,117 @@ class StockTransferView extends StatelessWidget {
                     // Warehouse Selection Fields
 
                     // From Warehouse
-                    ObxValue(
-                      (fromWarehouse) => DropdownButtonFormField2<int?>(
-                        hint: Text('Select Warehouse'),
-                        decoration:
-                            InputDecoration(labelText: 'From Warehouse'),
-                        style: AcnooDropdownStyle.textStyle,
-                        iconStyleData: AcnooDropdownStyle.iconStyle,
-                        buttonStyleData: AcnooDropdownStyle.buttonStyle,
-                        dropdownStyleData: AcnooDropdownStyle.dropdownStyle,
-                        menuItemStyleData: AcnooDropdownStyle.menuItemStyle,
-                        value: fromWarehouse.value,
-                        items: [
-                          //First Item
-                          AcnooDropdownStyle.firstItem<int?>(
-                            title: 'Select Warehouse',
-                            actionTitle: '+ Add New',
-                            value: -1,
-                            onTap: () async {
-                              fromWarehouse.value = null;
-                              await Get.offNamed(
-                                '/warehouse-list',
-                                //Sending blank object to trigger !=null condition on CategoryListView
-                                arguments: {},
-                              )?.then(
-                                (value) {
-                                  fromWarehouse.value = value;
-                                  controller.update();
-                                },
-                              );
-                            },
-                          ),
+                    DropdownButtonFormField2<int?>(
+                      hint: Text('Select Warehouse'),
+                      decoration: InputDecoration(labelText: 'From Warehouse'),
+                      style: AcnooDropdownStyle.textStyle,
+                      iconStyleData: AcnooDropdownStyle.iconStyle,
+                      buttonStyleData: AcnooDropdownStyle.buttonStyle,
+                      dropdownStyleData: AcnooDropdownStyle.dropdownStyle,
+                      menuItemStyleData: AcnooDropdownStyle.menuItemStyle,
+                      value: controller.selectedFromWarehouse,
+                      items: [
+                        //First Item
+                        AcnooDropdownStyle.firstItem<int?>(
+                          title: 'Select Warehouse',
+                          actionTitle: '+ Add New',
+                          value: -1,
+                          onTap: () async {
+                            controller.selectedFromWarehouse = null;
+                            await Get.offNamed(
+                              '/add-warehouse',
+                              //Sending blank object to trigger !=null condition on CategoryListView
+                              arguments: {},
+                            )?.then(
+                              (value) {
+                                controller.getWarehouse();
+                                controller.selectedFromWarehouse = value;
+                                controller.update();
+                              },
+                            );
+                          },
+                        ),
 
-                          //Warehouse List
-                          DropdownMenuItem<int?>(
-                            child: Text('In-house'),
-                            value: null,
+                        //Warehouse List
+                        DropdownMenuItem<int?>(
+                          child: Text('In-house'),
+                          value: null,
+                        ),
+                        ...controller.warehouseList.map(
+                          (_warehouse) => DropdownMenuItem<int?>(
+                            child: Text(_warehouse.name ?? 'N/A'),
+                            value: _warehouse.id,
                           ),
-                          ...List.generate(
-                            controller.warehouseRepo.warehouseList.length,
-                            (index) {
-                              final _warehouse =
-                                  controller.warehouseRepo.warehouseList[index];
-                              return DropdownMenuItem<int?>(
-                                child: Text(_warehouse.name ?? 'N/A'),
-                                value: _warehouse.id,
-                              );
-                            },
-                          ),
-                        ],
-                        onChanged: (value) {
-                          if (fromWarehouse.value != value) {
-                            controller.selectedProducts.clear();
-                          }
-                          fromWarehouse.value = value;
-                        },
-                        validator: (value) {
-                          if (value == controller.selectedToWarehouse.value) {
-                            return "Both warehouse cannot be the same";
-                          }
-                          return null;
-                        },
-                      ),
-                      controller.selectedFromWarehouse,
+                        ),
+                      ],
+                      onChanged: (value) {
+                        if (controller.selectedFromWarehouse != value) {
+                          controller.selectedProducts.clear();
+                        }
+                        controller.selectedFromWarehouse = value;
+                      },
+                      validator: (value) {
+                        if (value == controller.selectedToWarehouse) {
+                          return "Both warehouse cannot be the same";
+                        }
+                        return null;
+                      },
                     ),
+
                     const RSizedBox(height: 24),
 
                     // To Warehouse
-                    ObxValue(
-                      (toWarehouse) => DropdownButtonFormField2<int?>(
-                        hint: Text('Select Warehouse'),
-                        decoration: InputDecoration(labelText: 'To Warehouse'),
-                        style: AcnooDropdownStyle.textStyle,
-                        iconStyleData: AcnooDropdownStyle.iconStyle,
-                        buttonStyleData: AcnooDropdownStyle.buttonStyle,
-                        dropdownStyleData: AcnooDropdownStyle.dropdownStyle,
-                        menuItemStyleData: AcnooDropdownStyle.menuItemStyle,
-                        value: toWarehouse.value,
-                        items: [
-                          //First Item
-                          AcnooDropdownStyle.firstItem<int?>(
-                            title: 'Select Warehouse',
-                            actionTitle: '+ Add New',
-                            value: -1,
-                            onTap: () async {
-                              toWarehouse.value = null;
-                              await Get.offNamed(
-                                '/warehouse-list',
-                                //Sending blank object to trigger !=null condition on CategoryListView
-                                arguments: {},
-                              )?.then(
-                                (value) {
-                                  toWarehouse.value = value;
-                                  controller.update();
-                                },
-                              );
-                            },
-                          ),
+                    DropdownButtonFormField2<int?>(
+                      hint: Text('Select Warehouse'),
+                      decoration: InputDecoration(labelText: 'To Warehouse'),
+                      style: AcnooDropdownStyle.textStyle,
+                      iconStyleData: AcnooDropdownStyle.iconStyle,
+                      buttonStyleData: AcnooDropdownStyle.buttonStyle,
+                      dropdownStyleData: AcnooDropdownStyle.dropdownStyle,
+                      menuItemStyleData: AcnooDropdownStyle.menuItemStyle,
+                      value: controller.selectedToWarehouse,
+                      items: [
+                        //First Item
+                        AcnooDropdownStyle.firstItem<int?>(
+                          title: 'Select Warehouse',
+                          actionTitle: '+ Add New',
+                          value: -1,
+                          onTap: () async {
+                            controller.selectedToWarehouse = null;
+                            await Get.offNamed(
+                              '/add-warehouse',
+                              //Sending blank object to trigger !=null condition on CategoryListView
+                              arguments: {},
+                            )?.then(
+                              (value) {
+                                controller.getWarehouse();
+                                controller.selectedToWarehouse = value;
+                                controller.update();
+                              },
+                            );
+                          },
+                        ),
 
-                          //Warehouse List
-                          DropdownMenuItem<int?>(
-                            child: Text('In-house'),
-                            value: null,
+                        //Warehouse List
+                        DropdownMenuItem<int?>(
+                          child: Text('In-house'),
+                          value: null,
+                        ),
+                        ...controller.warehouseList.map(
+                          (_warehouse) => DropdownMenuItem<int?>(
+                            child: Text(_warehouse.name ?? 'N/A'),
+                            value: _warehouse.id,
                           ),
-                          ...List.generate(
-                            controller.warehouseRepo.warehouseList.length,
-                            (index) {
-                              final _warehouse =
-                                  controller.warehouseRepo.warehouseList[index];
-                              return DropdownMenuItem<int?>(
-                                child: Text(_warehouse.name ?? 'N/A'),
-                                value: _warehouse.id,
-                              );
-                            },
-                          ),
-                        ],
-                        onChanged: (value) => toWarehouse.value = value,
-                        validator: (value) {
-                          if (value == controller.selectedFromWarehouse.value) {
-                            return "Both warehouse cannot be the same";
-                          }
-                          return null;
-                        },
-                      ),
-                      controller.selectedToWarehouse,
+                        ),
+                      ],
+                      onChanged: (value) =>
+                          controller.selectedToWarehouse = value,
+                      validator: (value) {
+                        if (value == controller.selectedFromWarehouse) {
+                          return "Both warehouse cannot be the same";
+                        }
+                        return null;
+                      },
                     ),
                     const RSizedBox(height: 24),
 
@@ -362,8 +349,7 @@ class StockTransferView extends StatelessWidget {
                                                       await Get.to(
                                                         () => ItemSelector(
                                                           warehouseId: controller
-                                                              .selectedFromWarehouse
-                                                              .value,
+                                                              .selectedFromWarehouse,
                                                           addedList: controller
                                                               .selectedProducts,
                                                           isEditMode: true,
@@ -542,8 +528,7 @@ class StockTransferView extends StatelessWidget {
                         GestureDetector(
                           onTap: () async => await Get.to(
                             () => ItemSelector(
-                              warehouseId:
-                                  controller.selectedFromWarehouse.value,
+                              warehouseId: controller.selectedFromWarehouse,
                               addedList: controller.selectedProducts,
                             ),
                           )?.then((value) {
