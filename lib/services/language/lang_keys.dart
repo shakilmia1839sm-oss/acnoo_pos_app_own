@@ -776,4 +776,37 @@ abstract class LangKeys {
   static const usbDeviceNotConnected = 'USB device not connected';
   static const weCouldNotFindAnyUSBDevicePleaseCheckTheCableConnection =
       'We could not find any USB device. Please\ncheck the cable connection';
+
+  //----------------Invoice Prefix----------------//
+  static const saveChanges = 'Save Changes';
+  static const salePrefix = 'Sale Prefix';
+  static const enterSalePrefix = 'Enter sale prefix';
+  static const pleaseEnterSalePrefix = 'Please enter sale Prefix';
+
+  static const purchasePrefix = 'Purchase Prefix';
+  static const enterPurchasePrefix = 'Enter purchase prefix';
+  static const pleaseEnterPurchasePrefix = 'Please enter purchase Prefix';
+
+  static const saleDuePrefix = 'Sale Due Prefix';
+  static const enterSaleDuePrefix = 'Enter sale due prefix';
+  static const pleaseEnterSaleDuePrefix = 'Please enter sale due Prefix';
+
+  static const purchaseDuePrefix = 'Purchase Due Prefix';
+  static const enterPurchaseDuePrefix = 'Enter purchase due prefix';
+  static const pleaseEnterPurchaseDuePrefix =
+      'Please enter purchase due Prefix';
+
+  static const saleReturnPrefix = 'Sale Return Prefix';
+  static const enterSaleReturnPrefix = 'Enter sale return prefix';
+  static const pleaseEnterSaleReturnPrefix = 'Please enter sale return Prefix';
+
+  static const purchaseReturnPrefix = 'Purchase Return Prefix';
+  static const enterPurchaseReturnPrefix = 'Enter purchase return prefix';
+  static const pleaseEnterPurchaseReturnPrefix =
+      'Please enter purchase return Prefix';
+
+  static const stockTransferPrefix = 'Stock Transfer Prefix';
+  static const enterStockTransferPrefix = 'Enter stock transfer prefix';
+  static const pleaseEnterStockTransferPrefix =
+      'Please enter stock transfer Prefix';
 }

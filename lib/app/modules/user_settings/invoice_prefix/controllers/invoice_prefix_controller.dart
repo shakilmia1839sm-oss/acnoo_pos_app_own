@@ -1,6 +1,8 @@
 import 'package:flutter/widgets.dart';
+
 import 'package:get/get.dart';
 
+import '../../../../../services/language/lang_keys.dart';
 import '../../../../data/business/business_settings/business_settings_repo.dart';
 import '../../../../widgets/helper_widgets/loading_widget.dart';
 
@@ -24,7 +26,8 @@ class InvoicePrefixController extends GetxController {
 
           return null;
         } catch (error) {
-          return 'An unexpected error occurred while saving settings.';
+          return LangKeys.anUnexpectedErrorOccurredWhileSavingSettings
+              .tr; //'An unexpected error occurred while saving settings.';
         }
       },
       loadingWidget: AcnooLoadingWidget(),

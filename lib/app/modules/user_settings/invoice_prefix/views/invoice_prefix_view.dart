@@ -5,6 +5,7 @@ import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 
 import '../../../../../core/helpers/extensions.dart';
+import '../../../../../services/language/lang_keys.dart';
 import '../../../../widgets/common_widgets.dart';
 import '../../../../widgets/constants.dart';
 import '../controllers/invoice_prefix_controller.dart';
@@ -18,7 +19,7 @@ class InvoicePrefixView extends StatelessWidget {
     return GetBuilder<InvoicePrefixController>(
       builder: (controller) => Scaffold(
         appBar: AppBar(
-          title: const Text('Invoice Prefix'),
+          title: Text(LangKeys.invoicePrefix.tr),
         ),
         bottomNavigationBar: Container(
           padding: REdgeInsets.symmetric(
@@ -40,7 +41,10 @@ class InvoicePrefixView extends StatelessWidget {
               }
             },
             style: AcnooButtonStyle.kPrimaryTextButton,
-            child: Text('Save Change'),
+            child: Text(
+              // 'Save Change',
+              LangKeys.saveChanges.tr,
+            ),
           ),
         ),
         body: AcnooScaffoldContainer(
@@ -62,8 +66,9 @@ class InvoicePrefixView extends StatelessWidget {
                       controller.prefixSettings['sale_invoice_prefix'] = value;
                       controller.update();
                     },
-                    title: 'Sale Prefix',
-                    hintText: 'Enter sale prefix',
+                    title: LangKeys.salePrefix.tr, //'Sale Prefix',
+                    hintText:
+                        LangKeys.enterSalePrefix.tr, //'Enter sale prefix',
                     prefixValue: controller.prefixSettings['sale_prefix'],
                     onPrefixChange: (value) =>
                         controller.prefixSettings['sale_prefix'] = value,
@@ -73,7 +78,7 @@ class InvoicePrefixView extends StatelessWidget {
 
                       if (_isEnabled != null && _isEnabled) {
                         if (value == null || value.isEmpty) {
-                          return 'Please enter sale prefix';
+                          return LangKeys.pleaseEnterSalePrefix.tr;
                         }
                       }
                       return null;
@@ -90,8 +95,9 @@ class InvoicePrefixView extends StatelessWidget {
                           value;
                       controller.update();
                     },
-                    title: 'Purchase Prefix',
-                    hintText: 'Enter purchase prefix',
+                    title: LangKeys.purchasePrefix.tr, //'Purchase Prefix',
+                    hintText: LangKeys
+                        .enterPurchasePrefix.tr, //'Enter purchase prefix',
                     prefixValue: controller.prefixSettings['purchase_prefix'],
                     onPrefixChange: (value) {
                       controller.prefixSettings['purchase_prefix'] = value;
@@ -102,7 +108,8 @@ class InvoicePrefixView extends StatelessWidget {
 
                       if (_isEnabled != null && _isEnabled) {
                         if (value == null || value.isEmpty) {
-                          return 'Please enter purchase prefix';
+                          return LangKeys.pleaseEnterPurchasePrefix
+                              .tr; //'Please enter purchase prefix';
                         }
                       }
                       return null;
@@ -119,8 +126,9 @@ class InvoicePrefixView extends StatelessWidget {
                           value;
                       controller.update();
                     },
-                    title: 'Sale Due Prefix',
-                    hintText: 'Enter sale due prefix',
+                    title: LangKeys.saleDuePrefix.tr, //'Sale Due Prefix',
+                    hintText: LangKeys
+                        .enterSaleDuePrefix.tr, //'Enter sale due prefix',
                     prefixValue: controller.prefixSettings['sale_due_prefix'],
                     onPrefixChange: (value) {
                       controller.prefixSettings['sale_due_prefix'] = value;
@@ -131,7 +139,8 @@ class InvoicePrefixView extends StatelessWidget {
 
                       if (_isEnabled != null && _isEnabled) {
                         if (value == null || value.isEmpty) {
-                          return 'Please enter sale due prefix';
+                          return LangKeys.enterSaleDuePrefix
+                              .tr; //'Please enter sale due prefix';
                         }
                       }
                       return null;
@@ -149,8 +158,10 @@ class InvoicePrefixView extends StatelessWidget {
                           value;
                       controller.update();
                     },
-                    title: 'Purchase Due Prefix',
-                    hintText: 'Enter Purchase due prefix',
+                    title:
+                        LangKeys.purchaseDuePrefix.tr, //'Purchase Due Prefix',
+                    hintText: LangKeys.enterPurchaseDuePrefix
+                        .tr, //'Enter Purchase due prefix',
                     prefixValue:
                         controller.prefixSettings['purchase_due_prefix'],
                     onPrefixChange: (value) {
@@ -163,7 +174,8 @@ class InvoicePrefixView extends StatelessWidget {
 
                       if (_isEnabled != null && _isEnabled) {
                         if (value == null || value.isEmpty) {
-                          return 'Please enter purchase due prefix';
+                          return LangKeys.pleaseEnterPurchaseDuePrefix
+                              .tr; //'Please enter purchase due prefix';
                         }
                       }
                       return null;
@@ -211,8 +223,9 @@ class InvoicePrefixView extends StatelessWidget {
                           value;
                       controller.update();
                     },
-                    title: 'Sale Return Prefix',
-                    hintText: 'Enter Sale return prefix',
+                    title: LangKeys.saleReturnPrefix.tr, //'Sale Return Prefix',
+                    hintText: LangKeys
+                        .enterSaleReturnPrefix.tr, //'Enter Sale return prefix',
                     prefixValue:
                         controller.prefixSettings['sale_return_prefix'],
                     onPrefixChange: (value) {
@@ -225,7 +238,8 @@ class InvoicePrefixView extends StatelessWidget {
 
                       if (_isEnabled != null && _isEnabled) {
                         if (value == null || value.isEmpty) {
-                          return 'Please enter purchase due prefix';
+                          return LangKeys.pleaseEnterSaleReturnPrefix
+                              .tr; //'Please enter purchase due prefix';
                         }
                       }
                       return null;
@@ -243,8 +257,10 @@ class InvoicePrefixView extends StatelessWidget {
                           'purchase_return_invoice_prefix'] = value;
                       controller.update();
                     },
-                    title: 'Purchase Return Prefix',
-                    hintText: 'Enter Purchase return prefix',
+                    title: LangKeys
+                        .purchaseReturnPrefix.tr, //'Purchase Return Prefix',
+                    hintText: LangKeys.enterPurchaseReturnPrefix
+                        .tr, //'Enter Purchase return prefix',
                     prefixValue:
                         controller.prefixSettings['purchase_return_prefix'],
                     onPrefixChange: (value) {
@@ -258,7 +274,8 @@ class InvoicePrefixView extends StatelessWidget {
 
                       if (_isEnabled != null && _isEnabled) {
                         if (value == null || value.isEmpty) {
-                          return 'Please enter purchase due prefix';
+                          return LangKeys.pleaseEnterPurchaseReturnPrefix
+                              .tr; //'Please enter purchase due prefix';
                         }
                       }
                       return null;
@@ -277,8 +294,10 @@ class InvoicePrefixView extends StatelessWidget {
                           value;
                       controller.update();
                     },
-                    title: 'Stock Transfer Prefix',
-                    hintText: 'Enter Stock Transfer prefix',
+                    title: LangKeys
+                        .stockTransferPrefix.tr, //'Stock Transfer Prefix',
+                    hintText: LangKeys.enterStockTransferPrefix
+                        .tr, //'Enter Stock Transfer prefix',
                     prefixValue:
                         controller.prefixSettings['stock_transfer_prefix'],
                     onPrefixChange: (value) {
@@ -292,7 +311,8 @@ class InvoicePrefixView extends StatelessWidget {
 
                       if (_isEnabled != null && _isEnabled) {
                         if (value == null || value.isEmpty) {
-                          return 'Please enter purchase due prefix';
+                          return LangKeys.pleaseEnterStockTransferPrefix
+                              .tr; //'Please enter purchase due prefix';
                         }
                       }
                       return null;
