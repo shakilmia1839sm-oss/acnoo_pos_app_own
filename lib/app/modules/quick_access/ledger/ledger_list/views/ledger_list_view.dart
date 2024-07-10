@@ -139,8 +139,8 @@ class LedgerListView extends StatelessWidget {
                           _ => '/ledger-details',
                         },
                         arguments: {
-                          LangKeys.partyId.tr: item?.id,
-                          LangKeys.partyName.tr: item?.name,
+                          'partyId': item?.id,
+                          'partyName': item?.name,
                         },
                       ),
                     );
