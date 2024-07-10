@@ -809,4 +809,9 @@ abstract class LangKeys {
   static const enterStockTransferPrefix = 'Enter stock transfer prefix';
   static const pleaseEnterStockTransferPrefix =
       'Please enter stock transfer Prefix';
+
+  //----------------Tutorial & FAQ----------------//
+  static const tutorials = 'Tutorials';
+  static const faqs = 'FAQs';
+  static const faq = 'FAQ';
 }

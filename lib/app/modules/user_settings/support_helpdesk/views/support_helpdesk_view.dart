@@ -6,6 +6,7 @@ import 'package:get/get.dart';
 import 'package:unicons/unicons.dart';
 import 'package:youtube_player_flutter/youtube_player_flutter.dart';
 
+import '../../../../../services/language/lang_keys.dart';
 import '../../../../data/app_info/faq_list_model.dart' as faq;
 import '../../../../data/app_info/tutorial_list_model.dart' as tutorial;
 import '../../../../widgets/common_widgets.dart';
@@ -21,7 +22,7 @@ class SupportHelpdeskView extends StatelessWidget {
     return GetBuilder<SupportHelpdeskController>(
       builder: (controller) => Scaffold(
         appBar: AppBar(
-          title: const Text('Support & Helpdesk'),
+          title: Text(LangKeys.tutorialAndFAQ.tr),
         ),
         body: DefaultTabController(
           length: 2,
@@ -30,8 +31,8 @@ class SupportHelpdeskView extends StatelessWidget {
               visible: !controller.isLoading.value,
               child: TabBar(
                 tabs: [
-                  "Tutorials",
-                  "FAQs",
+                  LangKeys.tutorials.tr, // "Tutorials",
+                  LangKeys.faqs.tr // "FAQs",
                 ].map((_tab) => Tab(child: Text(_tab))).toList(),
                 labelColor: AcnooAppColors.kPrimary,
                 indicator: BoxDecoration(
@@ -78,7 +79,7 @@ class __FAQListTab extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            'FAQ',
+            LangKeys.faq.tr,
             style: Theme.of(context).textTheme.bodyLarge?.copyWith(
                   fontWeight: FontWeight.w600,
                 ),
@@ -148,7 +149,7 @@ class __TutorialsTab extends StatelessWidget {
     final _screenXPadding = AcnooGlobalSpacing.screeXPadding;
     final _screenYPadding = AcnooGlobalSpacing.screeYPadding;
     return tutorialList.isEmpty
-        ? const AcnooEmptyScreen(yourMsg: 'No data found')
+        ? AcnooEmptyScreen(yourMsg: LangKeys.noDataFound.tr)
         : ListView.builder(
             shrinkWrap: true,
             addAutomaticKeepAlives: false,
