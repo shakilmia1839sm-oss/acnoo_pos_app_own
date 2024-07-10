@@ -40,7 +40,7 @@ class __BluetoothDevicesTab extends StatelessWidget {
                           children: [
                             // Number of paired devices
                             Text(
-                              'Paired Devices (${demoDevices.value.length <= 0 ? 0 : 1})',
+                              '${LangKeys.pairedDevices.tr} (${demoDevices.value.length <= 0 ? 0 : 1})',
                               style: Theme.of(context)
                                   .textTheme
                                   .bodyLarge
@@ -55,7 +55,7 @@ class __BluetoothDevicesTab extends StatelessWidget {
                             if (demoDevices.value.isEmpty)
                               Center(
                                   child: Text(
-                                'No device found',
+                                LangKeys.noDeviceFound.tr,
                                 style: Theme.of(context)
                                     .textTheme
                                     .bodyMedium
@@ -70,7 +70,8 @@ class __BluetoothDevicesTab extends StatelessWidget {
                                     vertical: -4,
                                   ),
                                   title: Text(
-                                      device.value['name'] as String? ?? 'N/A'),
+                                    device.value['name'] as String? ?? 'N/A',
+                                  ),
                                   titleTextStyle: Theme.of(context)
                                       .textTheme
                                       .bodyLarge
@@ -133,7 +134,7 @@ class __BluetoothDevicesTab extends StatelessWidget {
                           AcnooAppColors.kPrimary.withOpacity(0.25),
                         ),
                 ),
-                child: Text('Scan For New Device'),
+                child: Text(LangKeys.scanForNewDevice.tr),
               ).marginSymmetric(horizontal: 20.w, vertical: 16.h),
               controller.isScanning,
             ),
@@ -148,8 +149,8 @@ class __BluetoothDevicesTab extends StatelessWidget {
     SearchStatus status = SearchStatus.Searching,
   }) {
     final _text = switch (status) {
-      SearchStatus.Searching => 'Scanning for new devices',
-      SearchStatus.NotFound => 'No new devices found',
+      SearchStatus.Searching => LangKeys.scanningForNewDevices.tr,
+      SearchStatus.NotFound => LangKeys.noNewDevicesFound.tr,
     };
 
     final _child = status == SearchStatus.Searching

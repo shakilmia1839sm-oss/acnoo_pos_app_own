@@ -10,6 +10,7 @@ import 'package:printing/printing.dart';
 import '../../../../../../core/invoice_model_handler/invoice_model_handler.dart'
     as imh;
 import '../../../../../../services/api_services/api_const.dart';
+import '../../../../../../services/language/lang_keys.dart';
 import '../../../../../data/business/business_settings/business_settings_repo.dart';
 import '../../../../../data/business/due_list/due_invoice_model.dart';
 import '../../../../../data/business/sales/sale/return_sales_model.dart' as rsm;
@@ -65,7 +66,7 @@ class InvoicePrintSettingController extends GetxController {
         }
       } catch (error) {
         await onError?.call(
-          'An unexpected error occurred while saving settings.',
+          LangKeys.anUnexpectedErrorOccurredWhileSavingSettings.tr,
         );
       }
     }
@@ -236,7 +237,8 @@ class InvoicePrintSettingController extends GetxController {
         if (_newPath == null) {
           return showScaffoldToast(
             context: Get.context!,
-            message: "Unable to generate pdf! please try again.",
+            // message: "Unable to generate pdf! please try again.",
+            message: LangKeys.unableToGeneratePdfPleaseTryAgain.tr,
           );
         } else {
           return _printPdf(_newPath);
@@ -244,7 +246,8 @@ class InvoicePrintSettingController extends GetxController {
       } catch (e) {
         return showScaffoldToast(
           context: Get.context!,
-          message: "Unable to generate pdf! please try again.",
+          // message: "Unable to generate pdf! please try again.",
+          message: LangKeys.unableToGeneratePdfPleaseTryAgain.tr,
         );
       }
     } else {

@@ -15,6 +15,7 @@ import '../../../../../../core/helpers/extensions.dart';
 import '../../../../../../core/invoice_model_handler/invoice_model_handler.dart'
     as imh;
 import '../../../../../../services/printing_templates/thermal_printing_samples.dart';
+import '../../../../../../services/language/lang_keys.dart';
 import '../../../../../data/user_info/user_info_model.dart';
 import '../../../../../widgets/common_widgets.dart';
 import '../../../../../widgets/constants.dart';
@@ -44,9 +45,9 @@ class InvoicePrintSettingView extends StatelessWidget {
           title: Text(
             controller.fromTransaction
                 ? _forcePdf
-                    ? 'PDF Preview'
-                    : 'Invoice'
-                : 'Preview',
+                    ? LangKeys.pdfPreview.tr // PDF Preview
+                    : LangKeys.invoice.tr //'Invoice'
+                : LangKeys.preview.tr, //'Preview',
           ),
           actions: [
             /* Visibility(
@@ -90,7 +91,7 @@ class InvoicePrintSettingView extends StatelessWidget {
           child: Row(
             children: [
               Visibility(
-                visible: controller.drawerSettings['action']!['print']!,
+                visible: controller.drawerSettings['action']?['print'],
                 child: Expanded(
                   child: InkWell(
                     onTap: () {
@@ -118,7 +119,8 @@ class InvoicePrintSettingView extends StatelessWidget {
                           ),
                           Gap(5),
                           Text(
-                            'Print',
+                            // 'Print',
+                            LangKeys.print.tr,
                             style: AcnooTextStyle.kSubtitleText.copyWith(
                               fontSize: 16,
                               color: AcnooAppColors.kPrimary,
@@ -131,7 +133,7 @@ class InvoicePrintSettingView extends StatelessWidget {
                 ),
               ),
               Visibility(
-                visible: controller.drawerSettings['action']!['pos_print']!,
+                visible: controller.drawerSettings['action']?['pos_print'],
                 child: Expanded(
                   child: InkWell(
                     // onTap: () => Get.toNamed(
@@ -147,7 +149,7 @@ class InvoicePrintSettingView extends StatelessWidget {
                       if (!isConnected) {
                         showScaffoldToast(
                           context: context,
-                          message: 'Printer Not Connected',
+                          message: LangKeys.printerNotConnected.tr,
                         );
                         Get.find<UserSettingsController>()
                             .requestBluetoothPermissions();
@@ -182,7 +184,7 @@ class InvoicePrintSettingView extends StatelessWidget {
                           ),
                           const Gap(5),
                           Text(
-                            'POS Print',
+                            LangKeys.posPrint.tr,
                             style: AcnooTextStyle.kSubtitleText.copyWith(
                               fontSize: 16,
                               color: Color(0xff9D31FF),
@@ -195,20 +197,20 @@ class InvoicePrintSettingView extends StatelessWidget {
                 ),
               ),
               Visibility(
-                visible: controller.drawerSettings['action']!['share']!,
+                visible: controller.drawerSettings['action']?['share'],
                 child: Expanded(
                   child: InkWell(
                     onTap: () async {
                       if (controller.pdfPath == null) {
                         return showScaffoldToast(
                           context: context,
-                          message: "Invalid Invoice Data",
+                          message: LangKeys.invalidInvoiceData.tr,
                         );
                       }
 
                       await Share.shareXFiles(
                         [XFile(controller.pdfPath!)],
-                        text: 'Invoice',
+                        text: LangKeys.invoice.tr,
                       );
                     },
                     child: Container(
@@ -224,7 +226,8 @@ class InvoicePrintSettingView extends StatelessWidget {
                           ),
                           const Gap(5),
                           Text(
-                            'Share',
+                            // 'Share',
+                            LangKeys.share.tr,
                             style: AcnooTextStyle.kSubtitleText.copyWith(
                               fontSize: 16,
                               color: AcnooAppColors.k05,

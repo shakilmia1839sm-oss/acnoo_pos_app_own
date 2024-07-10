@@ -18,7 +18,7 @@ class InvoicePrintSettingsPage extends StatelessWidget {
         builder: (context, constraints) {
           // final _size = constraints.biggest;
           return Scaffold(
-            appBar: AppBar(title: const Text('Invoice Print')),
+            appBar: AppBar(title: Text(LangKeys.invoicePrint.tr)),
             body: DefaultTabController(
               length: 2,
               child: AcnooScaffoldContainer(
@@ -33,8 +33,8 @@ class InvoicePrintSettingsPage extends StatelessWidget {
                   ),
                   child: TabBar(
                     tabs: [
-                      "Regular",
-                      "Thermal",
+                      LangKeys.regular.tr,
+                      LangKeys.thermal.tr,
                     ].map((_tab) => Tab(child: Text(_tab))).toList(),
                     labelColor: AcnooAppColors.kPrimary,
                     indicator: BoxDecoration(
@@ -82,10 +82,10 @@ class _RegularPrinterTabState extends State<_RegularPrinterTab> {
         children: [
           // Title
           Container(
-            color: Color(0xffDFE7FF),
+            color: const Color(0xffDFE7FF),
             padding: REdgeInsets.symmetric(horizontal: 4),
             child: Text(
-              'Printer Settings',
+              LangKeys.printerSettings.tr,
               style: AcnooTextStyle.kSubtitleText.copyWith(
                 fontWeight: FontWeight.w500,
               ),
@@ -177,10 +177,10 @@ class _RegularPrinterTabState extends State<_RegularPrinterTab> {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Container(
-                            color: Color(0xffDFE7FF),
+                            color: const Color(0xffDFE7FF),
                             padding: REdgeInsets.symmetric(horizontal: 4),
                             child: Text(
-                              'Print Company Info',
+                              LangKeys.printCompanyInfo.tr,
                               style: AcnooTextStyle.kSubtitleText.copyWith(
                                 fontWeight: FontWeight.w500,
                               ),
@@ -217,10 +217,11 @@ class _RegularPrinterTabState extends State<_RegularPrinterTab> {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Container(
-                            color: Color(0xffDFE7FF),
+                            color: const Color(0xffDFE7FF),
                             padding: REdgeInsets.symmetric(horizontal: 4),
                             child: Text(
-                              'Items',
+                              // 'Items',
+                              LangKeys.items.tr,
                               style: AcnooTextStyle.kSubtitleText.copyWith(
                                 fontWeight: FontWeight.w500,
                               ),
@@ -260,7 +261,8 @@ class _RegularPrinterTabState extends State<_RegularPrinterTab> {
                             color: Color(0xffDFE7FF),
                             padding: REdgeInsets.symmetric(horizontal: 4),
                             child: Text(
-                              'Actions',
+                              // 'Actions',
+                              LangKeys.actions.tr,
                               style: AcnooTextStyle.kSubtitleText.copyWith(
                                 fontWeight: FontWeight.w500,
                               ),
@@ -296,10 +298,10 @@ class _RegularPrinterTabState extends State<_RegularPrinterTab> {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Container(
-                            color: Color(0xffDFE7FF),
+                            color: const Color(0xffDFE7FF),
                             padding: REdgeInsets.symmetric(horizontal: 4),
                             child: Text(
-                              'Invoice Footer Description',
+                              LangKeys.invoiceFooterDescription.tr,
                               style: AcnooTextStyle.kSubtitleText.copyWith(
                                 fontWeight: FontWeight.w500,
                               ),
@@ -316,13 +318,15 @@ class _RegularPrinterTabState extends State<_RegularPrinterTab> {
                                       Row(
                                         children: [
                                           Checkbox.adaptive(
-                                            visualDensity: VisualDensity(
-                                                horizontal: -4, vertical: -4),
+                                            visualDensity: const VisualDensity(
+                                              horizontal: -4,
+                                              vertical: -4,
+                                            ),
                                             value: entry.value,
                                             onChanged: (value) => setState(() {
                                               widget.controller.drawerSettings[
-                                                      "print_footer_settings"]![
-                                                  entry.key] = value;
+                                                      "print_footer_settings"]
+                                                  ?[entry.key] = value;
                                               widget.controller.update();
                                             }),
                                           ),
@@ -378,7 +382,9 @@ class _RegularPrinterTabState extends State<_RegularPrinterTab> {
                                                   ?["message_body"],
                                             ),
                                             decoration: InputDecoration(
-                                              labelText: 'Enter description',
+                                              labelText: LangKeys
+                                                  .enterDescription
+                                                  .tr, //'Enter description',
                                             ),
                                             onChanged: (value) =>
                                                 widget.controller
@@ -407,7 +413,7 @@ class _RegularPrinterTabState extends State<_RegularPrinterTab> {
 
   Widget _defaultPreviewWidget(String? selectedValue) {
     return BuildToggleRow(
-      title: "Make Regular Printer Default",
+      title: LangKeys.makeRegularPrinterDefault.tr,
       value: selectedValue == "A4",
       onChanged: (value) => setState(
         () => widget.controller.drawerSettings['printer_settings']
@@ -487,7 +493,7 @@ class _ThermalPrinterTabState extends State<_ThermalPrinterTab> {
             color: Color(0xffDFE7FF),
             padding: REdgeInsets.symmetric(horizontal: 4),
             child: Text(
-              'Thermal Printer Settings',
+              LangKeys.thermalPrinterSettings.tr,
               style: AcnooTextStyle.kSubtitleText.copyWith(
                 fontWeight: FontWeight.w500,
               ),
@@ -817,11 +823,11 @@ class _ThermalPrinterTabState extends State<_ThermalPrinterTab> {
         ),
       ),
       child: ListTile(
-        onTap: () => Get.toNamed('/set-default-devices'),
+        onTap: () async => await Get.toNamed('/set-default-devices'),
         contentPadding: REdgeInsets.fromLTRB(0, 0, 0, 6),
         visualDensity: const VisualDensity(horizontal: -4, vertical: -4),
         title: Text(
-          'Set default thermal printer',
+          LangKeys.setDefaultThermalPrinter.tr,
           style: AcnooDropdownStyle.textStyle,
         ),
         trailing: Icon(
@@ -858,7 +864,7 @@ class _ThermalPrinterTabState extends State<_ThermalPrinterTab> {
 
   Widget _defaultPreviewWidget(String? selectedValue) {
     return BuildToggleRow(
-      title: "Make Thermal Printer Default",
+      title: LangKeys.makeThermalPrinterDefault.tr,
       value: selectedValue == "Thermal",
       onChanged: (value) => setState(
         () => widget.controller.drawerSettings['printer_settings']

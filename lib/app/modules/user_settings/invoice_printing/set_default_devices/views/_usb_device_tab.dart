@@ -23,7 +23,7 @@ class __USBDevicesTab extends StatelessWidget {
         SvgPicture.asset('assets/images/acnoo_assets/usb_device01.svg'),
         const RSizedBox(height: 16),
         Text(
-          'USB device not connected',
+          LangKeys.usbDeviceNotConnected.tr,
           style: Theme.of(context).textTheme.titleMedium?.copyWith(
                 fontWeight: FontWeight.w600,
                 fontSize: 18.sp,
@@ -31,7 +31,8 @@ class __USBDevicesTab extends StatelessWidget {
         ),
         const RSizedBox(height: 8),
         Text(
-          'We could not find any USB device. Please\ncheck the cable connection',
+          // 'We could not find any USB device. Please\ncheck the cable connection',
+          LangKeys.weCouldNotFindAnyUSBDevicePleaseCheckTheCableConnection.tr,
           textAlign: TextAlign.center,
           style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                 fontSize: 14.sp,

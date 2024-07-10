@@ -746,4 +746,34 @@ abstract class LangKeys {
   static const taxes = 'Taxes';
   static const anUnexpectedErrorOccurredWhileSavingSettings =
       'An unexpected error occurred while saving settings.';
+
+  //----------------Invoice Print Settings----------------//
+  static const pdfPreview = 'PDF Preview';
+  static const print = 'Print';
+  static const printerNotConnected = 'Printer Not Connected';
+  static const posPrint = 'POS Print';
+  static const invalidInvoiceData = "Invalid Invoice Data";
+  static const share = 'Share';
+  static const regular = 'Regular';
+  static const thermal = 'Thermal';
+  static const actions = 'Actions';
+  static const printerSettings = 'Printer Settings';
+  static const makeRegularPrinterDefault = "Make Regular Printer Default";
+  static const makeThermalPrinterDefault = "Make Thermal Printer Default";
+  static const thermalPrinterSettings = 'Thermal Printer Settings';
+  static const printCompanyInfo = 'Print Company Info';
+  static const invoiceFooterDescription = 'Invoice Footer Description';
+  static const setDefaultThermalPrinter = 'Set default thermalPrinter';
+  static const setDefaultDevice = 'Set Default Device';
+  static const bluetooth = "Bluetooth";
+  static const usb = "USB";
+  static const wifi = "WiFi";
+  static const pairedDevices = 'Paired Devices';
+  static const noDeviceFound = 'No device found';
+  static const scanForNewDevice = 'Scan For New Device';
+  static const scanningForNewDevices = 'Scanning for new devices';
+  static const noNewDevicesFound = 'No new devices found';
+  static const usbDeviceNotConnected = 'USB device not connected';
+  static const weCouldNotFindAnyUSBDevicePleaseCheckTheCableConnection =
+      'We could not find any USB device. Please\ncheck the cable connection';
 }
