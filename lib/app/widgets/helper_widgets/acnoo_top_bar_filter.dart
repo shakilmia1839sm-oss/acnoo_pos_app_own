@@ -31,11 +31,11 @@ class _AcnooTopbarFilterState extends State<AcnooTopbarFilter> {
 
   late String? _selectedFilter;
   List<String> _filters = [
-    LangKeys.daily.tr,
-    LangKeys.weekly.tr,
-    LangKeys.monthly.tr,
-    LangKeys.yearly.tr,
-    LangKeys.custom.tr,
+    LangKeys.daily,
+    LangKeys.weekly,
+    LangKeys.monthly,
+    LangKeys.yearly,
+    LangKeys.custom,
   ];
 
   Future<void> selectDateRange(BuildContext context, bool isFromDate) async {
@@ -225,7 +225,7 @@ class _AcnooTopbarFilterState extends State<AcnooTopbarFilter> {
               value: _selectedFilter,
               items: _filters
                   .map((filter) => DropdownMenuItem(
-                        child: Text(filter),
+                        child: Text(filter.tr),
                         value: filter,
                       ))
                   .toList(),

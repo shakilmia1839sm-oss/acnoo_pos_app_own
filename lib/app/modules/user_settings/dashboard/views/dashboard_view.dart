@@ -31,14 +31,14 @@ class DashboardView extends StatelessWidget {
         ),
         body: AcnooScaffoldContainer(
           topBar: AcnooTopbarFilter(
-            onSelectDate: (fromDate, toDate) {
-              controller.fromDate = fromDate;
-              controller.toDate = toDate;
-              controller.overviewData();
-              // controller.update();
-            },
-            selectedFilter: "Monthly",
-          ),
+              onSelectDate: (fromDate, toDate) {
+                controller.fromDate = fromDate;
+                controller.toDate = toDate;
+                controller.overviewData();
+                // controller.update();
+              },
+              selectedFilter: LangKeys.monthly //"Monthly",
+              ),
           child: RefreshIndicator.adaptive(
             onRefresh: () async => await controller.overviewData(),
             child: SingleChildScrollView(

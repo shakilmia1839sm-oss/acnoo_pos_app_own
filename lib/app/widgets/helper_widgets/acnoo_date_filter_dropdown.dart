@@ -26,11 +26,11 @@ class AcnooDateFilterDropdown extends StatefulWidget {
 
 class _AcnooDateFilterDropdownState extends State<AcnooDateFilterDropdown> {
   List<String> filters = [
-    LangKeys.daily.tr,
-    LangKeys.weekly.tr,
-    LangKeys.monthly.tr,
-    LangKeys.yearly.tr,
-    LangKeys.custom.tr,
+    LangKeys.daily,
+    LangKeys.weekly,
+    LangKeys.monthly,
+    LangKeys.yearly,
+    LangKeys.custom,
   ];
   String? _selectedFilter;
   DateTime _fromDate = DateTime.now();
@@ -111,7 +111,7 @@ class _AcnooDateFilterDropdownState extends State<AcnooDateFilterDropdown> {
         child: Row(
           children: [
             Text(
-              _selectedFilter ?? '',
+              _selectedFilter?.tr ?? '',
               style: AcnooTextStyle.kSubtitleText.copyWith(
                 fontSize: 12.spMax,
                 fontWeight: FontWeight.w500,
@@ -131,7 +131,7 @@ class _AcnooDateFilterDropdownState extends State<AcnooDateFilterDropdown> {
       items: filters
           .map(
             (e) => DropdownMenuItem(
-              child: Text(e),
+              child: Text(e.tr),
               value: e,
             ),
           )
