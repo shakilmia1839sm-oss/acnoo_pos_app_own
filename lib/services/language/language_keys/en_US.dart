@@ -1,3 +1,5 @@
+// ignore_for_file: equal_keys_in_map
+
 part of '../supported_languages.dart';
 
 Map<String, String> _en_US = {
@@ -5,7 +7,7 @@ Map<String, String> _en_US = {
   LangKeys.companyName: "Acnoo",
   LangKeys.copyright: "Copyright",
   LangKeys.skip: "Skip",
-  LangKeys.onboardTitle1: 'LangKeys.appName',
+  LangKeys.onboardTitle1: LangKeys.appName,
   LangKeys.onboardSubTitle1:
       "Manage your product, Sales, Purchases, Stock, due, Loan, Profit & Loss, Ledger, Store.",
   LangKeys.onboardTitle2: "Sales Online Store",
