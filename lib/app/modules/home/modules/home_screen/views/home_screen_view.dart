@@ -169,7 +169,7 @@ class HomeScreenView extends StatelessWidget {
                               ),
                               RSizedBox(height: 4),
                               Text(
-                                _menuItem["title"],
+                                (_menuItem["title"] as String).tr,
                                 style: AcnooTextStyle.kSubtitleText.copyWith(
                                   fontSize: 14.sp,
                                   color: AcnooAppColors.k02,

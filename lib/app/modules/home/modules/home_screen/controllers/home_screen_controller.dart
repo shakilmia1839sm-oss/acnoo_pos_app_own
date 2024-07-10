@@ -1,10 +1,13 @@
 import 'dart:convert';
-import 'package:electronics_pos/services/language/lang_keys.dart';
+
 import 'package:get/get.dart';
+
+import 'package:electronics_pos/services/language/lang_keys.dart';
+
 import '../../../../../../services/api_services/api_const.dart';
 import '../../../../../../services/storage_service/local_storage_service.dart';
-import '../../../../../data/user_info/user_info_repo.dart';
 import '../../../../../data/app_info/app_info_repo.dart';
+import '../../../../../data/user_info/user_info_repo.dart';
 
 class HomeScreenController extends GetxController {
   final apiConfig = AcnooAppApi();
@@ -75,51 +78,51 @@ class HomeScreenController extends GetxController {
 
   List<Map<String, dynamic>> _defaultOrder = [
     {
-      "title": LangKeys.sales.tr,
+      "title": LangKeys.sales,
       "color": 0xffEDFAFF,
       "navigation": "/add-sales",
       "image": "assets/images/grid_menu/light_theme/grid_item01.png",
       "arguments": {"isEditMode": false},
     },
     {
-      "title": LangKeys.parties.tr,
+      "title": LangKeys.parties,
       "color": 0xffFFF6ED,
       "navigation": "/parties-list",
       "image": "assets/images/grid_menu/light_theme/grid_item02.png"
     },
     {
-      "title": LangKeys.purchase.tr,
+      "title": LangKeys.purchase,
       "color": 0xffEAFFEA,
       "navigation": "/add-purchase",
       "image": "assets/images/grid_menu/light_theme/grid_item03.png",
       "arguments": {"isEditMode": false},
     },
     {
-      "title": LangKeys.products.tr,
+      "title": LangKeys.products,
       "color": 0xffEAFFEA,
       "navigation": "/product-list",
       "image": "assets/images/grid_menu/light_theme/grid_item04.png"
     },
     {
-      "title": LangKeys.dueList.tr,
+      "title": LangKeys.dueList,
       "color": 0xffEDFAFF,
       "navigation": "/due-list",
       "image": "assets/images/grid_menu/light_theme/grid_item05.png"
     },
     {
-      "title": LangKeys.stock.tr,
+      "title": LangKeys.stock,
       "color": 0xffFFF4F4,
       "navigation": "/stock-list",
       "image": "assets/images/grid_menu/light_theme/grid_item06.png"
     },
     {
-      "title": LangKeys.salesList.tr,
+      "title": LangKeys.salesList,
       "color": 0xffFFF4F4,
       "navigation": "/sales-list",
       "image": "assets/images/grid_menu/light_theme/grid_item08.png"
     },
     {
-      "title": LangKeys.purchaseList.tr,
+      "title": LangKeys.purchaseList,
       "color": 0xffEDEFFF,
       "navigation": "/purchase-list",
       "image": "assets/images/grid_menu/light_theme/grid_item09.png"
@@ -132,31 +135,31 @@ class HomeScreenController extends GetxController {
       "image": "assets/images/grid_menu/light_theme/grid_item18.png"
     },*/
     {
-      "title": LangKeys.lossOrProfit.tr,
+      "title": LangKeys.lossOrProfit,
       "color": 0xffEDFAFF,
       "navigation": "/loss-profit",
       "image": "assets/images/grid_menu/light_theme/grid_item10.png"
     },
     {
-      "title": LangKeys.ledger.tr,
+      "title": LangKeys.ledger,
       "color": 0xffEAFFEA,
       "navigation": "/ledger-list",
       "image": "assets/images/grid_menu/light_theme/grid_item11.png"
     },
     {
-      "title": LangKeys.reports.tr,
+      "title": LangKeys.reports,
       "color": 0xffFFF3FB,
       "navigation": "/reports",
       "image": "assets/images/grid_menu/light_theme/grid_item07.png"
     },
     {
-      "title": LangKeys.income.tr,
+      "title": LangKeys.income,
       "color": 0xffFFF3FB,
       "navigation": "/income-list",
       "image": "assets/images/grid_menu/light_theme/grid_item14.png"
     },
     {
-      "title": LangKeys.expense.tr,
+      "title": LangKeys.expense,
       "color": 0xffEDFAFF,
       "navigation": "/expense-list",
       "image": "assets/images/grid_menu/light_theme/grid_item15.png"
@@ -188,13 +191,13 @@ class HomeScreenController extends GetxController {
     },*/
 
     {
-      "title": LangKeys.wareHouse.tr,
+      "title": LangKeys.wareHouse,
       "color": 0xffEDFAFF,
       "navigation": "/warehouse-list",
       "image": "assets/images/grid_menu/light_theme/grid_item19.png"
     },
     {
-      "title": LangKeys.returnList.tr,
+      "title": LangKeys.returnList,
       "color": 0xffEDEFFF,
       "navigation": "/return-list",
       "image": "assets/images/grid_menu/light_theme/grid_item20.png"
