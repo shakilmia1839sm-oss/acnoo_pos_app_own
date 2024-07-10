@@ -111,7 +111,7 @@ abstract class LangKeys {
   static const totalSales = "Total Sales";
   static const paidSales = "Paid Sales";
   static const dueSale = "Due Sale";
-  static const purchaseOverflow = "Purchase Overflow";
+  static const purchaseOverview = "Purchase Overview";
   static const totalPurchase = "Total Purchase";
   static const paidPurchase = "Paid Purchase";
   static const duePurchase = "Due Purchase";
@@ -731,4 +731,7 @@ abstract class LangKeys {
   static const expired = 'Expired';
   static const package = 'Package';
   static const desktop = 'Desktop';
+
+  //----------------Dashboard ----------------//
+  static const grossProfit = 'Gross Profit';
 }

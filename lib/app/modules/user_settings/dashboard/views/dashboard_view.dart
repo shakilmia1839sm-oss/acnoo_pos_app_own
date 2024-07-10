@@ -4,6 +4,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:syncfusion_flutter_charts/charts.dart';
 
+import '../../../../../services/language/lang_keys.dart';
 import '../../../../widgets/common_widgets.dart';
 import '../../../../widgets/constants.dart';
 import '../../../../widgets/helper_widgets/acnoo_top_bar_filter.dart';
@@ -26,7 +27,7 @@ class DashboardView extends StatelessWidget {
           leadingWidth: ((Get.arguments?['fromSettings'] as bool?) ?? false)
               ? null
               : 20.w,
-          title: const Text('Dashboard'),
+          title: Text(LangKeys.dashBoard),
         ),
         body: AcnooScaffoldContainer(
           topBar: AcnooTopbarFilter(
@@ -62,8 +63,9 @@ class DashboardView extends StatelessWidget {
                                   opacity: 0.7,
                                 ),
                                 title: ChartTitle(
-                                    text: 'Sales Overview',
-                                    alignment: ChartAlignment.near),
+                                  text: LangKeys.salesOverview.tr,
+                                  alignment: ChartAlignment.near,
+                                ),
                                 plotAreaBorderWidth: 0,
                                 primaryXAxis: CategoryAxis(
                                     majorGridLines: MajorGridLines(width: 0),
@@ -150,12 +152,14 @@ class DashboardView extends StatelessWidget {
                                 legend: const Legend(
                                     isVisible: false, opacity: 0.7),
                                 title: ChartTitle(
-                                    text: 'Purchase Overview',
-                                    alignment: ChartAlignment.near),
+                                  text: LangKeys.purchaseOverview.tr,
+                                  alignment: ChartAlignment.near,
+                                ),
                                 plotAreaBorderWidth: 0,
                                 primaryXAxis: CategoryAxis(
-                                    majorGridLines: MajorGridLines(width: 0),
-                                    labelPlacement: LabelPlacement.onTicks),
+                                  majorGridLines: MajorGridLines(width: 0),
+                                  labelPlacement: LabelPlacement.onTicks,
+                                ),
                                 primaryYAxis: NumericAxis(
                                     labelFormat: '{value}',
                                     axisLine: AxisLine(width: 0),
@@ -243,7 +247,8 @@ class DashboardView extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        'Total Items & Category',
+                        // 'Total Items & Category',
+                        LangKeys.totalItemAndCategory.tr,
                         style: AcnooTextStyle.kSubtitleText.copyWith(
                           fontSize: 18,
                           fontWeight: FontWeight.w500,
@@ -258,18 +263,19 @@ class DashboardView extends StatelessWidget {
                               amount: controller
                                       .overviewModel.value.dataa?.product ??
                                   0,
-                              title: 'Total Items',
+                              title: LangKeys.totalItems.tr, //'Total Items',
                               showCurrency: false,
                             ),
                           ),
                           const RSizedBox(width: 10),
                           Expanded(
                             child: OverviewContainer(
-                              bgColor: Color(0xffFFE7CB),
+                              bgColor: const Color(0xffFFE7CB),
                               amount: controller.overviewModel.value.dataa
                                       ?.productcategory ??
                                   0,
-                              title: 'Item Category',
+                              title:
+                                  LangKeys.itemCategory.tr, //'Item Category',
                               showCurrency: false,
                             ),
                           ),
@@ -286,7 +292,8 @@ class DashboardView extends StatelessWidget {
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
                           Text(
-                            'Stock Value',
+                            // 'Stock Value',
+                            LangKeys.stockValue.tr,
                             style: AcnooTextStyle.kSubtitleText.copyWith(
                                 fontSize: 18, fontWeight: FontWeight.w500),
                           ),
@@ -297,14 +304,14 @@ class DashboardView extends StatelessWidget {
                         children: [
                           Expanded(
                             child: OverviewContainer(
-                              bgColor: Color(0xffB9FDEC),
+                              bgColor: const Color(0xffB9FDEC),
                               // amount: controller.itemOverviewModel.data
                               //         ?.productInfo?.firstOrNull?.totalSalePrice ??
                               //     0,
                               amount: controller.overviewModel.value.dataa
                                       ?.productinfo?.totalPurchasePrice ??
                                   0,
-                              title: 'Stock value',
+                              title: LangKeys.stockValue.tr, //'Stock value',
                             ),
                           ),
                           const RSizedBox(width: 10),
@@ -318,7 +325,7 @@ class DashboardView extends StatelessWidget {
                                       ?.lowstockitem ??
                                   0,
                               showCurrency: false,
-                              title: 'Low stock',
+                              title: LangKeys.lowStock.tr, //'Low stock',
                             ),
                           ),
                         ],
@@ -334,7 +341,8 @@ class DashboardView extends StatelessWidget {
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
                           Text(
-                            'Sales Overview',
+                            // 'Sales Overview',
+                            LangKeys.salesOverview.tr,
                             style: AcnooTextStyle.kSubtitleText.copyWith(
                                 fontSize: 18, fontWeight: FontWeight.w500),
                           ),
@@ -345,18 +353,18 @@ class DashboardView extends StatelessWidget {
                         amount: controller.overviewModel.value.dataa?.saleinfo
                                 ?.firstOrNull?.grandTotal ??
                             0,
-                        title: 'Total Sales',
+                        title: LangKeys.totalSales, //'Total Sales',
                       ),
                       const RSizedBox(height: 10),
                       Row(
                         children: [
                           Expanded(
                             child: OverviewContainer(
-                              amount: controller.overviewModel.value.dataa
-                                      ?.saleinfo?.firstOrNull?.paidTotal ??
-                                  0,
-                              title: 'Paid Sale',
-                            ),
+                                amount: controller.overviewModel.value.dataa
+                                        ?.saleinfo?.firstOrNull?.paidTotal ??
+                                    0,
+                                title: LangKeys.paidSale.tr //'Paid Sale',
+                                ),
                           ),
                           const RSizedBox(width: 10),
                           Expanded(
@@ -364,7 +372,7 @@ class DashboardView extends StatelessWidget {
                               amount: controller.overviewModel.value.dataa
                                       ?.saleinfo?.firstOrNull?.dueTotal ??
                                   0,
-                              title: 'Due Sale',
+                              title: LangKeys.dueSale.tr, //'Due Sale',
                             ),
                           ),
                         ],
@@ -380,7 +388,8 @@ class DashboardView extends StatelessWidget {
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
                           Text(
-                            'Purchase Overview',
+                            // 'Purchase Overview',
+                            LangKeys.purchaseOverview.tr,
                             style: AcnooTextStyle.kSubtitleText.copyWith(
                                 fontSize: 18, fontWeight: FontWeight.w500),
                           ),
@@ -388,32 +397,38 @@ class DashboardView extends StatelessWidget {
                       ),
                       // const RSizedBox(height: 16),
                       OverviewContainer(
-                        bgColor: Color(0xffD6F1E0),
-                        amount: controller.overviewModel.value.dataa
-                                ?.purchaseinfo?.firstOrNull?.totalAmount ??
-                            0,
-                        title: 'Total Purchase',
-                      ),
+                          bgColor: Color(0xffD6F1E0),
+                          amount: controller.overviewModel.value.dataa
+                                  ?.purchaseinfo?.firstOrNull?.totalAmount ??
+                              0,
+                          title: LangKeys.totalPurchase.tr //'Total Purchase',
+                          ),
                       const RSizedBox(height: 10),
                       Row(
                         children: [
                           Expanded(
                             child: OverviewContainer(
-                              bgColor: Color(0xffD6F1E0),
-                              amount: controller.overviewModel.value.dataa
-                                      ?.purchaseinfo?.firstOrNull?.paidTotal ??
-                                  0,
-                              title: 'Paid Purchase',
-                            ),
+                                bgColor: const Color(0xffD6F1E0),
+                                amount: controller
+                                        .overviewModel
+                                        .value
+                                        .dataa
+                                        ?.purchaseinfo
+                                        ?.firstOrNull
+                                        ?.paidTotal ??
+                                    0,
+                                title:
+                                    LangKeys.paidPurchase.tr //'Paid Purchase',
+                                ),
                           ),
                           const RSizedBox(width: 10),
                           Expanded(
                             child: OverviewContainer(
-                              bgColor: Color(0xffD6F1E0),
+                              bgColor: const Color(0xffD6F1E0),
                               amount: controller.overviewModel.value.dataa
                                       ?.purchaseinfo?.firstOrNull?.dueTotal ??
                                   0,
-                              title: 'Due Purchase',
+                              title: LangKeys.duePurchase.tr, //'Due Purchase',
                             ),
                           ),
                         ],
@@ -429,7 +444,8 @@ class DashboardView extends StatelessWidget {
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
                           Text(
-                            'Profit & Loss Overview',
+                            // 'Profit & Loss Overview',
+                            LangKeys.profitAndLossOverview.tr,
                             style: AcnooTextStyle.kSubtitleText.copyWith(
                                 fontSize: 18, fontWeight: FontWeight.w500),
                           ),
@@ -437,34 +453,39 @@ class DashboardView extends StatelessWidget {
                       ),
                       // const RSizedBox(height: 16),
                       OverviewContainer(
-                        bgColor: Color(0xffC5FDBF),
-                        amount:
-                            controller.overviewModel.value.dataa?.grossTotal ??
-                                0,
-                        title: 'Gross Profit',
-                      ),
+                          bgColor: Color(0xffC5FDBF),
+                          amount: controller
+                                  .overviewModel.value.dataa?.grossTotal ??
+                              0,
+                          title: LangKeys.grossProfit.tr //'Gross Profit',
+                          ),
                       const RSizedBox(height: 10),
 
                       Row(
                         children: [
                           Expanded(
                             child: OverviewContainer(
-                              bgColor: Color(0xffFFE7CB),
-                              amount: controller.overviewModel.value.dataa
-                                      ?.lossprofit?.firstOrNull?.totalProfit ??
-                                  0,
-                              title: 'Total Profit',
-                            ),
+                                bgColor: Color(0xffFFE7CB),
+                                amount: controller
+                                        .overviewModel
+                                        .value
+                                        .dataa
+                                        ?.lossprofit
+                                        ?.firstOrNull
+                                        ?.totalProfit ??
+                                    0,
+                                title: LangKeys.totalProfit.tr //'Total Profit',
+                                ),
                           ),
                           const RSizedBox(width: 10),
                           Expanded(
                             child: OverviewContainer(
-                              bgColor: Color(0xffFFDEDE),
-                              amount: controller.overviewModel.value.dataa
-                                      ?.lossprofit?.firstOrNull?.totalLoss ??
-                                  0,
-                              title: 'Total Loss',
-                            ),
+                                bgColor: const Color(0xffFFDEDE),
+                                amount: controller.overviewModel.value.dataa
+                                        ?.lossprofit?.firstOrNull?.totalLoss ??
+                                    0,
+                                title: LangKeys.totalLoss.tr //'Total Loss',
+                                ),
                           ),
                         ],
                       ),
@@ -479,7 +500,8 @@ class DashboardView extends StatelessWidget {
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
                           Text(
-                            'Expense & Income',
+                            // 'Expense & Income',
+                            LangKeys.expenseAndIncome.tr,
                             style: AcnooTextStyle.kSubtitleText.copyWith(
                                 fontSize: 18, fontWeight: FontWeight.w500),
                           ),
@@ -490,7 +512,7 @@ class DashboardView extends StatelessWidget {
                         children: [
                           Expanded(
                             child: OverviewContainer(
-                              bgColor: Color(0xffFFE7CB),
+                              bgColor: const Color(0xffFFE7CB),
                               amount: controller
                                       .overviewModel
                                       .value
@@ -499,13 +521,14 @@ class DashboardView extends StatelessWidget {
                                       ?.firstOrNull
                                       ?.expenseinfo ??
                                   0,
-                              title: 'Total Expense',
+                              title:
+                                  LangKeys.totalExpense.tr, //'Total Expense',
                             ),
                           ),
                           const RSizedBox(width: 10),
                           Expanded(
                             child: OverviewContainer(
-                              bgColor: Color(0xffD6F1E0),
+                              bgColor: const Color(0xffD6F1E0),
                               amount: controller
                                       .overviewModel
                                       .value
@@ -514,7 +537,7 @@ class DashboardView extends StatelessWidget {
                                       ?.firstOrNull
                                       ?.incomeinfo ??
                                   0,
-                              title: 'Total Income',
+                              title: LangKeys.totalIncome.tr, //'Total Income',
                             ),
                           ),
                         ],
