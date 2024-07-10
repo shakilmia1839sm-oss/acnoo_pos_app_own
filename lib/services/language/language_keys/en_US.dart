@@ -1,27 +1,11 @@
 part of '../supported_languages.dart';
 
 Map<String, String> _en_US = {
-  LangKeys.password: "Password",
-  LangKeys.mobileNumber: "Mobile Number",
-  LangKeys.enterMobileNumber: "Enter Mobile Number",
-  LangKeys.wareHouse: "Warehouse",
-  LangKeys.returnList: "Return List",
-  LangKeys.totalItems: "Total Items",
-  LangKeys.totalItemAndCategory: "Total Items & Category",
-  LangKeys.itemCategory: "Item Category",
-  LangKeys.orderConfirmed: "Order Confirmed",
-  LangKeys.returnSalesReport: "Sales Return Report",
-  LangKeys.profitAndLoss: "Profit & Loss",
-  LangKeys.tutorialAndFAQ: "Tutorial & FAQ",
-  LangKeys.aboutUs: "About Us",
-  LangKeys.addNew: "Add New",
-  LangKeys.termAndCondition: "Terms & Conditions",
-  LangKeys.orderCancelled: "Order Canceled",
-  LangKeys.returnPurchaseReport: "Purchase Return Report",
-  LangKeys.balance: "Balance",
-  LangKeys.invoiceDue: "Invoice Due",
+  LangKeys.appName: "Acnoo POS",
+  LangKeys.companyName: "Acnoo",
+  LangKeys.copyright: "Copyright",
   LangKeys.skip: "Skip",
-  LangKeys.onboardTitle1: "Acnoo POS",
+  LangKeys.onboardTitle1: 'LangKeys.appName',
   LangKeys.onboardSubTitle1:
       "Manage your product, Sales, Purchases, Stock, due, Loan, Profit & Loss, Ledger, Store.",
   LangKeys.onboardTitle2: "Sales Online Store",
@@ -32,8 +16,6 @@ Map<String, String> _en_US = {
       "Efficient Point of Sale System for Smooth work in any business category Transactions",
   LangKeys.getStarted: "Get Started",
   LangKeys.next: "Next",
-  LangKeys.companyName: "Acnoo",
-  LangKeys.copyright: "Copyright",
   LangKeys.version: "Version",
   LangKeys.stableVersion: "1.0.0",
   LangKeys.createFreeAccount: "Create a Account",
@@ -41,47 +23,52 @@ Map<String, String> _en_US = {
       "Sign up with your email and mobile or continue with social media",
   LangKeys.signUpWithEmail: "Sign Up With Email",
   LangKeys.or: "or",
+  LangKeys.login: "Login",
   LangKeys.email: "Email",
   LangKeys.enterEmail: "Enter Email",
+  LangKeys.password: "Password",
   LangKeys.iAgreeToAPOS: "I agree to aPOS",
   LangKeys.termOfServices: "Terms of Service",
   LangKeys.andHaveReadAndAcknowledge: "and have read and acknowledged",
   LangKeys.privacyPolicy: "Privacy Policy",
-  LangKeys.continues: "Continue",
   LangKeys.pleaseCheckTermAndConditionAndCheckAgain:
       "Please check terms and conditions and try again.",
+  LangKeys.continues: "Continue",
   LangKeys.signUpWithMobile: "Sign Up With Mobile",
+  LangKeys.mobileNumber: "Mobile Number",
+  LangKeys.enterMobileNumber: "Enter Mobile Number",
   LangKeys.register: "Register",
-  LangKeys.gotIt: "Got It",
-  LangKeys.setupProfile: "Setup Profile",
   LangKeys.confirmPassword: "Confirm Password",
   LangKeys.savePassword: "Save Password",
+  LangKeys.gotIt: "Got It",
+  LangKeys.setupProfile: "Setup Profile",
   LangKeys.alreadyHaveAnAccount: "Already have an account",
   LangKeys.verifyYourEmail: "Verify Your Email",
   LangKeys.weHaveAConfirmationEmailSendTo:
       "We have sent a confirmation email to",
   LangKeys.itMayBeThatTheMailEndedUpInYourSpamFolder:
       "It May be that the mail ended up in your spam folder.",
-  LangKeys.companyAndBusinessName: "Company & business name",
+  LangKeys.companyAndBusinessName: "Company & Business Name*",
   LangKeys.enterCompanyAndBusinessName: "Enter  company & business name",
-  LangKeys.businessCategory: "Business Category*",
+  LangKeys.businessCategory: "Business Category",
   LangKeys.selectCategory: "Select Category",
   LangKeys.openingBalance: "Opening Balance",
+  LangKeys.rememberMe: "Remember Me",
+  LangKeys.enterBalance: "Enter Balance",
   LangKeys.pleaseSelectBusinessCategory: "Please select business category",
   LangKeys.pleaseEnterCompanyOrBusinessName:
       "Please enter company or business name",
-  LangKeys.rememberMe: "Remember Me",
   LangKeys.forgotPassword: "Forgot Password",
   LangKeys.doNtHaveAnAccount: "Don’t have an account",
   LangKeys.signUp: "Sing Up",
   LangKeys.verification: "Verification",
-  LangKeys.otpCannotBeEmpty: "OTP cannot be empty",
-  LangKeys.pleaseEnterAllDigit: "Please enter all digits",
   LangKeys.sixDigitPinHasBeenSentToYourEmailAddress:
       "6-digits pin has been sent to your email address,",
-  LangKeys.didNotReceiveCode: "Didn’t receive code",
+  LangKeys.otpCannotBeEmpty: "OTP cannot be empty",
   LangKeys.resendCode: "Resend Code",
   LangKeys.verify: "Verify",
+  LangKeys.didNotReceiveCode: "Didn’t receive code",
+  LangKeys.pleaseEnterAllDigit: "Please enter all digits",
   LangKeys.verificationSuccessful: "Verification Successful",
   LangKeys.yourAccountWasCreatedSuccessful:
       "Your account was created successfully!",
@@ -95,22 +82,31 @@ Map<String, String> _en_US = {
   LangKeys.haveNotAnyAccount: "Haven’t any account",
   LangKeys.resetYourPasswordUsingEmailAddress:
       "Reset your password by using your email address",
+  LangKeys.congratulation: "Congratulations",
   LangKeys.home: "Home",
   LangKeys.dashBoard: "Dashboard",
   LangKeys.reports: "Reports",
+  LangKeys.profile: "Profile",
   LangKeys.areYouSureToExitAPos: "Are you sure to exit aPOS?",
   LangKeys.comingSoon: "Coming Soon!",
   LangKeys.videoTutorialAndFaqs: "Video Tutorial & FAQs",
   LangKeys.sales: "Sales",
-  LangKeys.purchase: "Purchase",
   LangKeys.parties: "Parties",
+  LangKeys.purchase: "Purchase",
   LangKeys.products: "Products",
   LangKeys.dueList: "Due List",
   LangKeys.stock: "Stock",
+  LangKeys.salesList: "Sales List",
   LangKeys.purchaseList: "Purchase List",
+  LangKeys.lossOrProfit: "Profit & Loss",
   LangKeys.ledger: "Ledger",
   LangKeys.income: "Income",
   LangKeys.expense: "Expense",
+  LangKeys.wareHouse: "Warehouse",
+  LangKeys.returnList: "Return List",
+  LangKeys.totalItems: "Total Items",
+  LangKeys.totalItemAndCategory: "Total Items & Category",
+  LangKeys.itemCategory: "Item Category",
   LangKeys.stockValue: "Stock Value",
   LangKeys.lowStock: "Low stock",
   LangKeys.salesOverview: "Sales Overview",
@@ -120,6 +116,7 @@ Map<String, String> _en_US = {
   LangKeys.purchaseOverview: "Purchase Overview",
   LangKeys.totalPurchase: "Total Purchase",
   LangKeys.paidPurchase: "Paid Purchase",
+  LangKeys.duePurchase: "Due Purchase",
   LangKeys.profitAndLossOverview: "Profit & Loss Overview",
   LangKeys.totalProfit: "Total Profit",
   LangKeys.totalLoss: "Total Loss",
@@ -139,27 +136,35 @@ Map<String, String> _en_US = {
   LangKeys.totalItem: "Total Item",
   LangKeys.totalOrder: "Total Order",
   LangKeys.orderPending: "Order Pending",
+  LangKeys.orderConfirmed: "Order Confirmed",
   LangKeys.orderDelivered: "Order Delivered",
+  LangKeys.orderCancelled: "Order Canceled",
   LangKeys.daily: "Daily",
   LangKeys.weekly: "Weekly",
   LangKeys.monthly: "Monthly",
   LangKeys.yearly: "Yearly",
   LangKeys.saleReport: "Sale Report",
   LangKeys.purchaseReport: "Purchase Report",
+  LangKeys.returnSalesReport: "Sales Return Report",
+  LangKeys.returnPurchaseReport: "Purchase Return Report",
   LangKeys.stockReport: "Stock Report",
+  LangKeys.profitAndLoss: "Profit & Loss",
   LangKeys.dueReport: "Due Report",
   LangKeys.dueCollection: "Due Collection",
+  LangKeys.cashTransaction: "Cash Transaction",
   LangKeys.partyStatement: "Party Statement",
   LangKeys.expenseReport: "Expense Report",
   LangKeys.incomeReport: "Income Report",
   LangKeys.myProfile: "My Profile",
-  LangKeys.yourPackage: "Your Package",
   LangKeys.setting: "Setting",
   LangKeys.invoicePrint: "Invoice Print",
   LangKeys.invoicePrefix: "Invoice Prefix",
   LangKeys.supportAndHelpDesk: "Support & Helpdesk",
+  LangKeys.tutorialAndFAQ: "Tutorial & FAQ",
+  LangKeys.termAndCondition: "Terms & Conditions",
+  LangKeys.aboutUs: "About Us",
   LangKeys.logOut: "Log Out",
-  LangKeys.freePlan: "Free Plan",
+  LangKeys.freePlan: "Free plan",
   LangKeys.someThingWentWrongPleaseTryAgain:
       "Something went wrong, please try again",
   LangKeys.printerConnected: "Printer Connected",
@@ -187,17 +192,22 @@ Map<String, String> _en_US = {
   LangKeys.cancel: "Cancel",
   LangKeys.dueCollectionSuccessful: "Due Collect Successful",
   LangKeys.goBack: "Go Back",
+  LangKeys.save: "Save",
   LangKeys.invoice: "Invoice",
   LangKeys.partyDue: "Party Due",
   LangKeys.selectInvoice: "Select Invoice",
-  LangKeys.selectDate: "Select Date",
   LangKeys.date: "Date",
+  LangKeys.selectDate: "Select Date",
   LangKeys.time: "Time",
   LangKeys.enterTime: "Enter Time",
   LangKeys.partyBalance: "Party Balance",
   LangKeys.selectParties: "Select Parties",
   LangKeys.pleaseSelectAParty: "Please select a party",
   LangKeys.partyNotFound: "Party not found",
+  LangKeys.addNew: "Add New",
+  LangKeys.showingSaveParties: "Showing Saved Parties",
+  LangKeys.balance: "Balance",
+  LangKeys.invoiceDue: "Invoice Due",
   LangKeys.received: "Received",
   LangKeys.pleaseEnterAmount: "Please Enter Amount",
   LangKeys.totalDue: "Total Due",
@@ -211,14 +221,15 @@ Map<String, String> _en_US = {
   LangKeys.chequeNumber: "Cheque No.",
   LangKeys.enterChequeNumber: "Enter Cheque No.",
   LangKeys.description: "Description",
+  LangKeys.addNote: "Add New",
   LangKeys.someThingWentWrong: "Something went wrong",
   LangKeys.allExpense: "All Expense",
   LangKeys.expenseCategory: "Expense Category",
   LangKeys.createExpense: "Create Expense",
+  LangKeys.areYouSureYouWantToDeleteThisIncome:
+      "Are you sure you want to delete this income?",
   LangKeys.totalCategory: "Total Category",
   LangKeys.noCategoryFound: "No category found",
-  LangKeys.areYouSureYouWantToDeleteThisIncome:
-      "Are you sure you want to delete this Income?",
   LangKeys.areYouSureYouWantToDeleteThisCategory:
       "Are you sure you want to delete this category?",
   LangKeys.addCategory: "Add Category",
@@ -232,7 +243,7 @@ Map<String, String> _en_US = {
   LangKeys.selectTime: "Select Time",
   LangKeys.expenseTitle: "Expense Title",
   LangKeys.enterExpenseName: "Enter expense name",
-  LangKeys.pleaseEnterExpenseName: "Please Enter expense name",
+  LangKeys.pleaseEnterExpenseName: "Please enter expense name",
   LangKeys.pleaseSelectExpenseCategory: "Please select expense category",
   LangKeys.amount: "Amount",
   LangKeys.pleaseEnterAnAmount: "Please enter an amount",
@@ -290,6 +301,7 @@ Map<String, String> _en_US = {
   LangKeys.product: "Product",
   LangKeys.partyList: "Party List",
   LangKeys.addParties: "Add Parties",
+  LangKeys.partyTypes: "Party Type",
   LangKeys.noPartiesFound: "No parties found!",
   LangKeys.areYouSureYouWantToDeleteThisParty:
       "Are you sure you want to delete this party?",
@@ -305,6 +317,7 @@ Map<String, String> _en_US = {
   LangKeys.selectPartyType: "Select party type",
   LangKeys.partyTypeIsRequired: "Party type is required",
   LangKeys.phoneNumbers: "Phone Number*",
+  LangKeys.phoneNumber: "Phone Number",
   LangKeys.enterPartyPhoneNumber: "Enter party phone number",
   LangKeys.partyPhoneNumberIsRequired: "Party phone number is required",
   LangKeys.balanceType: "Balance Type",
@@ -319,9 +332,10 @@ Map<String, String> _en_US = {
   LangKeys.nidOrPassword: "NID/Passport",
   LangKeys.referenceSettingIsDisabled: "Reference settings is disabled",
   LangKeys.addReference: "Add Reference",
-  LangKeys.fullName: "Full Name*",
+  LangKeys.fullName: "Full Name",
   LangKeys.enterFullName: "Enter Full Name",
   LangKeys.referenceNameIsRequired: "Reference name is required",
+  LangKeys.mobileNumbers: "Mobile Number*",
   LangKeys.referenceMobileNumberIsRequired: "Reference mobile number required",
   LangKeys.enterAddress: "Enter Address",
   LangKeys.updateReference: "Update Reference",
@@ -333,7 +347,6 @@ Map<String, String> _en_US = {
   LangKeys.message: "Message",
   LangKeys.details: "Details",
   LangKeys.name: "Name",
-  LangKeys.phoneNumber: "Phone Number",
   LangKeys.closingBalance: "Closing Balance",
   LangKeys.noEmailAddressAdded: "No email address added!",
   LangKeys.editProduct: "Edit Product",
@@ -347,25 +360,29 @@ Map<String, String> _en_US = {
   LangKeys.productNames: "Product name*",
   LangKeys.enterProductName: "Enter Product Name",
   LangKeys.pleaseEnterProductName: "Please enter product name",
+  LangKeys.productCategory: "Product category*",
   LangKeys.selectProductCategory: "Select Product Category",
   LangKeys.pleaseSelectProductCategory: "Please select product category",
   LangKeys.articleCode: "Article Code",
   LangKeys.enterArticleCode: "Enter article code",
   LangKeys.productType: "Product type",
   LangKeys.productVariationWiseCode: "Product Variation Wise Stock",
-  LangKeys.productVariationTabPlusIcon: "Product Variation Wise Stock",
+  LangKeys.productVariationTabPlusIcon: "Add variation tab plus icon",
   LangKeys.brand: "Brand",
   LangKeys.selectBrand: "Select Brand",
   LangKeys.model: "Model",
   LangKeys.selectModel: "Select Model",
-  LangKeys.productWarranty: "Warranty",
+  LangKeys.productWarranty: "Product Warranty",
   LangKeys.selectWarranty: "Select Warranty",
+  LangKeys.pricing: "Pricing",
   LangKeys.quantities: "Quantity*",
   LangKeys.cannotUpdateWarehouseProductStock:
       "Cannot updated warehouse product stock",
   LangKeys.totalFreeQuantity: "Total Free Quantity",
+  LangKeys.freeQuantity: "Free Quantity",
   LangKeys.lowStockQuantity: "Low Stock Quantity",
   LangKeys.productUnit: "Product Units",
+  LangKeys.selectUnit: "Select Unit",
   LangKeys.selectWareHouse: "Select Warehouse",
   LangKeys.inHouse: "In-house",
   LangKeys.manufacturingDate: "Manufacturing Date",
@@ -373,6 +390,7 @@ Map<String, String> _en_US = {
   LangKeys.manufacturer: "Manufacturer",
   LangKeys.enterManufacturer: "Enter manufacture",
   LangKeys.enterDescription: "Enter Description",
+  LangKeys.purchasePrice: "Purchase Price*",
   LangKeys.enterPurchasePrice: "Enter Purchase Price",
   LangKeys.selectOne: "Select One",
   LangKeys.withTax: "With Tax",
@@ -407,6 +425,7 @@ Map<String, String> _en_US = {
   LangKeys.endYourFreePlan: "End your Free plan",
   LangKeys.yourPackageIsAlmostDoneBuyYourPlan:
       "Your Free Package is almost done, buy your next plan Thanks.",
+  LangKeys.updateYourPackage: "Update Your Package",
   LangKeys.editBrand: "Edit Brand",
   LangKeys.addNewBrand: "Add New Brand",
   LangKeys.brandName: "Brand Name",
@@ -417,13 +436,13 @@ Map<String, String> _en_US = {
   LangKeys.addNewCategory: "Add New Category",
   LangKeys.brandModelList: "Brand Model List",
   LangKeys.noBrandModelAddedYet: "No Brand Model Added Yet",
+  LangKeys.editModel: "Edit Model",
   LangKeys.addNewModel: "Add New Model",
   LangKeys.modelName: "Model Name",
-  LangKeys.editModel: "Edit Model",
   LangKeys.enterModelName: "Enter Model Name",
   LangKeys.pleaseEnterModelName: "Please enter model name",
 
-  ///------------Product Capacity List----------------------
+  ///-----------------Product Capacity List-----------------------------------------
   LangKeys.capacityList: "Capacity List",
   LangKeys.noCapacityAddedYet: "No Capacity Added Yet",
   LangKeys.areYouSureYouWantToRemoveThisCapacity:
@@ -433,24 +452,24 @@ Map<String, String> _en_US = {
   LangKeys.capacityName: "Capacity Name",
   LangKeys.enterCapacityName: "Enter capacity Name",
 
-  ///----------------Product Color List-----------------------
+  ///---------------Product Color List-------------------
   LangKeys.colorList: "Color List",
   LangKeys.noColorAddedYet: "No Color Added Yet",
   LangKeys.areYouSureYouWantToRemoveThisColor:
       "Are you sure you want to remove this color?",
-  LangKeys.addNewColor: "Add New Color",
   LangKeys.editColor: "Edit Color",
+  LangKeys.addNewColor: "Add New Color",
   LangKeys.colorName: "Color Name",
   LangKeys.enterColorName: "Enter Color Name",
   LangKeys.pleaseEnterColorName: "Please Enter Color Name",
   LangKeys.hexCode: "Hex Code",
   LangKeys.enterHexCode: "Enter Hex Code",
 
-  ///------------------product details-------------------
+  ///--------------Product Details------------
   LangKeys.productDetails: "Product Details",
-  LangKeys.itemCode: "Item Code",
   LangKeys.areYouSureYouWantToDeleteThisProduct:
       "Are you sure you want to delete this product?",
+  LangKeys.itemCode: "Item Code",
   LangKeys.showLess: "Show Less",
   LangKeys.readMore: "Read More",
   LangKeys.productStock: "Product Stock",
@@ -464,7 +483,7 @@ Map<String, String> _en_US = {
   LangKeys.totalValue: "Total Value",
   LangKeys.totalQty: "Total Qty",
 
-  ///------------product list------------------
+  ///-------------------product list-----------------
   LangKeys.productList: "Product List",
   LangKeys.apply: "Apply",
   LangKeys.noFilterAdded: "No Filter Added",
@@ -478,7 +497,7 @@ Map<String, String> _en_US = {
   LangKeys.noProductFound: "No Product Found",
   LangKeys.free: "Free",
 
-  ///-------------product size list----------------
+  ///---------------------product Size list---------------
   LangKeys.noSizeAddedYet: "No Size Added Yet",
   LangKeys.areYouSureYouWantToRemoveThisSize:
       "Are you sure you want to remove this size?",
@@ -488,16 +507,16 @@ Map<String, String> _en_US = {
   LangKeys.enterSizeName: "Enter Size Name",
   LangKeys.pleaseEnterSizeName: "Please enter size name",
 
-  ///---------------product Type List----------------------
+  ///-------------------product Type List-------------------
   LangKeys.noProductTypeAddedYet: "No Product Type Added Yet",
   LangKeys.areYouSureYouWantToRemoveThisProductType:
       "Are you sure you want to remove this product type?",
-  LangKeys.enterTypeName: "Enter Type Name",
   LangKeys.typeName: "Type Name",
-  LangKeys.addType: "Add Type",
+  LangKeys.enterTypeName: "Enter Type Name",
   LangKeys.editType: "Edit Type",
+  LangKeys.addType: "Add Type",
 
-  ///-------------------product warranty list-----------------
+  ///----------------product warranty list-----------------
   LangKeys.noWarrantyAddedYet: "No Warranty Added Yet",
   LangKeys.areYouSureYouWantToRemoveThisWarranty:
       "Are you sure you want to remove this warranty?",
@@ -506,7 +525,7 @@ Map<String, String> _en_US = {
   LangKeys.warrantyName: "Warranty Name",
   LangKeys.enterWarrantyName: "Enter Warranty Name",
 
-  ///---------product weight list-----------------------
+  ///---------------------product weight list----------------
   LangKeys.noWeightAddedYet: "No Weight Added Yet",
   LangKeys.areYouSureYouWantToRemoveThisWeight:
       "Are you sure you want to remove this weight?",
@@ -515,16 +534,16 @@ Map<String, String> _en_US = {
   LangKeys.weightName: "Weight Name",
   LangKeys.enterWeightName: "Enter Weight Name",
 
-  ///------------------------product unit list---------------------
+  ///-------------------product unit list-------------------
   LangKeys.noUnitAddedYet: "No Unit Added Yet",
   LangKeys.areYouSureYouWantToDeleteThisUnit:
-      "Are you sure you want to remove this brand?",
+      "Are you sure you want to remove this Unit?",
   LangKeys.addNewUnit: "Add New Unit",
   LangKeys.editUnit: "Edit Unit",
   LangKeys.unitName: "Unit Name",
   LangKeys.enterUnitName: "Enter Unit Name",
 
-  ///----------------product warehouse---------------
+  ///-----------------product warehouse---------------------
   LangKeys.stockTransfer: "Stock Transfer",
   LangKeys.addItemTransfer: "Add items Transfer",
   LangKeys.noWarehouseAdded: "No Warehouse Added",
@@ -535,13 +554,15 @@ Map<String, String> _en_US = {
   LangKeys.zipCode: "Zip Code",
   LangKeys.status: "Status",
   LangKeys.active: "Active",
-  LangKeys.inActive: "Active",
+  LangKeys.inActive: "Inactive",
   LangKeys.invoiceId: "Invoice  ID",
   LangKeys.unableToGenerateInvoicePleaseTryAgain:
       "Unable to generate invoice! please try again",
   LangKeys.from: "From",
   LangKeys.itemsTransfer: "Items Transfer",
   LangKeys.unKnowError: "Unknown error.",
+  LangKeys.unableToGenerateReportPleaseTryAgain:
+      "Unable to generate report! please try again",
   LangKeys.wareHouseReports: "Warehouse Report",
   LangKeys.editWarehouse: "Edit Warehouse",
   LangKeys.addNewWarehouse: "Add New Warehouse",
@@ -556,7 +577,7 @@ Map<String, String> _en_US = {
   LangKeys.salesBy: "Sales By",
   LangKeys.checkProductWarranty: "Check Product Warranty",
 
-  ///-------------purchase------------------------------
+  ///-------------------------purchase-----------------------------------
   LangKeys.editPurchase: "Edit Purchase",
   LangKeys.addPurchase: "Add Purchase",
   LangKeys.pleaseSelectAPaymentType: "Please select a payment type",
@@ -574,10 +595,11 @@ Map<String, String> _en_US = {
   LangKeys.tax: "Tax",
   LangKeys.partiesNotFound: "Party Not Found!",
   LangKeys.pleaseSelectAValidParty: "Please select a valid party",
+  LangKeys.itemCannotBeEmpty: "Item cannot be empty",
   LangKeys.totalDiscount: "Total Discount",
   LangKeys.taxAndDiscount: "Tax & Discount",
   LangKeys.changeAmount: "Change Amount",
-  LangKeys.dueAmount: "Change Amount",
+  LangKeys.dueAmount: "Due Amount",
   LangKeys.dueDate: "Due Date",
   LangKeys.selectDueDate: "Select Due Date",
   LangKeys.loanAmount: "Loan Amount",
@@ -590,9 +612,9 @@ Map<String, String> _en_US = {
   LangKeys.allPurchase: "All Purchase",
   LangKeys.returnPurchase: "Return Purchase",
 
-  ///----------------return---------------------
-  LangKeys.purchaseReturn: "Purchase Return",
+  ///---------------return-------------------------
   LangKeys.editReturn: "Edit Return",
+  LangKeys.purchaseReturn: "Purchase Return",
   LangKeys.returnQuantityCannotBeZero: "Return quantity cannot be 0",
   LangKeys.invoiceTotal: "Invoice Total",
   LangKeys.invoicePaid: "Invoice Paid",
@@ -600,7 +622,7 @@ Map<String, String> _en_US = {
   LangKeys.saleReturn: "Sale Return",
   LangKeys.loading: "Loading...",
 
-  ///-----------------------sale--------------------
+  ///-----------------------sale-------------------
   LangKeys.totalSale: "Total Sale",
   LangKeys.totalReturn: "Total Return",
   LangKeys.salesType: "Sales Type",
@@ -613,7 +635,7 @@ Map<String, String> _en_US = {
   LangKeys.editSales: "Edit Sales",
   LangKeys.addSales: "Add Sales",
   LangKeys.buyerName: "Buyer Name",
-  LangKeys.enterBuyerName: "Enter buyer\'s name",
+  LangKeys.enterBuyerName: "Enter buyer's name",
   LangKeys.buyerPhoneNumber: "Buyer Phone Number",
   LangKeys.enterBuyerPhoneNumber: "Enter buyer\'s phone number",
   LangKeys.interest: "Interest",
@@ -626,10 +648,10 @@ Map<String, String> _en_US = {
   LangKeys.pleaseAddAnItemFirst: "Please add an item first",
   LangKeys.pleaseSelectInstallmentStartDate:
       "Please select installment start date",
-  LangKeys.productNotFound: "Please select installment start date",
+  LangKeys.productNotFound: "Product not found",
   LangKeys.productIsOutOfStock: "Product is out of stock",
   LangKeys.transactionHeader: "Transaction Header",
-  LangKeys.itemSection: "Item Section",
+  LangKeys.itemSection: "Items Section",
   LangKeys.taxDiscountTotal: "Taxes, Discount & Total",
   LangKeys.loan: "Loan",
   LangKeys.manageInvoicePrefix: "Manage Invoice Prefix",
@@ -647,12 +669,13 @@ Map<String, String> _en_US = {
   LangKeys.insufficientFreeQuantity: "Insufficient free quantity",
   LangKeys.pleaseEnterSalePrice: "Please enter sales price",
   LangKeys.discountSalePrice: "Discount Sales Price",
+  LangKeys.per: "Discount Sales Price",
 
-  ///--------------------stock list---------------------------
+  ///-----------------stock list-------------------
   LangKeys.stockList: "Stock List",
   LangKeys.itemQuantity: "Items Qty",
 
-  ///-----------report---------------
+  ///-------------Report--------------
   LangKeys.customerDue: "Customer Due",
   LangKeys.supplierDue: "Supplier Due",
   LangKeys.noDataFound: "No data found!",
@@ -672,7 +695,7 @@ Map<String, String> _en_US = {
   LangKeys.allTransaction: "All Transactions",
   LangKeys.partyStatementReport: "Party Statement Report",
 
-  ///---------------profile-------------------------
+  ///-------------------profile---------------
   LangKeys.editProfile: "Edit Profile",
   LangKeys.language: "Language",
   LangKeys.personalInformation: "Personal Information",
@@ -688,6 +711,7 @@ Map<String, String> _en_US = {
   LangKeys.pleaseEnterCompanyOrShopName:
       "Please enter company or business name",
   LangKeys.shopOwnerName: "Shop Owner Name",
+  LangKeys.enterShopOwnerName: "Enter Shop Owner Name",
   LangKeys.enterShopAddress: "Enter shop address",
   LangKeys.emailOptional: "Email (Optional)",
   LangKeys.enterEmailAddress: "Enter email address",
@@ -695,4 +719,96 @@ Map<String, String> _en_US = {
   LangKeys.selectedCountry: "Select Country",
   LangKeys.openingBalanceOptional: "Opening Balance (Optional)",
   LangKeys.enterOpeningBalance: "Enter opening balance",
+
+  //----------------Your Package----------------//
+  LangKeys.yourPackage: "Your Package",
+  LangKeys.planStatus: 'Plan Status',
+  LangKeys.lifeTime: 'Lifetime',
+  LangKeys.left: 'left',
+  LangKeys.expired: 'Expired',
+  LangKeys.package: 'Package',
+  LangKeys.desktop: 'Desktop',
+
+  //----------------Dashboard ----------------//
+  LangKeys.grossProfit: 'Gross Profit',
+
+  //----------------Settings----------------//
+  LangKeys.settings: 'Settings',
+  LangKeys.notification: "Notification",
+  LangKeys.currency: 'Currency',
+  LangKeys.dateFormat: "Date Format",
+  LangKeys.transaction: 'Transaction',
+  LangKeys.paymentReminder: 'Payment Reminder',
+  LangKeys.userRole: 'User Role',
+  LangKeys.party: 'Party',
+  LangKeys.item: 'Item',
+  LangKeys.taxes: 'Taxes',
+  LangKeys.anUnexpectedErrorOccurredWhileSavingSettings:
+      'An unexpected error occurred while saving settings.',
+
+  //----------------Invoice Print Settings----------------//
+  LangKeys.pdfPreview: 'PDF Preview',
+  LangKeys.print: 'Print',
+  LangKeys.printerNotConnected: 'Printer Not Connected',
+  LangKeys.posPrint: 'POS Print',
+  LangKeys.invalidInvoiceData: "Invalid Invoice Data",
+  LangKeys.share: 'Share',
+  LangKeys.regular: 'Regular',
+  LangKeys.thermal: 'Thermal',
+  LangKeys.actions: 'Actions',
+  LangKeys.printerSettings: 'Printer Settings',
+  LangKeys.makeRegularPrinterDefault: "Make Regular Printer Default",
+  LangKeys.makeThermalPrinterDefault: "Make Thermal Printer Default",
+  LangKeys.thermalPrinterSettings: 'Thermal Printer Settings',
+  LangKeys.printCompanyInfo: 'Print Company Info',
+  LangKeys.invoiceFooterDescription: 'Invoice Footer Description',
+  LangKeys.setDefaultThermalPrinter: 'Set default thermalPrinter',
+  LangKeys.setDefaultDevice: 'Set Default Device',
+  LangKeys.bluetooth: "Bluetooth",
+  LangKeys.usb: "USB",
+  LangKeys.wifi: "WiFi",
+  LangKeys.pairedDevices: 'Paired Devices',
+  LangKeys.noDeviceFound: 'No device found',
+  LangKeys.scanForNewDevice: 'Scan For New Device',
+  LangKeys.scanningForNewDevices: 'Scanning for new devices',
+  LangKeys.noNewDevicesFound: 'No new devices found',
+  LangKeys.usbDeviceNotConnected: 'USB device not connected',
+  LangKeys.weCouldNotFindAnyUSBDevicePleaseCheckTheCableConnection:
+      'We could not find any USB device. Please\ncheck the cable connection',
+
+  //----------------Invoice Prefix----------------//
+  LangKeys.saveChanges: 'Save Changes',
+  LangKeys.salePrefix: 'Sale Prefix',
+  LangKeys.enterSalePrefix: 'Enter sale prefix',
+  LangKeys.pleaseEnterSalePrefix: 'Please enter sale Prefix',
+
+  LangKeys.purchasePrefix: 'Purchase Prefix',
+  LangKeys.enterPurchasePrefix: 'Enter purchase prefix',
+  LangKeys.pleaseEnterPurchasePrefix: 'Please enter purchase Prefix',
+
+  LangKeys.saleDuePrefix: 'Sale Due Prefix',
+  LangKeys.enterSaleDuePrefix: 'Enter sale due prefix',
+  LangKeys.pleaseEnterSaleDuePrefix: 'Please enter sale due Prefix',
+
+  LangKeys.purchaseDuePrefix: 'Purchase Due Prefix',
+  LangKeys.enterPurchaseDuePrefix: 'Enter purchase due prefix',
+  LangKeys.pleaseEnterPurchaseDuePrefix: 'Please enter purchase due Prefix',
+
+  LangKeys.saleReturnPrefix: 'Sale Return Prefix',
+  LangKeys.enterSaleReturnPrefix: 'Enter sale return prefix',
+  LangKeys.pleaseEnterSaleReturnPrefix: 'Please enter sale return Prefix',
+
+  LangKeys.purchaseReturnPrefix: 'Purchase Return Prefix',
+  LangKeys.enterPurchaseReturnPrefix: 'Enter purchase return prefix',
+  LangKeys.pleaseEnterPurchaseReturnPrefix:
+      'Please enter purchase return Prefix',
+
+  LangKeys.stockTransferPrefix: 'Stock Transfer Prefix',
+  LangKeys.enterStockTransferPrefix: 'Enter stock transfer prefix',
+  LangKeys.pleaseEnterStockTransferPrefix: 'Please enter stock transfer Prefix',
+
+  //----------------Tutorial & FAQ----------------//
+  LangKeys.tutorials: 'Tutorials',
+  LangKeys.faqs: 'FAQs',
+  LangKeys.faq: 'FAQ',
 };

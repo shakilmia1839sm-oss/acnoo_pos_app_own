@@ -20,21 +20,21 @@ class UserSettingsView extends StatelessWidget {
     List<Map<String, dynamic>> settingsItems = [
       // TODO:Enable disabled features for next version
       {
-        'title': LangKeys.myProfile.tr,
+        'title': LangKeys.myProfile,
         'icon': FeatherIcons.user,
         'color': 0xff567DF4,
         'navigation': '/my-profile',
         'arguments': null,
       },
       {
-        'title': LangKeys.yourPackage.tr,
+        'title': LangKeys.yourPackage,
         'icon': UniconsLine.gift,
         'color': 0xffFF722C,
         'navigation': '/your-package',
         'arguments': null,
       },
       {
-        'title': LangKeys.dashBoard.tr,
+        'title': LangKeys.dashBoard,
         'icon': FeatherIcons.grid,
         'color': 0xffB218C9,
         'navigation': '/dashboard',
@@ -50,21 +50,21 @@ class UserSettingsView extends StatelessWidget {
       },
       */
       {
-        'title': LangKeys.setting.tr,
+        'title': LangKeys.setting,
         'icon': FeatherIcons.tool,
         'color': 0xff04D0F8,
         'navigation': '/settings',
         'arguments': null,
       },
       {
-        'title': LangKeys.invoicePrint.tr,
+        'title': LangKeys.invoicePrint,
         'icon': FeatherIcons.fileText,
         'color': 0xff567DF4,
         'navigation': '/invoice-print-setting',
         'arguments': {'fromTransaction': false},
       },
       {
-        'title': LangKeys.invoicePrefix.tr,
+        'title': LangKeys.invoicePrefix,
         'icon': Icons.receipt_long,
         'color': 0xff9C00E5,
         'navigation': '/invoice-prefix',
@@ -80,7 +80,7 @@ class UserSettingsView extends StatelessWidget {
       },
       */
       {
-        'title': LangKeys.tutorialAndFAQ.tr,
+        'title': LangKeys.tutorialAndFAQ,
         'icon': IconlyLight.chat,
         'color': 0xff5D1BEA,
         'navigation': '/support-helpdesk',
@@ -96,21 +96,21 @@ class UserSettingsView extends StatelessWidget {
       },
       */
       {
-        'title': LangKeys.termAndCondition.tr,
+        'title': LangKeys.termAndCondition,
         'icon': FeatherIcons.helpCircle,
         'color': 0xffB218C9,
         'navigation': '/terms-conditions',
         'arguments': null,
       },
       {
-        'title': LangKeys.aboutUs.tr,
+        'title': LangKeys.aboutUs,
         'icon': FeatherIcons.alertCircle,
         'color': 0xff04D0F8,
         'navigation': '/about-us',
         'arguments': null,
       },
       {
-        'title': LangKeys.logOut.tr,
+        'title': LangKeys.logOut,
         'icon': FeatherIcons.logOut,
         'color': 0xffFF722C,
         'navigation': '',
@@ -192,7 +192,7 @@ class UserSettingsView extends StatelessWidget {
                     child: Icon(navItem['icon'], size: 22.spMax),
                   ),
                   title: Text(
-                    navItem['title'],
+                    (navItem['title'] as String).tr,
                     style: AcnooTextStyle.kSubtitleText
                         .copyWith(fontSize: 16.spMax),
                   ),
