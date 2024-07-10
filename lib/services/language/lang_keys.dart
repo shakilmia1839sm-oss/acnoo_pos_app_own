@@ -154,7 +154,6 @@ abstract class LangKeys {
   static const expenseReport = "Expense Report";
   static const incomeReport = "Income Report";
   static const myProfile = "My Profile";
-  static const yourPackage = "Your Package";
   static const setting = "Setting";
   static const invoicePrint = "Invoice Print";
   static const invoicePrefix = "Invoice Prefix";
@@ -723,4 +722,13 @@ abstract class LangKeys {
   static const selectedCountry = "Select Country";
   static const openingBalanceOptional = "Opening Balance (Optional)";
   static const enterOpeningBalance = "Enter opening balance";
+
+  //----------------Your Package----------------//
+  static const yourPackage = "Your Package";
+  static const planStatus = 'Plan Status';
+  static const lifeTime = 'Lifetime';
+  static const left = 'left';
+  static const expired = 'Expired';
+  static const package = 'Package';
+  static const desktop = 'Desktop';
 }

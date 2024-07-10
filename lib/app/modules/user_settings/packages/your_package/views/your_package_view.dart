@@ -83,10 +83,10 @@ class __BuildPlanStatusWidget extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         children: [
           Text(
-            'Plan Status',
+            LangKeys.planStatus.tr,
             style: Theme.of(context).textTheme.titleLarge,
           ),
-          SizedBox(height: 16),
+          const RSizedBox(height: 16),
           Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -100,8 +100,8 @@ class __BuildPlanStatusWidget extends StatelessWidget {
                   TextSpan(
                     text: switch (
                         activePlan?.durationType?.trim().toLowerCase()) {
-                      'lifetime' => 'Lifetime',
-                      _ => '${activePlan?.durationType} left\n',
+                      'lifetime' => LangKeys.lifeTime.tr,
+                      _ => '${activePlan?.durationType} ${LangKeys.left.tr}\n',
                     },
                     style: switch (
                         activePlan?.durationType?.trim().toLowerCase()) {
@@ -137,7 +137,9 @@ class __BuildPlanStatusWidget extends StatelessWidget {
                   Chip(
                     label: Text.rich(
                       TextSpan(
-                        text: _isExpired() ? 'Expired' : 'Active',
+                        text: _isExpired()
+                            ? LangKeys.expired.tr
+                            : LangKeys.active.tr,
                       ),
                       style: Theme.of(context).textTheme.bodyLarge?.copyWith(
                             color: _isExpired()
@@ -148,12 +150,12 @@ class __BuildPlanStatusWidget extends StatelessWidget {
                     backgroundColor: AcnooAppColors.k09.withOpacity(0.15),
                   ),
                   Text(
-                    'Package: ${activePlan?.plan?.name}',
+                    '${LangKeys.package.tr}: ${activePlan?.plan?.name}',
                     style: Theme.of(context).textTheme.bodyMedium,
                   ),
                   const RSizedBox(height: 16),
                   Text(
-                    'Mobile + Desktop',
+                    '${LangKeys.mobile.tr} + ${LangKeys.desktop.tr}',
                     style: Theme.of(context)
                         .textTheme
                         .bodyLarge
