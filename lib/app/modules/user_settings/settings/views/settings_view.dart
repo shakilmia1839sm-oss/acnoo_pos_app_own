@@ -9,6 +9,7 @@ import 'package:iconly/iconly.dart';
 import 'package:line_awesome_flutter/line_awesome_flutter.dart';
 import 'package:material_design_icons_flutter/material_design_icons_flutter.dart';
 
+import '../../../../../services/language/lang_keys.dart';
 import '../../../../data/business/business_settings/business_currency_model.dart'
     as cur;
 import '../../../../widgets/common_widgets.dart';
@@ -23,85 +24,108 @@ class SettingsView extends StatelessWidget {
     final _screenXPadding = AcnooGlobalSpacing.screeXPadding;
     // final _screenYPadding = AcnooGlobalSpacing.screeYPadding;
     final Map<String, Map<String, dynamic>> _settingsList = {
-      "Bank Account": {
+      // "Bank Account"
+      LangKeys.bankAccount: {
         "icon": IconlyLight.wallet,
         "color": AcnooAppColors.k06,
         "navigation": "/bank-accounts",
         "tileType": _TileType.route,
       },
-      "Notification": {
+      // "Notification"
+      LangKeys.notification: {
         "icon": FeatherIcons.bell,
         "color": const Color(0xff1251F5),
         "navigation": null,
         "tileType": _TileType.route,
       },
-      "Country": {
+      // "Country"
+      LangKeys.country: {
         "icon": Icons.flag_outlined,
         "color": const Color(0xff9D31FF),
         "navigation": null,
         "tileType": _TileType.route,
       },
-      "Language": {
+      // "Language"
+      LangKeys.language: {
         "icon": Icons.translate_outlined,
         "color": const Color(0xffFC5D00),
         "navigation": "/languages",
         "tileType": _TileType.route,
       },
-      "Currency": {
+      // "Currency"
+      LangKeys.currency: {
         "icon": Icons.attach_money_outlined,
         "color": const Color(0xff00C84A),
         "navigation": '',
         "tileType": _TileType.util,
       },
-      "Date Format": {
+
+      // "Date Format"
+      LangKeys.dateFormat: {
         "icon": Icons.calendar_month,
         "color": const Color(0xff00B0D8),
         "navigation": null,
         "tileType": _TileType.route,
       },
-      "Transaction": {
+
+      // "Transaction"
+      LangKeys.transaction: {
         "icon": Atlas.dollar_sign_circle,
         "color": const Color(0xffF60000),
         "navigation": null,
         "tileType": _TileType.route,
       },
-      "Invoice Print": {
+
+      // "Invoice Print"
+      LangKeys.invoicePrint: {
         "icon": Icons.print_outlined,
         "color": const Color(0xff1251F5),
         "navigation": null,
         "tileType": _TileType.route,
       },
-      "Payment Reminder": {
+
+      // "Payment Reminder"
+      LangKeys.paymentReminder: {
         "icon": MdiIcons.bellRingOutline,
         "color": const Color(0xff9D31FF),
         "navigation": null,
         "tileType": _TileType.route,
       },
-      "User Role": {
+
+      // "User Role"
+      LangKeys.userRole: {
         "icon": LineAwesomeIcons.user_cog,
         "color": const Color(0xffFC5D00),
         "navigation": null,
         "tileType": _TileType.route,
       },
-      "Sales": {
+
+      // "Sales"
+      LangKeys.sales: {
         "icon": FeatherIcons.shoppingCart,
         "color": Color(0xff1251F5),
         "navigation": null,
         "tileType": _TileType.route,
       },
-      "Party": {
+
+      // "Party"
+      LangKeys.party: {
         "icon": IconlyLight.user,
         "color": const Color(0xff00C84A),
         "navigation": null,
         "tileType": _TileType.route,
       },
-      "Item": {
+
+      // "Item"
+      LangKeys.item: {
         "icon": FeatherIcons.package,
         "color": const Color(0xff00B0D8),
         "navigation": null,
         "tileType": _TileType.route,
       },
-      "Taxes": {
+
+      // "Taxes"
+      LangKeys.taxes: {
         "icon": IconlyLight.document,
         "color": const Color(0xffFC5D00),
         "navigation": null,
@@ -111,7 +135,7 @@ class SettingsView extends StatelessWidget {
     return GetBuilder<SettingsController>(
       init: SettingsController(),
       builder: (controller) => Scaffold(
-        appBar: AppBar(title: const Text('Settings')),
+        appBar: AppBar(title: Text(LangKeys.settings.tr)),
         body: AcnooScaffoldContainer(
           child: SingleChildScrollView(
             padding: REdgeInsets.only(top: 8),
@@ -167,7 +191,7 @@ class SettingsView extends StatelessWidget {
                                       const RSizedBox(width: 10),
                                       Expanded(
                                         child: Text(
-                                          navItem.key,
+                                          navItem.key.tr,
                                           style: Theme.of(context)
                                               .textTheme
                                               .titleSmall

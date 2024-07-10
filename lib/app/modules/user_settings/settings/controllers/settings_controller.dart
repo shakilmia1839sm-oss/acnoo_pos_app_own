@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:get/get.dart';
 
+import '../../../../../services/language/lang_keys.dart';
 import '../../../../../services/storage_service/local_storage_service.dart';
 import '../../../../data/business/business_settings/business_currency_model.dart'
     as cur;
@@ -40,7 +41,7 @@ class SettingsController extends GetxController {
     } catch (error) {
       print(error.toString());
       await onError?.call(
-        'An unexpected error occurred while saving settings.',
+        LangKeys.anUnexpectedErrorOccurredWhileSavingSettings.tr,
       );
     }
   }

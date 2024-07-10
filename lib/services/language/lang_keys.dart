@@ -275,8 +275,6 @@ abstract class LangKeys {
   static const dealer = "Dealer";
   static const retailer = "Retailer";
   static const wholeSeller = "Wholesaler";
-  static const partyId = "partyId";
-  static const partyName = "Party Name";
   static const due = "Due";
   static const advance = "Advance";
   static const ledgerListReport = "Ledger List Report";
@@ -734,4 +732,18 @@ abstract class LangKeys {
 
   //----------------Dashboard ----------------//
   static const grossProfit = 'Gross Profit';
+
+  //----------------Settings----------------//
+  static const settings = 'Settings';
+  static const notification = "Notification";
+  static const currency = 'Currency';
+  static const dateFormat = "Date Format";
+  static const transaction = 'Transaction';
+  static const paymentReminder = 'Payment Reminder';
+  static const userRole = 'User Role';
+  static const party = 'Party';
+  static const item = 'Item';
+  static const taxes = 'Taxes';
+  static const anUnexpectedErrorOccurredWhileSavingSettings =
+      'An unexpected error occurred while saving settings.';
 }
