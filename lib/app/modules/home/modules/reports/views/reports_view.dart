@@ -37,7 +37,7 @@ class ReportsView extends StatelessWidget {
                       (reportItem) => __buildItemRow(
                         context,
                         logoPath: reportItem['icon'],
-                        title: reportItem['title'],
+                        title: (reportItem['title'] as String).tr,
                         hasFeature: reportItem["hasFeature"],
                         onTap: () {
                           if (reportItem['navigation'] == null ||

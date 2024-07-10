@@ -5,32 +5,32 @@ import 'package:electronics_pos/services/language/lang_keys.dart';
 class ReportsController extends GetxController {
   List<Map<String, dynamic>> reportItems = [
     {
-      "title": LangKeys.saleReport.tr,
+      "title": LangKeys.saleReport,
       "icon": "assets/images/report_icons/sale_report.svg",
       "navigation": "/sales-report",
       "hasFeature": true,
     },
     {
-      "title": LangKeys.returnSalesReport.tr,
+      "title": LangKeys.returnSalesReport,
       "icon": "assets/images/report_icons/return_sales.svg",
       "navigation": "/return-sales-report",
       "hasFeature": true,
     },
     {
-      "title": LangKeys.purchaseReport.tr,
+      "title": LangKeys.purchaseReport,
       "icon": "assets/images/report_icons/purchase_report.svg",
       "navigation": "/purchase-report",
       "hasFeature": true,
     },
 
     {
-      "title": LangKeys.returnPurchaseReport.tr,
+      "title": LangKeys.returnPurchaseReport,
       "icon": "assets/images/report_icons/return_purchase.svg",
       "navigation": "/return-purchase-report",
       "hasFeature": true,
     },
     {
-      "title": LangKeys.stockReport.tr,
+      "title": LangKeys.stockReport,
       "icon": "assets/images/report_icons/stock_report.svg",
       "navigation": "/stock-list",
       "hasFeature": true,
@@ -43,26 +43,26 @@ class ReportsController extends GetxController {
       "hasFeature": false,
     },*/
     {
-      "title": LangKeys.profitAndLoss.tr,
+      "title": LangKeys.profitAndLoss,
       "icon": "assets/images/report_icons/profit_loss.svg",
       "navigation": "/loss-profit-report",
       "hasFeature": true,
     },
     {
-      "title": LangKeys.ledger.tr,
+      "title": LangKeys.ledger,
       "icon": "assets/images/report_icons/ledger.svg",
       "navigation": '/ledger-list',
       "hasFeature": true,
       "arguments": {'fromReport': true},
     },
     {
-      "title": LangKeys.dueReport.tr,
+      "title": LangKeys.dueReport,
       "icon": "assets/images/report_icons/due_report.svg",
       "navigation": "/due-list-report",
       "hasFeature": true,
     },
     {
-      "title": LangKeys.dueCollection.tr,
+      "title": LangKeys.dueCollection,
       "icon": "assets/images/report_icons/due_collection.svg",
       "navigation": "/due-collection-report",
       "hasFeature": true,
@@ -74,13 +74,13 @@ class ReportsController extends GetxController {
     //   "hasFeature": true,
     // },
     {
-      "title": LangKeys.cashTransaction.tr,
+      "title": LangKeys.cashTransaction,
       "icon": "assets/images/report_icons/cashflow.svg",
       "navigation": "/cashflow-report",
       "hasFeature": true,
     },
     {
-      "title": LangKeys.partyStatement.tr,
+      "title": LangKeys.partyStatement,
       "icon": "assets/images/report_icons/party_statement.svg",
       "navigation": "/ledger-list",
       "hasFeature": true,
@@ -103,7 +103,7 @@ class ReportsController extends GetxController {
       "hasFeature": false,
     },*/
     {
-      "title": LangKeys.expenseReport.tr,
+      "title": LangKeys.expenseReport,
       "icon": "assets/images/report_icons/expense.svg",
       "navigation": "/expense-report",
       "hasFeature": true,
@@ -115,7 +115,7 @@ class ReportsController extends GetxController {
       "hasFeature": false,
     },*/
     {
-      "title": LangKeys.incomeReport.tr,
+      "title": LangKeys.incomeReport,
       "icon": "assets/images/report_icons/income.svg",
       "navigation": "/income-report",
       "hasFeature": true,
