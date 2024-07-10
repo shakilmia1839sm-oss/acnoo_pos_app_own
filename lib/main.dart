@@ -7,6 +7,7 @@ import 'package:get/get.dart';
 import 'app/data/business/business_settings/business_settings_repo.dart';
 import 'app/routes/app_pages.dart';
 import 'app/widgets/theme/theme_data.dart';
+import 'services/language/supported_languages.dart';
 import 'services/storage_service/local_storage_service.dart';
 
 void main() async {
@@ -15,15 +16,28 @@ void main() async {
     DeviceOrientation.portraitUp,
     DeviceOrientation.portraitDown,
   ]);
+
   await ScreenUtil.ensureScreenSize();
-  await Get.putAsync(() => AcnooLocalStorageService().init());
+  final _localStorage = await Get.putAsync(
+    () => AcnooLocalStorageService().init(),
+  );
   await Get.putAsync(() => BusinessSettingsRepository().init());
 
-  runApp(const AcnooApp());
+  final _languageService = Get.put<AcnooLanguageService>(
+    AcnooLanguageService(_localStorage),
+    permanent: true,
+  );
+
+  runApp(AcnooApp(languageService: _languageService));
 }
 
 class AcnooApp extends StatelessWidget {
-  const AcnooApp({super.key});
+  const AcnooApp({
+    super.key,
+    required this.languageService,
+  });
+
+  final AcnooLanguageService languageService;
 
   @override
   Widget build(BuildContext context) {
@@ -35,6 +49,9 @@ class AcnooApp extends StatelessWidget {
         themeMode: ThemeMode.light,
         theme: AcnooTheme.lightTheme,
         darkTheme: AcnooTheme.darkTheme,
+        translations: SupportedLanguages(),
+        locale: languageService.savedLanguage?.locale,
+        fallbackLocale: const Locale('en', 'US'),
       ),
       designSize: Size(414, 896),
     );

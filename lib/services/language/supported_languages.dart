@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 
 import 'package:get/get.dart';
 
+import '../storage_service/local_storage_service.dart';
+
 import 'lang_keys.dart';
 
 part 'language_keys/en_US.dart';
@@ -64,56 +66,99 @@ class SupportedLanguages extends Translations {
 }
 
 class AcnooLanguageService extends GetxService {
-  final List<Map<String, dynamic>> supportedLanguages = [
-    {"name": "", "locale": const Locale("en" "US")},
-    {"name": "", "locale": const Locale("bn" "BD")},
+  AcnooLanguageService(this.storageService);
+
+  final AcnooLocalStorageService storageService;
+
+  final List<AcnooLanguageModel> supportedLanguages = [
+    AcnooLanguageModel("English", const Locale("en", "US")),
+    AcnooLanguageModel("Bangla", const Locale("bn", "BD")),
+
     /*
-    {"name": "", "locale": const Locale("es" "ES")},
-    {"name": "", "locale": const Locale("hi" "IN")},
-    {"name": "", "locale": const Locale("ar" "SA")},
-    {"name": "", "locale": const Locale("fr" "FR")},
-    {"name": "", "locale": const Locale("tr" "TR")},
-    {"name": "", "locale": const Locale("zh" "CN")},
-    {"name": "", "locale": const Locale("ja" "JP")},
-    {"name": "", "locale": const Locale("ro" "RO")},
-    {"name": "", "locale": const Locale("de" "DE")},
-    {"name": "", "locale": const Locale("it" "IT")},
-    {"name": "", "locale": const Locale("vi" "VN")},
-    {"name": "", "locale": const Locale("th" "TH")},
-    {"name": "", "locale": const Locale("pt" "PT")},
-    {"name": "", "locale": const Locale("he" "IL")},
-    {"name": "", "locale": const Locale("pl" "PL")},
-    {"name": "", "locale": const Locale("hu" "HU")},
-    {"name": "", "locale": const Locale("fi" "FI")},
-    {"name": "", "locale": const Locale("ko" "KR")},
-    {"name": "", "locale": const Locale("ms" "MY")},
-    {"name": "", "locale": const Locale("id" "ID")},
-    {"name": "", "locale": const Locale("uk" "UA")},
-    {"name": "", "locale": const Locale("bs" "BA")},
-    {"name": "", "locale": const Locale("el" "GR")},
-    {"name": "", "locale": const Locale("nl" "NL")},
-    {"name": "", "locale": const Locale("ur" "PK")},
-    {"name": "", "locale": const Locale("si" "LK")},
-    {"name": "", "locale": const Locale("fa" "IR")},
-    {"name": "", "locale": const Locale("sr" "RS")},
-    {"name": "", "locale": const Locale("km" "KH")},
-    {"name": "", "locale": const Locale("lo" "LA")},
-    {"name": "", "locale": const Locale("ru" "RU")},
-    {"name": "", "locale": const Locale("kn" "IN")},
-    {"name": "", "locale": const Locale("mr" "IN")},
-    {"name": "", "locale": const Locale("ta" "IN")},
-    {"name": "", "locale": const Locale("af" "ZA")},
-    {"name": "", "locale": const Locale("cs" "CZ")},
-    {"name": "", "locale": const Locale("sv" "SE")},
-    {"name": "", "locale": const Locale("sk" "SK")},
-    {"name": "", "locale": const Locale("sw" "SK")},
-    {"name": "", "locale": const Locale("my" "MM")},
-    {"name": "", "locale": const Locale("sq" "AL")},
-    {"name": "", "locale": const Locale("da" "DK")},
-    {"name": "", "locale": const Locale("az" "AZ")},
-    {"name": "", "locale": const Locale("kk" "KZ")},
-    {"name": "", "locale": const Locale("hr" "HR")},
-    {"name": "", "locale": const Locale("ne" "NP")},
+    AcnooLanguageModel("Spanish", const Locale("es", "ES")),
+    AcnooLanguageModel("Hindi", const Locale("hi", "IN")),
+    AcnooLanguageModel("Arabic", const Locale("ar", "SA")),
+    AcnooLanguageModel("French", const Locale("fr", "FR")),
+    AcnooLanguageModel("Turkish", const Locale("tr", "TR")),
+    AcnooLanguageModel("Chinese", const Locale("zh", "CN")),
+    AcnooLanguageModel("Japanese", const Locale("ja", "JP")),
+    AcnooLanguageModel("Romanian", const Locale("ro", "RO")),
+    AcnooLanguageModel("German", const Locale("de", "DE")),
+    AcnooLanguageModel("Italian", const Locale("it", "IT")),
+    AcnooLanguageModel("Vietnamese", const Locale("vi", "VN")),
+    AcnooLanguageModel("Thai", const Locale("th", "TH")),
+    AcnooLanguageModel("Portuguese", const Locale("pt", "PT")),
+    AcnooLanguageModel("Hebrew", const Locale("he", "IL")),
+    AcnooLanguageModel("Polish", const Locale("pl", "PL")),
+    AcnooLanguageModel("Hungarian", const Locale("hu", "HU")),
+    AcnooLanguageModel("Finnish", const Locale("fi", "FI")),
+    AcnooLanguageModel("Korean", const Locale("ko", "KR")),
+    AcnooLanguageModel("Malay", const Locale("ms", "MY")),
+    AcnooLanguageModel("Indonesian", const Locale("id", "ID")),
+    AcnooLanguageModel("Ukrainian", const Locale("uk", "UA")),
+    AcnooLanguageModel("Bosnian", const Locale("bs", "BA")),
+    AcnooLanguageModel("Greek", const Locale("el", "GR")),
+    AcnooLanguageModel("Dutch", const Locale("nl", "NL")),
+    AcnooLanguageModel("Urdu", const Locale("ur", "PK")),
+    AcnooLanguageModel("Sinhala", const Locale("si", "LK")),
+    AcnooLanguageModel("Persian", const Locale("fa", "IR")),
+    AcnooLanguageModel("Serbian", const Locale("sr", "RS")),
+    AcnooLanguageModel("Khmer", const Locale("km", "KH")),
+    AcnooLanguageModel("Lao", const Locale("lo", "LA")),
+    AcnooLanguageModel("Russian", const Locale("ru", "RU")),
+    AcnooLanguageModel("Kannada", const Locale("kn", "IN")),
+    AcnooLanguageModel("Marathi", const Locale("mr", "IN")),
+    AcnooLanguageModel("Tamil", const Locale("ta", "IN")),
+    AcnooLanguageModel("Afrikaans", const Locale("af", "ZA")),
+    AcnooLanguageModel("Czech", const Locale("cs", "CZ")),
+    AcnooLanguageModel("Swedish", const Locale("sv", "SE")),
+    AcnooLanguageModel("Slovak", const Locale("sk", "SK")),
+    AcnooLanguageModel("Swahili", const Locale("sw", "SK")),
+    AcnooLanguageModel("Burmese", const Locale("my", "MM")),
+    AcnooLanguageModel("Albanian", const Locale("sq", "AL")),
+    AcnooLanguageModel("Danish", const Locale("da", "DK")),
+    AcnooLanguageModel("Azerbaijani", const Locale("az", "AZ")),
+    AcnooLanguageModel("Kazakh", const Locale("kk", "KZ")),
+    AcnooLanguageModel("Croatian", const Locale("hr", "HR")),
+    AcnooLanguageModel("Nepali", const Locale("ne", "NP")),
     */
   ];
+
+  AcnooLanguageModel? savedLanguage;
+  Future<void> storeLanguage(AcnooLanguageModel language) async {
+    await storageService.writeData<String>(
+      AcnooLocalStorageKeys.appLanguage,
+      language.toString(),
+    );
+    savedLanguage = language;
+  }
+
+  Future<void> _retrieveLanguage() async {
+    final _savedLanguage = storageService.readData<String>(
+      AcnooLocalStorageKeys.appLanguage,
+    );
+
+    if (_savedLanguage == null) return;
+    savedLanguage = supportedLanguages.firstWhereOrNull(
+      (element) => element.toString() == _savedLanguage,
+    );
+  }
+
+  @override
+  void onInit() async {
+    await _retrieveLanguage();
+    super.onInit();
+  }
+}
+
+class AcnooLanguageModel {
+  final String name;
+  final Locale locale;
+
+  AcnooLanguageModel(this.name, this.locale);
+
+  @override
+  String toString() {
+    return '${name} ${locale.toString()}';
+  }
 }

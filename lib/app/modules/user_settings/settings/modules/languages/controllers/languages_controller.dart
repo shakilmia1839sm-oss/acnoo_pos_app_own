@@ -1,25 +1,20 @@
 import 'package:get/get.dart';
 
+import '../../../../../../../services/language/supported_languages.dart';
+
 class LanguagesController extends GetxController {
-  final Map<String, String> supportedLanguage = {
-    'English': 'US',
-    // 'Spanish': 'ES',
-    // 'Hindi': 'IN',
-    // 'Arabic': 'SA',
-    // 'Italy': 'IT',
-    // 'Germany': 'DE',
-    // 'France': 'FR',
-    // 'Bangladesh': 'BD',
-    // 'Canada': 'CA',
-    // 'Australia': 'AU',
-    // 'Uruguay': 'UY',
-    // 'Turkey': 'TR',
-  };
-  late Rx<MapEntry<String, String>> selectedLanguage;
+  final languageService = Get.find<AcnooLanguageService>();
+
+  Rx<AcnooLanguageModel?> selectedLanguage = Rx<AcnooLanguageModel?>(null);
+  void handleChangingLanguage(AcnooLanguageModel? language) {
+    if (language == null) return;
+    Get.updateLocale(language.locale);
+    selectedLanguage(language);
+  }
 
   @override
   void onInit() {
+    selectedLanguage.value = languageService.savedLanguage;
     super.onInit();
-    selectedLanguage = supportedLanguage.entries.first.obs;
   }
 }

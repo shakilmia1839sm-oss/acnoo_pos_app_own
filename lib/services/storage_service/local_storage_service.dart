@@ -10,6 +10,7 @@ class AcnooLocalStorageKeys {
   final String invoiceSettings = 'invoice-settings';
   final String quickGridOrder = 'quick-grid-order';
   final String businessCurrency = 'business-currency';
+  static final String appLanguage = 'app-language';
 }
 
 class AcnooLocalStorageService extends GetxService {
