@@ -324,7 +324,7 @@ class AddSalesView extends StatelessWidget {
                                         controller:
                                             controller.partyListController,
                                         searchInputDecoration: InputDecoration(
-                                          labelText: LangKeys.partyName.tr,
+                                          labelText: LangKeys.partyNames.tr,
                                           hintText: LangKeys.enterPartyName.tr,
                                         ),
                                         emptyWidget:
