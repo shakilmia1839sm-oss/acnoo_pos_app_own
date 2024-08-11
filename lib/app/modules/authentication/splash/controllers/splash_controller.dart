@@ -31,6 +31,7 @@ class SplashController extends GetxController
     );
     await _animationController.forward();
   }
+
   //---------Splash Animation----------//
 
   //---------Execute Splash Logic----------//
@@ -40,6 +41,7 @@ class SplashController extends GetxController
       () async => await _splashRecreate(),
     );
   }
+
   //---------Execute Splash Logic----------//
 
   //---------Global Connectivity Service----------//
@@ -49,6 +51,7 @@ class SplashController extends GetxController
       permanent: true,
     );
   }
+
   //---------Global Connectivity Service----------//
 
   //---------Splash Logic----------//
@@ -85,6 +88,7 @@ class SplashController extends GetxController
 
     Get.offAllNamed(route, arguments: arguments);
   }
+
   //---------Splash Logic----------//
 
   //---------Check Login with Valid Token----------//
@@ -99,13 +103,14 @@ class SplashController extends GetxController
       "profileSetup": _result?.business != null,
     };
   }
+
   //---------Check Login with Valid Token----------//
 
   @override
   void onInit() async {
     await _initAnimation();
     await _executeSplashLogic();
-    await _registerConnectivityService();
+    //await _registerConnectivityService();
     super.onInit();
   }
 

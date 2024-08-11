@@ -1,8 +1,7 @@
+import 'package:bootstrap_icons/bootstrap_icons.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-
-import 'package:bootstrap_icons/bootstrap_icons.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
@@ -11,7 +10,6 @@ import '../../core/helpers/extensions.dart';
 import '../../services/language/lang_keys.dart';
 import '../data/business/parties/parties_model.dart';
 import '../shared_controller/image_picker_controller.dart';
-
 import 'constants.dart';
 
 //Rounded Scaffold Container

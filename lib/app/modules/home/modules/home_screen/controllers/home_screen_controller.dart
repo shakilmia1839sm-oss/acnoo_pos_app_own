@@ -1,8 +1,7 @@
 import 'dart:convert';
 
-import 'package:get/get.dart';
-
 import 'package:electronics_pos/services/language/lang_keys.dart';
+import 'package:get/get.dart';
 
 import '../../../../../../services/api_services/api_const.dart';
 import '../../../../../../services/storage_service/local_storage_service.dart';

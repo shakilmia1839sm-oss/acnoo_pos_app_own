@@ -3,10 +3,10 @@ import 'package:pretty_dio_logger/pretty_dio_logger.dart';
 
 import '../../../core/exceptions/network_exeception.dart';
 import '../../../services/api_services/api_const.dart';
+import 'banners_model.dart' as bannersModel;
 import 'faq_list_model.dart' as faqModel;
 import 'terms_conditions_model.dart' as tcm;
 import 'tutorial_list_model.dart' as tlm;
-import 'banners_model.dart' as bannersModel;
 
 class AppInfoRepository {
   //----------------Singleton Instance----------------//

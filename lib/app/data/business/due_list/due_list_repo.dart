@@ -11,7 +11,6 @@ import '../../../../core/exceptions/network_exeception.dart';
 import '../../../../services/api_services/api_const.dart';
 import '../../../../services/storage_service/local_storage_service.dart';
 import '../../../modules/quick_access/due/model/due_model.dart';
-
 import 'due_collection_list_model.dart';
 import 'due_list_model.dart';
 

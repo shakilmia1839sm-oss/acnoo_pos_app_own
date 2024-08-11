@@ -1,6 +1,5 @@
-import 'package:get/get.dart';
-
 import 'package:electronics_pos/services/language/lang_keys.dart';
+import 'package:get/get.dart';
 
 class ReportsController extends GetxController {
   List<Map<String, dynamic>> reportItems = [

@@ -24,7 +24,6 @@ import '../data/products/purchase/purchase_list_model.dart';
 import '../data/products/purchase/purchase_return_list_model.dart' as prlm;
 import '../data/products/warehouse/warehouse_model.dart' as wm;
 import '../data/user_info/user_info_repo.dart';
-
 import 'constants.dart';
 
 //----------------------Page Theme----------------------//

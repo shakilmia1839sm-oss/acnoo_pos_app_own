@@ -1,8 +1,9 @@
+import 'package:electronics_pos/services/api_services/api_const.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
+import 'package:hive_flutter/adapters.dart';
 
 import 'app/data/business/business_settings/business_settings_repo.dart';
 import 'app/routes/app_pages.dart';
@@ -27,7 +28,8 @@ void main() async {
     AcnooLanguageService(_localStorage),
     permanent: true,
   );
-
+  await Hive.initFlutter();
+  await Hive.openBox(AcnooAppApi().localBaseUrl);
   runApp(AcnooApp(languageService: _languageService));
 }
 

@@ -1,8 +1,7 @@
-import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
-
 import 'package:dropdown_button2/dropdown_button2.dart';
 import 'package:feather_icons/feather_icons.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:iconly/iconly.dart';
@@ -11,9 +10,9 @@ import 'package:unicons/unicons.dart';
 
 import '../../../../../../core/helpers/extensions.dart';
 import '../../../../../../core/helpers/number_formatter.dart';
+import '../../../../../../services/language/lang_keys.dart';
 import '../../../../../data/products/products/product_search_list_model.dart'
     as pslm;
-import '../../../../../../services/language/lang_keys.dart';
 import '../../../../../widgets/common_widgets.dart';
 import '../../../../../widgets/constants.dart';
 import '../../../../../widgets/helper_widgets/acnoo_dropdown_search_item.dart';

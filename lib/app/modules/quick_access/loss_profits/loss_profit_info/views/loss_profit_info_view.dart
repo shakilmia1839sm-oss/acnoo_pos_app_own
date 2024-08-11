@@ -5,11 +5,11 @@ import 'package:gap/gap.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 
+import '../../../../../../services/language/lang_keys.dart';
 import '../../../../../widgets/common_widgets.dart';
 import '../../../../../widgets/constants.dart';
 import '../../../../home/modules/home_screen/widgets/overview_container.dart';
 import '../controllers/loss_profit_info_controller.dart';
-import '../../../../../../services/language/lang_keys.dart';
 
 class LossProfitInfoView extends StatelessWidget {
   const LossProfitInfoView({super.key});

@@ -1,13 +1,11 @@
 import 'package:flutter/material.dart';
-
 import 'package:get/get.dart';
 
 import '../storage_service/local_storage_service.dart';
-
 import 'lang_keys.dart';
 
-part 'language_keys/en_US.dart';
 part 'language_keys/bn_BD.dart';
+part 'language_keys/en_US.dart';
 
 class SupportedLanguages extends Translations {
   @override

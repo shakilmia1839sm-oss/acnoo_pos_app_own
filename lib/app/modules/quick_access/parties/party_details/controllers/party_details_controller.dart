@@ -2,10 +2,10 @@ import 'package:flutter/widgets.dart';
 import 'package:get/get.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import '../../../../../../services/language/lang_keys.dart';
 import '../../../../../data/business/parties/parties_model.dart' as pm;
 import '../../../../../data/business/parties/parties_repo.dart';
 import '../../../../../widgets/common_widgets.dart';
-import '../../../../../../services/language/lang_keys.dart';
 
 class PartyDetailsController extends GetxController {
   final partiesRepo = PartiesRepoSingleton.instance;

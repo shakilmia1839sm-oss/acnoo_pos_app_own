@@ -10,8 +10,8 @@ import '../../../widgets/constants.dart' show AcnooUtils;
 import 'add_parties_model.dart';
 import 'parties_model.dart';
 import 'party_ledger_details_model.dart' as pldm;
-import 'party_statement_details_model.dart' as psdm;
 import 'party_ledger_list_model.dart' as pllm;
+import 'party_statement_details_model.dart' as psdm;
 
 class _PartiesRepository {
   final GetStorage _box = GetStorage();

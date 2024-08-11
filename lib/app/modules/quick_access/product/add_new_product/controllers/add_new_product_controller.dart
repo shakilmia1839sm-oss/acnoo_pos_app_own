@@ -7,6 +7,7 @@ import 'package:intl/intl.dart';
 
 import '../../../../../../core/helpers/extensions.dart';
 import '../../../../../../services/api_services/api_const.dart';
+import '../../../../../../services/language/lang_keys.dart';
 import '../../../../../data/business/business_settings/business_settings_repo.dart';
 import '../../../../../data/products/brands/brands_repo.dart';
 import '../../../../../data/products/capacity/capacity_repo.dart';
@@ -29,7 +30,6 @@ import '../../../../../widgets/common_widgets.dart';
 import '../../../../../widgets/helper_widgets/loading_widget.dart';
 import '../../../stock/stock_list/controllers/stock_list_controller.dart';
 import '../../product_list/controllers/product_list_controller.dart';
-import '../../../../../../services/language/lang_keys.dart';
 
 class AddNewProductController extends GetxController {
   //----------API Data Providers---------//

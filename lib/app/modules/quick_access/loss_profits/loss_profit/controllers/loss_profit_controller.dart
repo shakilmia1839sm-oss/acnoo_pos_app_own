@@ -5,13 +5,13 @@ import 'package:intl/intl.dart';
 import 'package:share_plus/share_plus.dart';
 
 import '../../../../../../services/document_generator/excel_report_generator.dart';
+import '../../../../../../services/language/lang_keys.dart';
 import '../../../../../data/business/business_settings/business_settings_repo.dart';
 import '../../../../../data/business/sales/sale/sales_repo.dart';
 import '../../../../../data/business/sales/sale_loss_profit_model.dart' as slp;
 import '../../../../../widgets/common_widgets.dart';
 import '../../../../../widgets/generate_pdf.dart';
 import '../../../../../widgets/helper_widgets/loading_widget.dart';
-import '../../../../../../services/language/lang_keys.dart';
 
 class LossProfitController extends GetxController {
   final salesRepo = SalesRepoSingleton.instance;

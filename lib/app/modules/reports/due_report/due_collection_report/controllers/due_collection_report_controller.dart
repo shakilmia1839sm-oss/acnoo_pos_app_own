@@ -1,6 +1,5 @@
 import 'package:electronics_pos/services/language/lang_keys.dart';
 import 'package:flutter/material.dart';
-
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 import 'package:share_plus/share_plus.dart';

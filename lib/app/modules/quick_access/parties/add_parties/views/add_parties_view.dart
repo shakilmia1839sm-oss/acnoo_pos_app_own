@@ -1,8 +1,7 @@
-import 'package:flutter/material.dart';
-
 import 'package:bootstrap_icons/bootstrap_icons.dart';
 import 'package:dotted_border/dotted_border.dart';
 import 'package:dropdown_button2/dropdown_button2.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:iconly/iconly.dart';
@@ -16,6 +15,7 @@ import '../../../../../widgets/common_widgets.dart';
 import '../../../../../widgets/constants.dart';
 import '../../../../../widgets/helper_widgets/loading_widget.dart';
 import '../controllers/add_parties_controller.dart';
+
 part '../widgets/add_parties_drawer.dart';
 
 class AddPartiesView extends StatelessWidget {

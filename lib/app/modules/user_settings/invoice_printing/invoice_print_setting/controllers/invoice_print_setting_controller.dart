@@ -1,7 +1,6 @@
 import 'dart:io';
 
 import 'package:flutter/material.dart';
-
 import 'package:get/get.dart';
 import 'package:invoice_generator/invoice_generator.dart';
 import 'package:pdf/pdf.dart';

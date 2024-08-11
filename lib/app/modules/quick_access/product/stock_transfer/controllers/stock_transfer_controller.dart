@@ -1,5 +1,4 @@
 import 'package:flutter/widgets.dart';
-
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 import 'package:invoice_generator/invoice_generator.dart';
@@ -7,8 +6,8 @@ import 'package:invoice_generator/invoice_generator.dart';
 import '../../../../../../core/helpers/extensions.dart';
 import '../../../../../../core/invoice_model_handler/invoice_model_handler.dart'
     as imh;
-import '../../../../../data/products/capacity/capacities_model.dart' as pdcp;
 import '../../../../../data/business/business_settings/business_settings_repo.dart';
+import '../../../../../data/products/capacity/capacities_model.dart' as pdcp;
 import '../../../../../data/products/colors/colors_model.dart' as pdc;
 import '../../../../../data/products/products/products_model.dart' as pdm;
 import '../../../../../data/products/products/products_repo.dart';

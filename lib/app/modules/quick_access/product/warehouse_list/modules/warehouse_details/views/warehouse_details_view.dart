@@ -4,6 +4,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
 import 'package:intl/intl.dart';
+
 import '../../../../../../../../core/helpers/extensions.dart';
 import '../../../../../../../data/products/warehouse/warehouse_product_model.dart'
     as wpm;

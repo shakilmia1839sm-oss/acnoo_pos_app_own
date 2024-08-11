@@ -1,5 +1,6 @@
 import 'dart:io';
 
+import 'package:flutter/material.dart';
 import 'package:flutter_barcode_scanner/flutter_barcode_scanner.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
@@ -22,7 +23,6 @@ import '../../../../../data/products/capacity/capacities_model.dart' as pCpm;
 import '../../../../../data/products/colors/colors_model.dart' as pCm;
 import '../../../../../data/products/products/product_search_list_model.dart'
     as pslm;
-import 'package:flutter/material.dart';
 import '../../../../../data/products/products/products_model.dart' as pm;
 import '../../../../../data/products/products/products_repo.dart';
 import '../../../../../data/products/products/transactionable_product_model.dart';

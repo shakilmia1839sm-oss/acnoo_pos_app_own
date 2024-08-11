@@ -3,6 +3,7 @@ import 'dart:io';
 
 import 'package:dio/dio.dart' as dio;
 import 'package:get/get.dart';
+import 'package:hive/hive.dart';
 import 'package:http/http.dart' as http;
 import 'package:pretty_dio_logger/pretty_dio_logger.dart';
 
@@ -37,6 +38,7 @@ class _UserInfoRepo {
         compact: false,
       ),
     );
+
   //----------Http Client---------//
 
   //-----------Request Header-------------//
@@ -51,6 +53,7 @@ class _UserInfoRepo {
 
     return headers;
   }
+
   //-----------Request Header-------------//
 
   Future<bool> getUserInfo() async {
@@ -120,6 +123,8 @@ class _UserInfoRepo {
 
   Future<UserInfo?> fetchUserInfo() async {
     String token = await _getJWT();
+    var box = Hive.box(_apiConf.localBaseUrl);
+    String cacheKey = _apiConf.userInfo;
     try {
       http.Response response = await http.get(
         Uri.parse(_apiConf.baseUrl + _apiConf.userInfo),
@@ -130,6 +135,7 @@ class _UserInfoRepo {
       );
 
       if (response.statusCode == 200) {
+        await box.put(cacheKey, response.body);
         var responseData = jsonDecode(response.body);
         UserInfoModel userData = UserInfoModel.fromJson(responseData);
         return userData.data?.userInfo;
@@ -138,7 +144,20 @@ class _UserInfoRepo {
         return null;
       }
     } on http.ClientException catch (e) {
-      print('Error: $e');
+      if (box.containsKey(cacheKey)) {
+        final _data = await box.get(cacheKey);
+        print("Local Data");
+        print(_data);
+        return UserInfoModel.fromJson(_data).data?.userInfo;
+      }
+      return null;
+    } catch (e) {
+      if (box.containsKey(cacheKey)) {
+        final _data = await box.get(cacheKey);
+        print("Local Data");
+        print(_data);
+        return UserInfoModel.fromJson(_data).data?.userInfo;
+      }
       return null;
     }
   }
@@ -240,5 +259,6 @@ class UserInfoRepoSingleton {
   static _UserInfoRepo? _instance;
 
   static _UserInfoRepo get instance => _instance ??= _UserInfoRepo();
+
   static void clearInstance() => _instance = null;
 }

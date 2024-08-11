@@ -2,9 +2,9 @@ import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 
 import '../../../../../../core/helpers/extensions.dart';
+import '../../../../../../services/language/lang_keys.dart';
 import '../../../../../data/products/products/products_model.dart'
     as productsModel;
-import '../../../../../../services/language/lang_keys.dart';
 import '../../../../../data/products/products/products_repo.dart';
 import '../../../../../widgets/common_widgets.dart';
 import '../../../../../widgets/constants.dart';

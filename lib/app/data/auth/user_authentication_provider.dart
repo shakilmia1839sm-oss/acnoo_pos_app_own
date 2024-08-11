@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:dio/dio.dart' as dio;
+import 'package:hive/hive.dart';
 import 'package:pretty_dio_logger/pretty_dio_logger.dart';
 
 import '../../../core/exceptions/network_exeception.dart';
@@ -42,6 +43,8 @@ class UserAuthenticationProvider {
   Future<UserInfo?> validateToken(String? token) async {
     if (token == null) return null;
 
+    var box = Hive.box(_apiConf.localBaseUrl);
+    String cacheKey = 'userInfo';
     try {
       dio.Response _response = await _dioClient
           .get(
@@ -50,18 +53,34 @@ class UserAuthenticationProvider {
       )
           .timeout(
         _defaultTimeOut,
-        onTimeout: () {
+        onTimeout: () async {
           throw CustomTimeoutException(requestOptions: dio.RequestOptions());
         },
       );
       if (_response.statusCode == 200) {
+        await box.put(cacheKey, _response.data);
         final _data = UserInfoModel.fromJson(_response.data);
+        print("API Data");
+        print(_response.data);
         return _data.data?.userInfo;
       }
-
       return null;
     } on dio.DioException catch (e) {
-      print(e.toString());
+      if(box.containsKey(cacheKey)){
+
+        final _data = await box.get(cacheKey);
+        print("Local Data");
+        print(_data);
+        return UserInfoModel.fromJson(_data).data?.userInfo;
+      }
+      return null;
+    } catch (e) {
+      if(box.containsKey(cacheKey)){
+        final _data = await box.get(cacheKey);
+        print("Local Data");
+        print(_data);
+        return UserInfoModel.fromJson(_data).data?.userInfo;
+      }
       return null;
     }
   }
