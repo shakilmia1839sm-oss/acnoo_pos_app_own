@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:io';
 
 import 'package:dio/dio.dart' as dio;
@@ -58,7 +59,7 @@ class UserAuthenticationProvider {
         },
       );
       if (_response.statusCode == 200) {
-        await box.put(cacheKey, _response.data);
+        await box.put(cacheKey, jsonDecode(_response.data));
         final _data = UserInfoModel.fromJson(_response.data);
         print("API Data");
         print(_response.data);
@@ -71,7 +72,8 @@ class UserAuthenticationProvider {
         final _data = await box.get(cacheKey);
         print("Local Data");
         print(_data);
-        return UserInfoModel.fromJson(_data).data?.userInfo;
+        var parsedData = UserInfoModel.fromJson(jsonDecode(jsonEncode(_data)));
+        return parsedData.data?.userInfo;
       }
       return null;
     } catch (e) {
@@ -79,7 +81,8 @@ class UserAuthenticationProvider {
         final _data = await box.get(cacheKey);
         print("Local Data");
         print(_data);
-        return UserInfoModel.fromJson(_data).data?.userInfo;
+        var parsedData = UserInfoModel.fromJson(jsonDecode(jsonEncode(_data)));
+        return parsedData.data?.userInfo;
       }
       return null;
     }

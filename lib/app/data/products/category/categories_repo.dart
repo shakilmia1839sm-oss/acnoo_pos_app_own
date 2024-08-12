@@ -1,6 +1,7 @@
 import 'dart:convert';
 
 import 'package:get_storage/get_storage.dart';
+import 'package:hive/hive.dart';
 import 'package:http/http.dart' as http;
 
 import '../../../../services/api_services/api_const.dart';
@@ -31,6 +32,8 @@ class _CategoriesRepo {
   }
 
   Future<List<ProductCategory>> fetchCategories() async {
+    var box = Hive.box(_apiConf.localBaseUrl);
+    String cacheKey = _apiConf.categorylist;
     try {
       String token = await _getJWT();
       http.Response response = await http.get(
@@ -42,9 +45,8 @@ class _CategoriesRepo {
       );
 
       if (response.statusCode == 200) {
+        await box.put(cacheKey, jsonDecode(response.body));
         var responseData = jsonDecode(response.body);
-        print(responseData);
-
         CategoriesModel categoriesModel =
             CategoriesModel.fromJson(responseData);
         return categoriesModel.data.productCategories;
@@ -52,7 +54,13 @@ class _CategoriesRepo {
         return [];
       }
     } catch (e) {
-      throw Exception("Error fetching categories: $e");
+      if (box.containsKey(cacheKey)) {
+        final _data = await box.get(cacheKey);
+        var parsedData = CategoriesModel.fromJson(jsonDecode(jsonEncode(_data)));
+        return parsedData.data.productCategories;
+      } else{
+        return [];
+      }
     }
   }
 

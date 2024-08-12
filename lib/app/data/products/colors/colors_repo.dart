@@ -1,5 +1,8 @@
+import 'dart:convert';
+
 import 'package:dio/dio.dart' as dio;
 import 'package:get/get.dart';
+import 'package:hive/hive.dart';
 import 'package:pretty_dio_logger/pretty_dio_logger.dart';
 
 import '../../../../core/exceptions/network_exeception.dart';
@@ -118,7 +121,8 @@ class ProductColorRepoSingleton {
   //----------Get Color List---------//
   Future<void> getColorList({bool reload = false}) async {
     if (!reload && productColor.isNotEmpty) return;
-
+    var box = Hive.box(_apiConf.localBaseUrl);
+    String cacheKey = _apiConf.productColor;
     try {
       dio.Response _response = await _dioClient
           .get(
@@ -135,13 +139,28 @@ class ProductColorRepoSingleton {
       );
 
       if (_response.statusCode == 200) {
+        await box.put(cacheKey, jsonDecode(_response.data));
         final _data = pCm.ColorsModel.fromJson(_response.data);
         productColor = _data.data?.colors ?? [];
       } else if (_response.statusCode == 204) {
         productColor = [];
       }
     } on dio.DioException catch (e) {
-      print(e.message);
+      if (box.containsKey(cacheKey)) {
+        final _data = await box.get(cacheKey);
+        print("Local Data");
+        print(_data);
+        var parsedData = pCm.ColorsModel.fromJson(jsonDecode(jsonEncode(_data)));
+        productColor = parsedData.data?.colors ?? [];
+      }
+    } catch (e) {
+      if (box.containsKey(cacheKey)) {
+        final _data = await box.get(cacheKey);
+        print("Local Data");
+        print(_data);
+        var parsedData = pCm.ColorsModel.fromJson(jsonDecode(jsonEncode(_data)));
+        productColor = parsedData.data?.colors ?? [];
+      }
     }
   }
   //----------Get Color List---------//

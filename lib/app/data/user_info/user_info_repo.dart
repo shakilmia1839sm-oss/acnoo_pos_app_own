@@ -124,7 +124,7 @@ class _UserInfoRepo {
   Future<UserInfo?> fetchUserInfo() async {
     String token = await _getJWT();
     var box = Hive.box(_apiConf.localBaseUrl);
-    String cacheKey = _apiConf.userInfo;
+    String cacheKey = 'userInfo';
     try {
       http.Response response = await http.get(
         Uri.parse(_apiConf.baseUrl + _apiConf.userInfo),
@@ -135,7 +135,7 @@ class _UserInfoRepo {
       );
 
       if (response.statusCode == 200) {
-        await box.put(cacheKey, response.body);
+        await box.put(cacheKey, jsonDecode(response.body));
         var responseData = jsonDecode(response.body);
         UserInfoModel userData = UserInfoModel.fromJson(responseData);
         return userData.data?.userInfo;
@@ -148,7 +148,8 @@ class _UserInfoRepo {
         final _data = await box.get(cacheKey);
         print("Local Data");
         print(_data);
-        return UserInfoModel.fromJson(_data).data?.userInfo;
+        var parsedData = UserInfoModel.fromJson(jsonDecode(jsonEncode(_data)));
+        return parsedData.data?.userInfo;
       }
       return null;
     } catch (e) {
@@ -156,7 +157,8 @@ class _UserInfoRepo {
         final _data = await box.get(cacheKey);
         print("Local Data");
         print(_data);
-        return UserInfoModel.fromJson(_data).data?.userInfo;
+        var parsedData = UserInfoModel.fromJson(jsonDecode(jsonEncode(_data)));
+        return parsedData.data?.userInfo;
       }
       return null;
     }
