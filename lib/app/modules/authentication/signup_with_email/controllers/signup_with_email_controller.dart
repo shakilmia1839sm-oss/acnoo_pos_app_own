@@ -76,10 +76,8 @@ class SignupWithEmailController extends GetxController {
           email: emailController.text,
           otpCode: otpCode,
         );
-
         if (result != null) {
           int statusCode = result['statusCode'];
-
           if (statusCode == 401) {
             return 'Invalid OTP';
           } else if (statusCode != 200) {

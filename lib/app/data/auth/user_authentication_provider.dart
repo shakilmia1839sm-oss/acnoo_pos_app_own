@@ -1,10 +1,8 @@
 import 'dart:convert';
 import 'dart:io';
-
 import 'package:dio/dio.dart' as dio;
 import 'package:hive/hive.dart';
 import 'package:pretty_dio_logger/pretty_dio_logger.dart';
-
 import '../../../core/exceptions/network_exeception.dart';
 import '../../../services/api_services/api_const.dart';
 import '../../data/user_info/user_info_model.dart';
@@ -238,7 +236,6 @@ class UserAuthenticationProvider {
       'email': email,
       'password': password,
     });
-
     try {
       dio.Response _response = await _dioClient
           .post(
